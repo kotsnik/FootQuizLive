@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FootQuiz - Couch Play</title>
+    <link rel="icon" type="image/png" href="../global-images/logo.png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="text-white min-h-screen relative bg-gradient-to-br from-indigo-900 via-teal-900 to-emerald-900 bg-fixed">
+
+<div class="bg-ball">⚽</div>
+
+<section id="page-select" class="page-section active flex-col items-center justify-center min-h-screen p-6 relative z-10 w-full">
+    
+<div class="absolute top-6 left-6 flex items-center gap-6 z-50">
+    <a href="../index.html" class="text-emerald-300 hover:text-white font-bold tracking-widest uppercase transition-colors">
+         ΠΙΣΩ
+    </a>
+    
+    <button onclick="toggleRules()" class="text-yellow-400 hover:text-yellow-200 font-bold tracking-widest uppercase transition-colors">
+        📖 RULES
+    </button>
+</div>
+   <div class="flex flex-col items-center -mt-21 mb-5">
+    <img src="../global-images/logov1-removebg-preview.png" alt="FootQuiz Logo" 
+         class="h-64 md:h-80 w-auto drop-shadow-[0_0_30px_rgba(16,185,129,0.5)] brightness-0 invert object-contain -mb-20 md:-mb-24">
+    
+    <h1 class="text-4xl md:text-7xl font-black text-transparent bg-clip-text bg-gradient-to-b from-white to-emerald-400 tracking-tighter italic relative z-10">
+        COUCH PLAY
+    </h1>
+    
+    <h2 class="text-lg md:text-xl font-bold text-yellow-400 uppercase tracking-[0.3em] drop-shadow-md -mt-2">
+        SELECT A QUIZ
+    </h2>
+</div>
+   <div id="rules-text-box" class="hidden fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+    <div class="bg-gray-900 border-2 border-yellow-500 rounded-2xl p-6 max-w-lg w-full shadow-[0_0_50px_rgba(0,0,0,0.5)] relative">
+        
+        <button onclick="toggleRules()" class="absolute top-3 right-4 text-gray-400 hover:text-white text-2xl font-bold">×</button>
+        
+        <h3 class="text-2xl font-bold text-yellow-400 mb-4 border-b border-gray-700 pb-2 text-center">ΚΑΝΟΝΕΣ ΠΑΙΧΝΙΔΙΟΥ</h3>
+        
+       <div class="text-white space-y-3 text-sm md:text-base leading-snug text-left overflow-y-auto max-h-[60vh] pr-2">
+    <p class="flex items-start gap-2">
+        <span>⚽</span> 
+        <span>Οι δύο παίκτες/ομάδες παίζουν <strong>εναλλάξ</strong> χωρίς να τούς πιέζει ο χρόνος.</span>
+    </p>
+    
+    <p class="flex items-start gap-2">
+        <span>📊</span> 
+        <span>Υπάρχουν διάφορες κατηγορίες ερωτήσεων που δίνουν από <strong>1 έως 3 πόντους</strong> ανάλογα με τη δυσκολία τους.</span>
+    </p>
+
+    <p class="flex items-start gap-2">
+        <span>🚫</span> 
+        <span>Όταν μια ερώτηση επιλεχθεί, <strong>δεν μπορεί να ξαναχρησιμοποιηθεί</strong> κατά τη διάρκεια του ματς.</span>
+    </p>
+
+    <p class="flex items-start gap-2">
+        <span>🔥</span> 
+        <span><strong>Βοήθεια x2:</strong> Μπορεί να χρησιμοποιηθεί <strong>μόνο μία φορά</strong> από κάθε παίκτη, πατώντας το κουμπί x2 πριν διαλέξει ερώτηση. Αν απαντήσει σωστά, παίρνει διπλάσιους πόντους!</span>
+    </p>
+
+    <p class="flex items-start gap-2 border-t border-gray-700 pt-2">
+        <span>🏁</span> 
+        <span>Το παιχνίδι τελειώνει όταν απαντηθούν όλες οι ερωτήσεις. Νικητής είναι αυτός με τους περισσότερους πόντους.</span>
+    </p>
+
+    <p class="flex items-start gap-2 bg-yellow-500/10 p-2 rounded-lg border border-yellow-500/30">
+        <span>🥅</span> 
+        <span><strong>Πέναλτι:</strong> Σε περίπτωση ισοπαλίας, πάμε σε ερωτήσεις <strong>"ξαφνικού θανάτου" (50/50)</strong>. Αν ο ένας βρει την ερώτηση και ο άλλος τη χάσει, το παιχνίδι τελειώνει!</span>
+    </p>
+</div>
+
+        <button onclick="toggleRules()" class="mt-6 w-full bg-yellow-500 hover:bg-yellow-600 text-black font-bold py-3 rounded-xl transition-all uppercase tracking-wider">
+            ΕΓΙΝΕ!
+        </button>
+    </div>
+</div>
+    <div id="menu-container" class="flex flex-col gap-5 w-full max-w-md relative z-20"></div>
+
+    <div class="mt-12 w-full max-w-md border-t border-white/10 pt-6 text-center px-4 relative z-20">
+        <p class="text-gray-400 text-sm md:text-base leading-relaxed">
+            <span class="text-emerald-400 font-bold tracking-widest uppercase text-xs block mb-1">Update Info</span>
+            Νέα quizzes προστίθενται <span class="text-white font-bold">κάθε εβδομάδα</span>. <br>
+            Μείνετε συντονισμένοι!
+        </p>
+    </div>
+
+    <div class="mt-8 flex justify-center w-full relative z-20">
+        <a href="https://discord.gg/jRrHZ4a7sP" target="_blank"
+            class="flex items-center space-x-2 bg-[#5865F2]/20 hover:bg-[#5865F2]/40 backdrop-blur-md border border-[#5865F2]/30 px-6 py-3 rounded-full group cursor-pointer transition-all">
+            <span class="text-[#5865F2] group-hover:scale-110 transition-transform">
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>
+            </span>
+            <span class="text-white/80 group-hover:text-white text-[11px] font-black tracking-widest uppercase">Join Discord</span>
+        </a>
+    </div>
+    <div class="mt-6 flex flex-col items-center">
+    <span class="text-gray-400 text-xs uppercase tracking-widest mb-2">FootQuiz Couch Play Is Inspired by</span>
+    <a href="https://www.youtube.com/@Aimilios" target="_blank" 
+       class="flex items-center gap-2 bg-red-600/10 hover:bg-red-600/20 border border-red-600/50 px-4 py-2 rounded-full transition-all group">
+        
+        <svg class="w-5 h-5 text-red-600 group-hover:scale-110 transition-transform" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816zm-10.615 12.816v-8l8 3.993-8 4.007z"/>
+        </svg>
+        
+        <span class="text-white font-bold text-sm tracking-wide">AIMILIOS</span>
+    </a>
+</div>
+
+</section>
+
+    <section id="page-names" class="page-section flex-col items-center justify-center min-h-screen p-6 relative z-10">
+        <button onclick="goToPage('page-select')" class="absolute top-6 left-6 text-emerald-300 hover:text-white font-bold uppercase">← ΠΙΣΩ</button>
+        <h2 class="text-xl font-bold mb-10 tracking-widest text-emerald-300">ΕΙΣΑΓΕΤΕ NICKNAMES</h2>
+        <div class="flex flex-col md:flex-row gap-12 mb-16 w-full max-w-4xl px-6">
+            <div class="flex-1 glass-panel p-10 relative">
+                <span class="absolute -top-4 left-4 bg-blue-500 px-3 py-1 font-black text-white rounded-md">PLAYER 1</span>
+                <input type="text" id="p1-input" placeholder="Nickname..." class="w-full bg-transparent border-b-2 border-slate-500 outline-none text-3xl font-bold py-2 text-center">
+            </div>
+            <div class="flex-1 glass-panel p-10 relative">
+                <span class="absolute -top-4 left-4 bg-red-500 px-3 py-1 font-black text-white rounded-md">PLAYER 2</span>
+                <input type="text" id="p2-input" placeholder="Nickname..." class="w-full bg-transparent border-b-2 border-slate-500 outline-none text-3xl font-bold py-2 text-center">
+            </div>
+        </div>
+        <button onclick="initGame()" class="btn-yellow text-3xl px-20 py-5">START MATCH</button>
+    </section>
+
+    <section id="page-game" class="page-section flex-col items-center min-h-screen p-4 md:p-10 relative z-10 pt-16">
+        <button onclick="confirmExitGame()" class="absolute top-4 left-4 md:top-6 md:left-6 bg-slate-800 text-slate-300 hover:text-red-400 px-4 py-2 rounded-lg font-bold uppercase">← ΕΞΟΔΟΣ</button>
+
+        <div class="w-full max-w-5xl glass-panel p-6 flex justify-between items-center mb-12 border-b-4 border-yellow-400 mt-4 sticky top-1 z-50 ">
+    
+    <div class="text-center w-1/3 p-2 rounded-2xl border-2 border-transparent transition-all" id="score-box-p1">
+        <p id="board-p1-name" class="text-2xl font-black text-blue-400 uppercase">P1</p>
+        <p id="score-1" class="text-6xl font-black">0</p>
+    </div>
+
+    <div class="text-center px-2 flex flex-col items-center justify-center border-x-2 border-emerald-500/30 w-1/3">
+        <p class="text-yellow-400 font-bold mb-1 text-[10px] md:text-xs uppercase">ΣΕΙΡΑ ΤΟΥ</p>
+        <p id="turn-indicator" class="text-sm md:text-lg font-black bg-slate-700/80 px-4 py-1 rounded-md uppercase">---</p>
+        <p class="text-gray-400 font-bold mt-3 mb-1 text-[9px] md:text-[11px] tracking-widest uppercase">ΒΟΗΘΕΙΕΣ:</p>
+        <button id="btn-x2" onclick="activateX2()" class="mt-2 w-10 h-8 flex items-center justify-center bg-purple-600 hover:bg-purple-500 text-white font-black text-sm rounded-md border-b-2 border-purple-800 transition-all drop-shadow-md cursor-pointer">
+            x2
+        </button>
+    </div>
+
+    <div class="text-center w-1/3 p-2 rounded-2xl border-2 border-transparent transition-all" id="score-box-p2">
+        <p id="board-p2-name" class="text-2xl font-black text-red-400 uppercase">P2</p>
+        <p id="score-2" class="text-6xl font-black">0</p>
+    </div>
+
+</div>
+            
+        </div>
+        
+
+        <div id="regular-board" class="w-full max-w-5xl glass-panel p-4 md:p-8 border border-emerald-500/50 overflow-x-auto">
+            <h2 id="quiz-main-title" class="text-center text-3xl font-black text-yellow-400 mb-8 uppercase"></h2>
+            <table class="w-full text-center border-collapse">
+               <thead>
+                    <tr class="text-yellow-400 text-sm md:text-lg border-b-2 border-emerald-500/50">
+                        <th class="p-2 md:p-4 text-left w-1/3 uppercase font-black tracking-wider">ΚΑΤΗΓΟΡΙΑ</th>
+                        <th class="p-2 md:p-4 text-center tracking-widest opacity-80" colspan="3">ΔΙΑΘΕΣΙΜΟΙ ΠΟΝΤΟΙ</th>
+                    </tr>
+                </thead>
+                <tbody id="quiz-table-body" class="text-xl md:text-2xl font-bold"></tbody>
+            </table>
+        </div>
+
+        <div id="penalty-board" class="w-full max-w-3xl bg-rose-800/90 backdrop-blur-lg p-10 rounded-3xl border-4 border-rose-400 hidden flex-col items-center text-center animate-pulse">
+            <h2 class="text-6xl font-black mb-2 uppercase drop-shadow-md">PENALTY SHOOTOUT</h2>
+            <p class="text-rose-200 font-bold text-xl mb-8 uppercase">Ξαφνικος Θανατος</p>
+            <button onclick="takePenalty()" class="w-full bg-white text-rose-700 font-black text-4xl py-6 rounded-2xl uppercase border-4 border-white hover:bg-gray-200">ΕΚΤΕΛΕΣΗ ΠΕΝΑΛΤΙ ⚽</button>
+        </div>
+    </section>
+
+    <section id="page-winner" class="page-section flex-col items-center justify-center min-h-screen p-6 relative z-50 bg-gradient-to-t from-yellow-900 to-slate-900">
+        <h1 class="text-7xl md:text-9xl font-black text-yellow-400 mb-4 uppercase">🏆 ΝΙΚΗΤΗΣ! 🏆</h1>
+        <h2 id="winner-name-display" class="text-6xl md:text-8xl font-black mb-10">PLAYER 1</h2>
+        <div class="glass-panel border-4 border-yellow-400 p-8 mb-12 text-center min-w-[300px]">
+            <p class="text-emerald-300 font-bold uppercase text-lg mb-2">ΤΕΛΙΚΟ ΑΠΟΤΕΛΕΣΜΑ</p>
+            <p id="winner-score-display" class="text-6xl font-black">12 - 10</p>
+        </div>
+        <button onclick="goToPage('page-select')" class="btn-blue text-2xl px-12 py-5">ΕΠΙΣΤΡΟΦΗ ΣΤΟ ΜΕΝΟΥ</button>
+    </section>
+
+    <div id="question-modal" class="fixed inset-0 bg-slate-900/80 backdrop-blur-md z-50 flex-col items-center justify-center p-2 md:p-4 hidden">
+        <div class="glass-panel-modal flex flex-col items-center text-center relative">
+            <button id="modal-cancel-btn" onclick="cancelQuestion()" class="absolute top-4 left-4 bg-slate-700 hover:text-white px-4 py-2 rounded-lg font-bold text-sm uppercase">← ΑΚΥΡΟ</button>
+            <h3 id="modal-category" class="text-emerald-400 font-black text-xl uppercase mt-8 mb-6">ΚΑΤΗΓΟΡΙΑ</h3>
+            
+            <div id="modal-image-container" class="w-full h-64 bg-slate-700 rounded-2xl mb-6 hidden items-center justify-center overflow-hidden">
+                <img id="modal-image" src="" class="w-full h-full object-contain">
+            </div>
+            
+            <p id="modal-question-text" class="text-2xl font-bold mb-8 leading-tight">Ερώτηση...</p>
+            
+            <div id="type-standard" class="w-full hidden flex-col items-center gap-4 mb-4">
+                <input type="text" id="answer-input" class="w-full input-field text-center" autocomplete="off" placeholder="Γράψε την απάντηση...">
+                <button onclick="revealAnswer()" class="btn-yellow w-full py-4 text-2xl">ΥΠΟΒΟΛΗ</button>
+            </div>
+
+            <div id="judge-section" class="w-full hidden flex-col items-center gap-6">
+                <div class="bg-slate-700 w-full p-4 rounded-2xl border-2 border-emerald-500">
+                    <p class="text-emerald-300 font-bold uppercase text-sm mb-1">Η ΣΩΣΤΗ ΑΠΑΝΤΗΣΗ ΕΙΝΑΙ:</p>
+                    <p id="correct-answer-text" class="text-3xl font-black">---</p>
+                </div>
+                <div class="flex gap-4 w-full">
+                    <button onclick="answerQuestion(true)" class="flex-1 btn-green py-4 text-xl">ΝΑΙ (ΣΩΣΤΟ)</button>
+                    <button onclick="answerQuestion(false)" class="flex-1 btn-red py-4 text-xl">ΟΧΙ (ΛΑΘΟΣ)</button>
+                </div>
+            </div>
+
+            <div id="type-higher-lower" class="w-full hidden flex-col sm:flex-row gap-4 mb-4">
+                <button onclick="guessHigherLower('higher')" class="flex-1 btn-blue py-6 text-2xl flex flex-col items-center justify-center"><span class="text-4xl mb-2">⬆️</span>HIGHER</button>
+                <button onclick="guessHigherLower('lower')" class="flex-1 btn-red py-6 text-2xl flex flex-col items-center justify-center"><span class="text-4xl mb-2">⬇️</span>LOWER</button>
+            </div>
+
+            <div id="type-top-5" class="w-full hidden flex-col items-center gap-3 mb-4">
+                <div class="flex justify-between w-full px-2 mb-2 text-lg"><span class="text-emerald-400 font-bold" id="top5-found-text">0/5</span><span class="text-rose-400 font-bold" id="top5-lives-text">0/1</span></div>
+                <div class="w-full flex flex-col gap-2 mb-4">
+                    <div id="slot-0" class="w-full bg-slate-700 border border-slate-500 py-3 px-4 rounded-xl text-left font-bold text-slate-400">1. <span class="text-white ml-2 hidden"></span></div>
+                    <div id="slot-1" class="w-full bg-slate-700 border border-slate-500 py-3 px-4 rounded-xl text-left font-bold text-slate-400">2. <span class="text-white ml-2 hidden"></span></div>
+                    <div id="slot-2" class="w-full bg-slate-700 border border-slate-500 py-3 px-4 rounded-xl text-left font-bold text-slate-400">3. <span class="text-white ml-2 hidden"></span></div>
+                    <div id="slot-3" class="w-full bg-slate-700 border border-slate-500 py-3 px-4 rounded-xl text-left font-bold text-slate-400">4. <span class="text-white ml-2 hidden"></span></div>
+                    <div id="slot-4" class="w-full bg-slate-700 border border-slate-500 py-3 px-4 rounded-xl text-left font-bold text-slate-400">5. <span class="text-white ml-2 hidden"></span></div>
+                </div>
+                <div id="top5-input-area" class="w-full flex gap-3">
+                    <input type="text" id="top5-input" class="flex-1 input-field" autocomplete="off">
+                    <button onclick="guessTop5()" class="btn-yellow px-8 text-2xl">▶</button>
+                </div>
+                <button id="top5-continue-btn" onclick="endTurn()" class="hidden w-full bg-slate-600 text-white font-black text-xl py-4 mt-4 rounded-xl">ΣΥΝΕΧΕΙΑ</button>
+            </div>
+
+            <div id="type-multiple-choice" class="w-full hidden grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
+                <button onclick="guessMultipleChoice(0)" id="mc-btn-0" class="w-full btn-blue py-6 text-xl">Α</button>
+                <button onclick="guessMultipleChoice(1)" id="mc-btn-1" class="w-full btn-blue py-6 text-xl">Β</button>
+                <button onclick="guessMultipleChoice(2)" id="mc-btn-2" class="w-full btn-blue py-6 text-xl">Γ</button>
+                <button onclick="guessMultipleChoice(3)" id="mc-btn-3" class="w-full btn-blue py-6 text-xl">Δ</button>
+            </div>
+            
+            <div id="type-50-50" class="w-full hidden flex-col sm:flex-row gap-4 mb-4">
+                <button onclick="guess5050(0)" id="pen-btn-0" class="flex-1 bg-slate-700 hover:bg-slate-600 text-white border-4 border-emerald-400 font-black text-2xl py-8 rounded-2xl"></button>
+                <button onclick="guess5050(1)" id="pen-btn-1" class="flex-1 bg-slate-700 hover:bg-slate-600 text-white border-4 border-emerald-400 font-black text-2xl py-8 rounded-2xl"></button>
+            </div>
+
+            <div id="type-who-am-i" class="w-full hidden flex-col items-center gap-4 mb-4">
+                <div class="bg-slate-700 p-6 rounded-2xl border-2 border-emerald-500 w-full text-left mb-2">
+                    <ul id="who-am-i-clues" class="list-disc list-outside ml-6 text-xl font-bold space-y-4"></ul>
+                </div>
+                <input type="text" id="whoami-input" class="w-full input-field text-center" autocomplete="off">
+                <button onclick="revealWhoAmIAnswer()" class="btn-yellow w-full py-4 text-2xl">ΥΠΟΒΟΛΗ</button>
+            </div>
+
+            <div id="auto-result-section" class="w-full hidden flex-col items-center gap-6">
+                <div class="bg-slate-700 w-full p-6 rounded-2xl border-2 border-slate-500 text-center">
+                    <p id="auto-result-message" class="text-4xl font-black mb-4"></p>
+                    <p class="text-emerald-300 font-bold uppercase text-sm mb-2">Η ΣΩΣΤΗ ΑΠΑΝΤΗΣΗ ΗΤΑΝ:</p>
+                    <p id="auto-correct-answer" class="text-3xl font-black text-white"></p>
+                </div>
+                <button onclick="endTurn()" class="w-full bg-slate-600 hover:bg-slate-500 text-white font-black text-2xl py-5 rounded-xl uppercase">ΣΥΝΕΧΕΙΑ</button>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="script-couch.js"></script>
+
+    <div id="discord-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm hidden items-center justify-center z-[100] p-4">
+    <div class="glass-panel border-2 border-indigo-500 p-6 md:p-8 max-w-lg w-full relative shadow-[0_0_20px_rgba(99,102,241,0.3)]">
+        
+        <button onclick="closeDiscordModal()" class="absolute top-2 right-4 text-gray-400 hover:text-white text-4xl font-black transition">
+            &times;
+        </button>
+        
+        <h2 class="text-3xl font-black text-white mb-4 text-center">ΒΟΗΘΗΣΕ ΣΤΗΝ ΔΗΜΙΟΥΡΓΙΑ ΤΩΝ QUIZ!✍🏻</h2>
+        <p class="text-gray-200 mb-8 text-center text-lg leading-relaxed">
+            Θέλεις να δεις τις δικές σου ερωτήσεις στο παιχνίδι;<br>
+            Μπες στο <strong>Discord</strong> μας, πρότεινε τις δικές σου ερωτήσεις και κατηγορίες και βοήθησε να μεγαλώσουμε το Quiz!
+        </p>
+        <div class="flex justify-center">
+            <a href="https://discord.gg/jRrHZ4a7sP" target="_blank" class="bg-[#5865F2] hover:bg-[#4752C4] text-white text-lg font-black py-3 px-8 rounded-xl transition-all hover:scale-105 shadow-lg">
+                JOIN DISCORD
+            </a>
+        </div>
+    </div>
+</div>
+   
+   
+
+
+</body>
+</html>

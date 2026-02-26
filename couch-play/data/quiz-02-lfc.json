@@ -1,0 +1,150 @@
+{
+  "quizTitle": "🔴Liverpool FC Special🔴", 
+  "categories": [
+    {
+      "name": "Ιστορία",
+      "logo": "📖",
+      "questions": [
+        { "level": 1, "points": 1, "type": "standard", "questionText": "Ποιό είναι το έτος ίδρυσης της Λίβερπουλ;", "correctAnswer": "1892" },
+        { "level": 2, "points": 2, "type": "standard", "questionText": "Πόσα League Cup έχει η Λίβερπουλ;", "correctAnswer": "10" },
+        { "level": 3, "points": 3, "type": "standard", "questionText": "Ποιός είναι ο δεύτερος σκόρερ στην ιστορία της Λίβερπουλ μετά τον Ian Rush;", "correctAnswer": "Roger Hunt (280 goals)" }
+      ]
+    },
+     {
+      "name": "Γεωγραφία",
+      "logo": "🌍",
+      "questions": [
+        { "level": 1, "points": 1, "type": "standard", "questionText": "Ποιά είναι η δεύτερη υπηκοότητα του Jeremie Frimpong;", "correctAnswer": "Γκάνα" },
+        { "level": 2, "points": 2, "type": "standard", "questionText": "Σε ποιό γήπεδο σήκωσε η Λίβερπουλ το 6ο της Champions League;", "correctAnswer": "Metropolitano Stadium" },
+        { "level": 3, "points": 3, "type": "standard", "questionText": "Ποιά είναι η δεύτερη υπηκοότητα του Rio Ngumoha;", "correctAnswer": "Νιγηρία" }
+      ]
+    },
+  
+    {
+      "name": "Top 5",
+      "logo": "🔝",
+      "questions": [
+        { "level": 1, "points": 3, "type": "top_5", "questionText": "Ποιές είναι οι 5 ακριβότερες πωλήσεις της Λίβερπουλ;", "correctAnswers": [["Philippe Coutinho €135.00m", "coutinho","κουτινιο","Philippe Coutinho"], ["Luis Suarez €81.72m", "suarez", "σουαρεζ","Luis Suarez"], ["Luis Diaz €70.00m", "diaz","λουις ντιαζ","ντιαζ","Luis Diaz"], ["Raheem Sterling €63.70m", "sterling","στερλινκ","ραχιμ στερλινκ","Raheem Sterling"], ["Fernando Torres €58.50m", "torres", "τορες","τορρες","φερναντο τορρες","φερναντο τορες","tores","fernando tores","fernando torres"]] },
+        { "level": 2, "points": 3, "type": "top_5", "questionText": "Ποιοί είναι οι 5 πρώτοι σκόρερ της Λίβερπουλ στο Champions League; (1992-2026).", "correctAnswers": [["Mohamed Salah (45 Goals)", "σαλαχ","salah","mo salah","μο σαλαχ","μοχαμεντ σαλαχ","Mohamed Salah"], ["Sadio Mane (24 Goals)","Sadio Mane","mane","μανε","σαντιο μανε","sadio"], ["Roberto Firmino (22 Goals)","Roberto Firmino","firmino","ρομπερτο φιρμινο","φιρμινο","φιρμινιο"], ["Steven Gerrard (21 Goals)","Steven Gerrard","gerrard","stevie g","τζεραρντ","στιβεν τζεραρντ","στιβι τζι"], ["Luis Garcia (10 Goals)","Luis Garcia","garcia","γκαρσια","λουις γκαρσιαχ"]] }
+        
+      ]
+    },
+     {
+      "name": "Missing XI",
+      "logo": "🧩",
+      "questions": [
+        { "level": 1, "points": 3, "type": "standard","questionText": "FA Cup Final 2022: Liverpool vs Chelsea 0-0", "image":"images/quiz-02-lfc/facup22.jpeg" ,"correctAnswer": "Naby Keita" },
+        { "level": 2, "points": 3, "type": "standard", "questionText": "Πρώτο ματς του Κλόπ στον πάγκο: Tottenham vs Liverpool 0-0","image":"images/quiz-02-lfc/firstkloppsmatch.jpeg" ,"correctAnswer": "Adam Lallana"}
+      ]
+    },
+    
+    {
+      "name": "Who Am I",
+      "logo":"👤",
+      "questions": [
+        { "level": 1, "points": 1, "type": "who_am_i","questionText": "Ποιος παίκτης είμαι;", "clues": ["Κατέκτησα το πρωτάθλημα με την Λίβερπουλ.", "Έχω βγει πρώτος σκόρερ στο Copa America.", "Στα ξεκηνίματα μου οι γιατροί αποθάρρυναν τις ομάδες απο το να με αποκτήσουν."], "correctAnswer": "Luis Diaz" },
+        { "level": 2, "points": 2, "type": "who_am_i","questionText": "Ποιος παίκτης είμαι;", "clues": ["Ήρθα στην Λίβερπουλ δανεικός.", "Βγήκα πρώτος σκόρερ στην Premier League την σεζόν 08/09.", "Έχω παίξει σε 7 χώρες."], "correctAnswer": "Nicolas Anelka" }
+        
+      ]
+    },
+    {
+      "name": "Guess The  Score",
+      "logo": "📟",
+      "questions": [
+        { "level": 1, "points": 1, "type": "standard", "questionText": "Liverpool vs Tottenham (27/4/25). Το ματς το οποίο η Λίβερπουλ πήρε μαθηματικά το πρωτάθλημα.", "correctAnswer": "5-1" },
+        { "level": 2, "points": 2, "type": "standard", "questionText": "Liverpool vs Wolves (22/5/22). Τελευταία αγωνιστική που έκρινε το πρωτάθλημα. Την ίδια ώρα η Manchester City έπαιζε με την Aston Villa (3-2).", "correctAnswer": "3-1" }
+      ]
+    },
+     {
+      "name": "Photo Quiz",
+      "logo": "📷",
+      "questions": [
+        { "level": 1, "points": 1, "type": "standard","questionText": "Ποίος είναι ο παίκτης στην φωτογραφία;", "image":"images/quiz-02-lfc/leiva-blur.png" ,"correctAnswer": "Lucas Leiva" ,"answerImage": "images/quiz-02-lfc/leiva-reveal.webp"},
+        { "level": 2, "points": 2, "type": "standard", "questionText": "Ποίος είναι ο παίκτης στην φωτογραφία;","image":"images/quiz-02-lfc/poulsen-blur.png" ,"correctAnswer": "Christian Poulsen", "answerImage": "images/quiz-02-lfc/poulsen-reveal.jpg  "}
+      ]
+    },
+    {
+      "name": "Higher-Lower",
+       "logo": "📊",
+      "questions": [
+        { "level": 1, "points": 1, "type": "higher_lower", "questionText": "Ο Roberto Firmino έχει 111 γκόλ με την φανέλα της Λίβερπουλ. Ο Sadio Mane έχει περισσότερα ή λιγότερα;", "correctAnswer": "Higher (120)" },
+        { "level": 2, "points": 1, "type": "higher_lower", "questionText": "Ο James Milner έχει 332 συμμετοχές με την φανέλα της Λίβερπουλ. Ο Trent Alexander-Arnold έχει περισσότερες ή λιγότερες;", "correctAnswer": "Higher (354)" }
+  
+      ]
+    }
+  ],
+  "penalties": [
+  
+    { 
+      "questionText": "Ποιά μεταγραφή του Neymar ήταν πιο ακριβή;", 
+      "options": ["Σάντος->Μπαρτσελόνα", "PSG->Αλ Χιλάλ"], 
+      "correctIndex": 1 
+    },
+     { 
+      "questionText": "Ποιός έχει παραπάνω ασίστ στην Premier League;", 
+      "options": ["Trent Alexander-Arnold", "Andrew Robertson"], 
+      "correctIndex": 0 
+    },
+    { 
+      "questionText": "Η Άρσεναλ έχει 13 πρωταθλήματα Αγγλίας", 
+      "options": ["ΣΩΣΤΟ", "ΛΑΘΟΣ"], 
+      "correctIndex": 0 
+    },
+    { 
+      "questionText": "Ο ΠΑΟΚ έχει 5 πρωταθλήματα Ελλάδος", 
+      "options": ["ΣΩΣΤΟ", "ΛΑΘΟΣ"], 
+      "correctIndex": 1 
+    },
+     { 
+      "questionText": "Έχει παίξει ο Hernán Crespo στην Μίλαν;", 
+      "options": ["ΝΑΙ", "ΟΧΙ"], 
+      "correctIndex": 0 
+    },
+    { 
+      "questionText": "Ποιός έχει παραπάνω πρωταθλήματα Ιταλίας;", 
+      "options": ["Ίντερ", "Μίλαν"], 
+      "correctIndex": 0 
+    },
+     { 
+      "questionText": "Ποιός έχει παραπάνω συμμετοχές στην Bundesliga;", 
+      "options": ["Oliver Kahn", "Manuel Neuer"], 
+      "correctIndex": 0 
+    },
+    { 
+      "questionText": "Ποιά είναι η δεύτερη υπηκοότητα του Jeremie Frimpong;", 
+      "options": ["Σουρινάμ", "Γκάνα"], 
+      "correctIndex": 1 
+    },
+    { 
+      "questionText": "Ο τελικός του Champions League το 2025 έγινε στο Μόναχο", 
+      "options": ["ΣΩΣΤΟ", "ΛΑΘΟΣ"], 
+      "correctIndex": 0 
+    },
+    { 
+      "questionText": "Ποιος είναι μεγαλύτερος σε ηλικία;", 
+      "options": ["Γιούργκεν Κλοπ", "Ζοσέ Μουρίνιο"], 
+      "correctIndex": 1 
+    },
+    { 
+      "questionText": "Τι ποσό έδωσε η Άρσεναλ για να αποκτήσει τον Martín Zubimendi", 
+      "options": ["70m € ", "75m € "], 
+      "correctIndex": 0 
+    },
+    { 
+      "questionText": "Ο Sergio Ramos έχει κατακτήσει 3 Champions League", 
+      "options": ["ΣΩΣΤΟ", "ΛΑΘΟΣ"], 
+      "correctIndex": 1 
+    },
+    { 
+      "questionText": "Ποιός έχει περισσότερες συμμετοχές με την φανέλα της Εθνικής Ελλάδος;", 
+      "options": ["Άγγελος Χαριστέας", "Αντώνης Νικοπολίδης"], 
+      "correctIndex": 1 
+    },
+     { 
+      "questionText": "Ο Neymar έχει περισσότερες ασίστ στην καριέρα του απο τον Cristiano Ronaldo", 
+      "options": ["ΣΩΣΤΟ", "ΛΑΘΟΣ"], 
+      "correctIndex": 1 
+    }
+  ]
+  
+}

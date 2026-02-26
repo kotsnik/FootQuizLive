@@ -1,0 +1,155 @@
+{
+  "quizTitle": "🦁Ηγετικό Ντεμπούτο🦁",
+  "categories": [
+
+    {
+      "name": "Ιστορία",
+      "logo": "📖",
+      "questions": [
+        { "level": 1, "points": 1, "type": "standard", "questionText": " Ποιος είναι ο μοναδικός Σέρβος που έχει βγει πρώτος σκόρερ στην Σούπερ Λιγκ;", "correctAnswer": "Aleksandar Prijovic" },
+        { "level": 2, "points": 2, "type": "standard", "questionText": "Ποσες ομαδες έχουν παρει την Πρεμιερ Λιγκ;(92/93-24/25)", "correctAnswer": "7" },
+        { "level": 3, "points": 3, "type": "standard", "questionText": "Εναντια σε ποιά ομάδα έπαιξε ο Lionel Messi το τελευταίο του παιχνίδι με την φανέλα της Μπαρτσελόνα;", "correctAnswer": "Θέλτα" }
+      ]
+    },
+
+    {
+      "name": "Γεωγραφία",
+      "logo": "🌍",
+      "questions": [
+        { "level": 1, "points": 1, "type": "standard", "questionText": "Σε ποια χωρα ειναι το Philips Stadion;", "correctAnswer": "Ολανδία" },
+        { "level": 2, "points": 2, "type": "standard", "questionText": "Σε ποσες χωρες εχει παιξει ο Philippe Coutinho;", "correctAnswer": "6" },
+        { "level": 3, "points": 3, "type": "standard", "questionText": "Σε ποιά χώρα εδρεύει η Σίγμα Όλομουτς", "correctAnswer": "Τσεχία" }
+      ]
+    },
+
+     {
+         "name": "Top 5",
+         "logo": "🔝",
+        "questions": [
+        { "level": 1, "points": 3, "type": "top_5", "questionText": "Ποιοί είναι οι τελευταίοι 5 προπονητές της Τότεναμ;(με τουλάχιστον 10 ματς στον πάγκο).", "correctAnswers": [["Thomas Frank", "thomas frank","frank","φρανκ","τομας φρανκ"], ["Ange Postecoglou", "Postecoglou", "postecoglou","ποστεκογλου","ange"], ["Antonio Conte", "Conte","conte","κοντε","Κοντε"], ["Nuno Espírito", "nuno espirito","espirito santos","santos","nuno santos","σαντος","εσπιριτο σαντος"], ["José Mourinho", "jose mourinho", "mourinho","jose","μουρινιο","ζοζε μουρινιο"]] },
+        { "level": 2, "points": 3, "type": "top_5", "questionText": "Ποιοί είναι οι τελευταίοι 5 προπονητές της Τσέλσι;(με τουλάχιστον 10 ματς στον πάγκο).", "correctAnswers": [["Liam Rosenior", "liam","rosenior","λιαμ ροζενιορ","ροζενιορ","λιαμ"], ["Enzo Maresca","μαρεσκα","ενζο μαρεσκα","ενζο","maresca","enzo"], ["Mauricio Pochettino","pochettino","pochetino","ποτσετινο","ποκετινο"], ["Frank Lampard","λαμπαρντ","lampard","frank"], ["Graham Potter","potter","poter","ποτερ","graham poter","graham"]] }
+        
+        ]
+         },
+
+         {
+      "name": "Missing XI",
+      "logo": "🧩",
+      "questions": [
+        { "level": 1, "points": 3, "type": "standard","questionText": "UCL Semi Finals 24/25: Arsenal vs PSG 0-1", "image":"images/arsenal-lineup.jpeg" ,"correctAnswer": "Jakub Kiwior" },
+        { "level": 2, "points": 3, "type": "standard", "questionText": "UCL Semi Finals 24/25: Barcelona vs Inter Milan 3-3","image":"images/inter-lineup.jpeg" ,"correctAnswer": "Henrikh Mkhitaryan"}
+      ]
+    },
+
+    {
+      "name": "Guess The Year",
+      "logo": "📅",
+      "questions": [
+        { "level": 1, "points": 2, "type": "standard","questionText": "Απο ποιό έτος είναι αυτό το στιγμιότυπο;", "image":"images/quiz1-messi_1.png" ,"correctAnswer": "2010" },
+        { "level": 2, "points": 2, "type": "standard", "questionText": " Ποιά χρονιά έγινε η μεταγραφή του Thibaut Courtois απο την Τσέλσι στην Ρεάλ Μαδρίτης;","correctAnswer": "2018"}
+      ]
+    },
+
+    {
+      "name": "Career Path",
+      "logo": "🛫",
+      "questions": [
+        { "level": 1, "points": 2, "type": "standard","questionText": "Σε ποιόν παίκτη ανήκει αυτό το βιογραφικό;", "image":"images/wout_weghorst.png" ,"correctAnswer": "Wout Weghorst" },
+        { "level": 2, "points": 2, "type": "standard", "questionText": "Σε ποιόν παίκτη ανήκει αυτό το βιογραφικό;","image":"images/haller.png" ,"correctAnswer": "Sébastien Haller"}
+      ]
+    },
+    {
+      "name": "Multiple Choice",
+      "logo": "🔢",
+      "questions": [
+        { "level": 1, "points": 1, "type": "multiple_choice", "questionText": "Πόσα πρωταθλήματα Ιταλίας έχει η Γιουβέντους;", "options": ["34", "26", "22", "36"], "correctIndex": 3 },
+        { "level": 2, "points": 1, "type": "multiple_choice", "questionText": "Ποιός απο τους παρακάτω έχει περισσότερες συμμετοχές με την φανέλα της Ρεάλ Μαδρίτης;", "options": ["Karim Benzema", "Cristiano Ronaldo", "Toni Kroos", "Luka Modric"], "correctIndex": 0 }
+      ]
+    },
+    {
+      "name": "Higher-Lower",
+       "logo": "📊",
+      "questions": [
+        { "level": 1, "points": 1, "type": "higher_lower", "questionText": "Ο Steven Gerrard έχει 504 συμμετοχές στην Premier League. Ο Paul Scholes έχει περισσότερες ή λιγότερες;", "correctAnswer": "Lower (499)" },
+        { "level": 2, "points": 1, "type": "higher_lower", "questionText": "Ο Neymar έχει 8 γκόλ σε τελική φάση Μουντιάλ. Ο Luis Suarez έχει περισσότερα ή λιγότερα;", "correctAnswer": "Lower (7)" }
+  
+      ]
+    }
+
+
+    ],
+    "penalties": [
+    { 
+      "questionText": "Ποιά είναι η δεύτερη υπηκοότητα του Jeremie Frimpong;", 
+      "options": ["Σουρινάμ", "Γκάνα"], 
+      "correctIndex": 1 
+    },
+    { 
+      "questionText": "Ο τελικός του Champions League το 2025 έγινε στο Μόναχο", 
+      "options": ["ΣΩΣΤΟ", "ΛΑΘΟΣ"], 
+      "correctIndex": 0 
+    },
+    { 
+      "questionText": "Ποιος είναι μεγαλύτερος σε ηλικία;", 
+      "options": ["Γιούργκεν Κλοπ", "Ζοσέ Μουρίνιο"], 
+      "correctIndex": 1 
+    },
+    { 
+      "questionText": "Τι ποσό έδωσε η Άρσεναλ για να αποκτήσει τον Martín Zubimendi", 
+      "options": ["70m € ", "75m € "], 
+      "correctIndex": 0 
+    },
+    { 
+      "questionText": "Ο Sergio Ramos έχει κατακτήσει 3 Champions League", 
+      "options": ["ΣΩΣΤΟ", "ΛΑΘΟΣ"], 
+      "correctIndex": 1 
+    },
+    { 
+      "questionText": "Ποιός έχει περισσότερες συμμετοχές με την φανέλα της Εθνικής Ελλάδος;", 
+      "options": ["Άγγελος Χαριστέας", "Αντώνης Νικοπολίδης"], 
+      "correctIndex": 1 
+    },
+     { 
+      "questionText": "Ο Neymar έχει περισσότερες ασίστ στην καριέρα του απο τον Cristiano Ronaldo", 
+      "options": ["ΣΩΣΤΟ", "ΛΑΘΟΣ"], 
+      "correctIndex": 1 
+    },
+    { 
+      "questionText": "Ποιά μεταγραφή του Neymar ήταν πιο ακριβή;", 
+      "options": ["Σάντος->Μπαρτσελόνα", "PSG->Αλ Χιλάλ"], 
+      "correctIndex": 1 
+    },
+     { 
+      "questionText": "Ποιός έχει παραπάνω ασίστ στην Premier League;", 
+      "options": ["Trent Alexander-Arnold", "Andrew Robertson"], 
+      "correctIndex": 0 
+    },
+    { 
+      "questionText": "Η Άρσεναλ έχει 13 πρωταθλήματα Αγγλίας", 
+      "options": ["ΣΩΣΤΟ", "ΛΑΘΟΣ"], 
+      "correctIndex": 0 
+    },
+    { 
+      "questionText": "Ο ΠΑΟΚ έχει 5 πρωταθλήματα Ελλάδος", 
+      "options": ["ΣΩΣΤΟ", "ΛΑΘΟΣ"], 
+      "correctIndex": 1 
+    },
+     { 
+      "questionText": "Έχει παίξει ο Hernán Crespo στην Μίλαν;", 
+      "options": ["ΝΑΙ", "ΟΧΙ"], 
+      "correctIndex": 0 
+    },
+    { 
+      "questionText": "Ποιός έχει παραπάνω πρωταθλήματα Ιταλίας;", 
+      "options": ["Ίντερ", "Μίλαν"], 
+      "correctIndex": 0 
+    },
+     { 
+      "questionText": "Ποιός έχει παραπάνω συμμετοχές στην Bundesliga;", 
+      "options": ["Oliver Kahn", "Manuel Neuer"], 
+      "correctIndex": 0 
+    }
+  ]
+}
+
+
