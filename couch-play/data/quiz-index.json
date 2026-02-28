@@ -1,6 +1,5 @@
 [
+  {"file":"data/quiz-02.json", "title":"⚽Quiz #2"},
     {"file": "data/quiz-02-lfc.json", "title": "🔴Liverpool FC Special🔴", "theme":"red","logo":"images/themed-quiz-logos/lfc-logo.png"},
-  { "file": "data/test1.json", "title": "Quiz #1:🦁Ηγετικό Ντεμπούτο🦁"},
-    {"file":"data/quiz-03-mpamfc.json", "title": "🟠MPAM FC Special🟠", "theme":"orange","logo":"images/themed-quiz-logos/mpamfc-logo.png"}
-  
+  { "file": "data/test1.json", "title": "⚽Quiz #1: Ντεμπούτο"} 
 ]

@@ -24,8 +24,8 @@
       "name": "Top 5",
       "logo": "🔝",
       "questions": [
-        { "level": 1, "points": 3, "type": "top_5", "questionText": "Ποιές είναι οι 5 ακριβότερες πωλήσεις της Λίβερπουλ;", "correctAnswers": [["Philippe Coutinho €135.00m", "coutinho","κουτινιο","Philippe Coutinho"], ["Luis Suarez €81.72m", "suarez", "σουαρεζ","Luis Suarez"], ["Luis Diaz €70.00m", "diaz","λουις ντιαζ","ντιαζ","Luis Diaz"], ["Raheem Sterling €63.70m", "sterling","στερλινκ","ραχιμ στερλινκ","Raheem Sterling"], ["Fernando Torres €58.50m", "torres", "τορες","τορρες","φερναντο τορρες","φερναντο τορες","tores","fernando tores","fernando torres"]] },
-        { "level": 2, "points": 3, "type": "top_5", "questionText": "Ποιοί είναι οι 5 πρώτοι σκόρερ της Λίβερπουλ στο Champions League; (1992-2026).", "correctAnswers": [["Mohamed Salah (45 Goals)", "σαλαχ","salah","mo salah","μο σαλαχ","μοχαμεντ σαλαχ","Mohamed Salah"], ["Sadio Mane (24 Goals)","Sadio Mane","mane","μανε","σαντιο μανε","sadio"], ["Roberto Firmino (22 Goals)","Roberto Firmino","firmino","ρομπερτο φιρμινο","φιρμινο","φιρμινιο"], ["Steven Gerrard (21 Goals)","Steven Gerrard","gerrard","stevie g","τζεραρντ","στιβεν τζεραρντ","στιβι τζι"], ["Luis Garcia (10 Goals)","Luis Garcia","garcia","γκαρσια","λουις γκαρσιαχ"]] }
+        { "level": 1, "points": 3, "type": "top_5", "questionText": "Ποιές είναι οι 5 ακριβότερες πωλήσεις της Λίβερπουλ;\n(παρακαλώ προσέξτε την ορθογραφία των ονομάτων.Γράψτε ΜΟΝΟ στα αγγλικά)", "correctAnswers": [["Philippe Coutinho €135.00m", "coutinho","Philippe Coutinho","philippe coutinho"], ["Luis Suarez €81.72m", "suarez","Luis Suarez","luis suarez"], ["Luis Diaz €70.00m", "diaz","Luis Diaz","luis diaz"], ["Raheem Sterling €63.70m", "sterling","Raheem Sterling","raheem sterling"], ["Fernando Torres €58.50m", "torres","tores","fernando tores","fernando torres"]] },
+        { "level": 2, "points": 3, "type": "top_5", "questionText": "Ποιοί είναι οι 5 πρώτοι σκόρερ της Λίβερπουλ στο Champions League; (1992-2026).\n(παρακαλώ προσέξτε την ορθογραφία των ονομάτων.Γράψτε ΜΟΝΟ στα αγγλικά)", "correctAnswers": [["Mohamed Salah (45 Goals)","salah","mo salah","Mohamed Salah","mohamed salah"], ["Sadio Mane (24 Goals)","Sadio Mane","mane","sadio","sadio mane"], ["Roberto Firmino (22 Goals)","Roberto Firmino","firmino","roberto firmino"], ["Steven Gerrard (21 Goals)","Steven Gerrard","gerrard","steven gerrard"], ["Luis Garcia (10 Goals)","Luis Garcia","garcia","luis garcia"]] }
         
       ]
     },
@@ -144,7 +144,7 @@
       "questionText": "Ο Neymar έχει περισσότερες ασίστ στην καριέρα του απο τον Cristiano Ronaldo", 
       "options": ["ΣΩΣΤΟ", "ΛΑΘΟΣ"], 
       "correctIndex": 1 
-    }
+    } 
   ]
   
 }

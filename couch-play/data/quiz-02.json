@@ -1,0 +1,182 @@
+{
+  "quizTitle": "⚽Quiz #2",
+  "categories":[
+        {
+      "name": "Ιστορία",
+      "logo": "📖",
+      "questions": [
+        { "level": 1, "points": 1, "type": "standard", "questionText": "Πόσα πρωταθλήματα Αγγλίας έχει η Chelsea;", "correctAnswer": "6" },
+        { "level": 2, "points": 2, "type": "standard", "questionText": "Ποιά εθνική ομάδα σόκαρε την Βραζιλία στο Μουντιάλ του 1950 κερδίζοντας την 2-1 στο Maracana,σε ένα παιχνίδι που είναι γνωστό ως Maracanazo;", "correctAnswer": "Ουρουγουάη" },
+        { "level": 3, "points": 3, "type": "standard", "questionText": "Ποιός είναι ο παίκτης με τις περισσότερες κόκκινες κάρτες στην ιστορία του Europa League/Κύπελλο UEFA;", "correctAnswer": "Fabio Canavaro (4) " }
+      ]
+    },
+    {
+      "name": "Γεωγραφία",
+      "logo": "🌍",
+      "questions": [
+        { "level": 1, "points": 1, "type": "standard", "questionText": "Σε ποιά χώρα θα γίνει ο τελικός του Champions League φέτος;(2026)", "correctAnswer": "Ουγγαρία" },
+        { "level": 2, "points": 2, "type": "standard", "questionText": "Σε ποιά πόλη θα γίνει ο τελικός του Conference League φέτος;(2026)", "correctAnswer": "Λειψία" },
+        { "level": 3, "points": 3, "type": "standard", "questionText": "Σε ποιά χώρα εδρεύει η Ντρίτα;", "correctAnswer": "Κόσοβο" }
+      ]
+    },
+    {
+      "name": "Guess The Logo",
+      "logo": "🛑",
+      "questions": [  
+        { "level": 1, "points": 1, "type": "standard","questionText": "Σε ποιά ομάδα ανήκει αυτό το Logo;", "image":"images/quiz-02/toulouse.png" ,"correctAnswer": "Toulouse" ,"answerImage": "images/quiz-02/toulouse2.png"},
+        { "level": 2, "points": 2, "type": "standard", "questionText": "Σε ποιά ομάδα ανήκει αυτό το Logo;","image":"images/quiz-02/WESTERLO1.jpg" ,"correctAnswer": "K.V.C Westerlo", "answerImage": "images/quiz-02/WESTERLO.jpg"},
+         { "level": 3, "points": 3, "type": "standard", "questionText": "Σε ποιά ομάδα ανήκει αυτό το Logo;","image":"images/quiz-02/livingston.png" ,"correctAnswer": "Livingston F.C", "answerImage": "images/quiz-02/livingston2.png"}
+
+      ]
+    },
+     {
+      "name": "Top 5",
+      "logo": "🔝",
+      "questions": [
+        { "level": 1, "points": 3, "type": "top_5", "questionText": "Ποιές είναι οι 5 ακριβότερες μεταγραφές της La Liga το καλοκαίρι του 2025;\n(παρακαλώ προσέξτε την ορθογραφία των ονομάτων.Γράψτε ΜΟΝΟ στα αγγλικά)", "correctAnswers": [["Dean Huijsen €62.5m", "Dean Huijsen","Huijsen","huijsen","hujisen","dean hujisen","dean huijsen"], ["Álvaro Carreras €50m", "Alvaro Carreras", "carreras","careras","alvaro carreras"], ["Franco Mastantuono €45m", "Mastantuono","mastantuono","Franco Mastantuono","manstantuono"], ["Álex Baena €42m", "Alex Baena","baena","alex baena"], ["Georges Mikautadze €31m","mikautadze"]] },
+        { "level": 2, "points": 3, "type": "top_5", "questionText": "Ποιές είναι οι 5 ακριβότερες πωλήσεις της Ελληνικής Super League το καλοκαίρι του 2025;\n(παρακαλώ προσέξτε την ορθογραφία των ονομάτων.Γράψτε ΜΟΝΟ στα αγγλικά)", "correctAnswers": [["Charalampos Kostoulas €35m", "Kostoulas","kostoulas","Charalampos Kostoulas","mpampis kostoulas","charalampos kostoulas"], ["Fotis Ioannidis €22m","Fotis Ioannidis","ioannidis","ioanidis","fotis","fotis ioannidis"], ["Georgios Vagiannidis €12m","Georgios Vagiannidis","George Vagiannidis","Giorgos Vagiannidis","Vagiannidis","vagiannidis","giorgos vagiannidis"], ["Nemanja Maksimovic €5m","Nemanja Maksimovic","Maksimovic","maksimovic"], ["Dominik Kotarski €5m","Dominik Kotarski","Kotarski","kotarski"]] }
+        
+      ]
+    },
+     {
+      "name": "Teammates Web",
+      "logo":"👥",
+      "questions": [
+        { "level": 1, "points": 3, "type": "who_am_i","questionText": "Έχω παίξει συμπαίκτης με τους παρακάτω.\nΠοιος παίκτης είμαι;", "clues": ["Luis Muriel", "Gonzalo Higuaín", "Thibaut Courtois","Henrikh Mkhitaryan"], "correctAnswer": "Juan Cuadrado" },
+        { "level": 2, "points": 3, "type": "who_am_i","questionText": "Έχω παίξει συμπαίκτης με τους παρακάτω.\nΠοιος παίκτης είμαι;", "clues": ["Georgios Karagounis", "Dani Alves", "Edinson Cavani","Frank Lampard"], "correctAnswer": "David Luiz" }
+        
+      ]
+    },
+  
+  
+     {
+      "name": "Missing XI",
+      "logo": "🧩",
+      "questions": [
+        { "level": 1, "points": 3, "type": "standard","questionText": "UCL Final 2020 PSG vs Bayern Munich 0-1" ,"image":"images/quiz-02/psg2020.png" ,"correctAnswer": "Juan Bernat" },
+        { "level": 2, "points": 3, "type": "standard", "questionText": "UCL Final 2019 Tottenham vs Liverpool 0-2","image":"images/quiz-02/spurs2019.png" ,"correctAnswer": "Harry Winks"}
+      ]
+    },
+    {
+      "name": "Career Path",
+      "logo": "🛫",
+      "questions": [
+        { "level": 1, "points": 2, "type": "standard","questionText": "Σε ποιόν παίκτη ανήκει αυτό το βιογραφικό;", "image":"images/quiz-02/mandada-path.png" ,"correctAnswer": "Steve Mandanda"},
+        { "level": 2, "points": 2, "type": "standard", "questionText": "Σε ποιόν παίκτη ανήκει αυτό το βιογραφικό;","image":"images/quiz-02/accerbi-path.png" ,"correctAnswer": "Francesco Acerbi"}
+      ]
+    },
+     {
+      "name": "Multiple Choice",
+      "logo": "🔢",
+      "questions": [
+        { "level": 1, "points": 1, "type": "multiple_choice", "questionText": "Σε ποιά χώρα γεννήθηκε ο Παναγιώτης Ρέτσος;", "options": ["Ολλανδία", "Ελλάδα", "Νότια Αφρική", "Γερμανία"], "correctIndex": 2 },
+        { "level": 2, "points": 1, "type": "multiple_choice", "questionText": "Ποιός απο τους παρακάτω έχει περισσότερα γκόλ στο Champions League;", "options": ["Mohamed Salah", "Ryan Giggs", "Neymar", "Zlatan Ibrahimovic"], "correctIndex": 0 }
+      ]
+    },
+     {
+      "name": "Photo Quiz",
+      "logo": "📷",
+      "questions": [
+        { "level": 1, "points": 1, "type": "standard","questionText": "Ποίος είναι ο κρυμμένος παίκτης στην φωτογραφία;", "image":"images/quiz-02/pq2-blur.jpeg" ,"correctAnswer": "Nemanja Vidić" ,"answerImage": "images/quiz-02/pq2-reveal.png"},
+        { "level": 2, "points": 1, "type": "standard", "questionText": "Ποίος είναι ο κρυμμένος παίκτης στην φωτογραφία;","image":"images/quiz-02/pq1-blur.png" ,"correctAnswer": "Michael Essien", "answerImage": "images/quiz-02/pq1-reveal.jpg  "}
+      ]
+    }
+
+
+
+    ],
+    "penalties": [
+       { 
+      "questionText": "Ποιά μεταγραφή ήταν πιο ακριβή;", 
+      "options": ["Darwin Núñez->Liverpool", "Martín Zubimendi->Arsenal"], 
+      "correctIndex": 0 
+    },
+    { 
+      "questionText": "Ποιός έχει περρισότερα γκόλ στο Champions League;", 
+      "options": ["Kylian Mbappé", "Raul"], 
+      "correctIndex": 1 
+    },
+    { 
+      "questionText": "Πόσα Champions League έχει η Chelsea;", 
+      "options": ["2", "3"], 
+      "correctIndex": 0 
+    },
+    { 
+      "questionText": "Ποιός έχει περρισότερες συμμετοχές στο Champions League;", 
+      "options": ["Robert Lewandowski", "Karim Benzema"], 
+      "correctIndex": 1 
+    },
+    
+    { 
+      "questionText": "Ποιά μεταγραφή του Neymar ήταν πιο ακριβή;", 
+      "options": ["Σάντος->Μπαρτσελόνα", "PSG->Αλ Χιλάλ"], 
+      "correctIndex": 1 
+    },
+     { 
+      "questionText": "Ποιός έχει παραπάνω ασίστ στην Premier League;", 
+      "options": ["Trent Alexander-Arnold", "Andrew Robertson"], 
+      "correctIndex": 0 
+    },
+    { 
+      "questionText": "Η Άρσεναλ έχει 13 πρωταθλήματα Αγγλίας", 
+      "options": ["ΣΩΣΤΟ", "ΛΑΘΟΣ"], 
+      "correctIndex": 0 
+    },
+    { 
+      "questionText": "Ο ΠΑΟΚ έχει 5 πρωταθλήματα Ελλάδος", 
+      "options": ["ΣΩΣΤΟ", "ΛΑΘΟΣ"], 
+      "correctIndex": 1 
+    },
+     { 
+      "questionText": "Έχει παίξει ο Hernán Crespo στην Μίλαν;", 
+      "options": ["ΝΑΙ", "ΟΧΙ"], 
+      "correctIndex": 0 
+    },
+    { 
+      "questionText": "Ποιός έχει παραπάνω πρωταθλήματα Ιταλίας;", 
+      "options": ["Ίντερ", "Μίλαν"], 
+      "correctIndex": 0 
+    },
+     { 
+      "questionText": "Ποιός έχει παραπάνω συμμετοχές στην Bundesliga;", 
+      "options": ["Oliver Kahn", "Manuel Neuer"], 
+      "correctIndex": 0 
+    },
+    { 
+      "questionText": "Ποιά είναι η δεύτερη υπηκοότητα του Jeremie Frimpong;", 
+      "options": ["Σουρινάμ", "Γκάνα"], 
+      "correctIndex": 1 
+    },
+    { 
+      "questionText": "Ο τελικός του Champions League το 2025 έγινε στο Μόναχο", 
+      "options": ["ΣΩΣΤΟ", "ΛΑΘΟΣ"], 
+      "correctIndex": 0 
+    },
+    { 
+      "questionText": "Ποιος είναι μεγαλύτερος σε ηλικία;", 
+      "options": ["Γιούργκεν Κλοπ", "Ζοσέ Μουρίνιο"], 
+      "correctIndex": 1 
+    },
+    { 
+      "questionText": "Τι ποσό έδωσε η Άρσεναλ για να αποκτήσει τον Martín Zubimendi", 
+      "options": ["70m € ", "75m € "], 
+      "correctIndex": 0 
+    },
+    { 
+      "questionText": "Ο Sergio Ramos έχει κατακτήσει 3 Champions League", 
+      "options": ["ΣΩΣΤΟ", "ΛΑΘΟΣ"], 
+      "correctIndex": 1 
+    },
+    { 
+      "questionText": "Ποιός έχει περισσότερες συμμετοχές με την φανέλα της Εθνικής Ελλάδος;", 
+      "options": ["Άγγελος Χαριστέας", "Αντώνης Νικοπολίδης"], 
+      "correctIndex": 1 
+    },
+     { 
+      "questionText": "Ο Neymar έχει περισσότερες ασίστ στην καριέρα του απο τον Cristiano Ronaldo", 
+      "options": ["ΣΩΣΤΟ", "ΛΑΘΟΣ"], 
+      "correctIndex": 1 
+    } 
+  ]
+
+}
