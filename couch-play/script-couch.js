@@ -199,32 +199,86 @@
             }
         }
         
-        function resetTop5() {
-            top5Found = [false, false, false, false, false]; top5Mistakes = 0; top5CorrectCount = 0;
-            document.getElementById('top5-found-text').innerText = `Βρέθηκαν: 0/5`; document.getElementById('top5-lives-text').innerText = `Λάθη: 0/1`;
-            document.getElementById('top5-input-area').classList.remove('hidden'); document.getElementById('top5-continue-btn').classList.add('hidden'); document.getElementById('top5-input').value = "";
-            for(let i=0; i<5; i++) { let s = document.querySelector(`#slot-${i} span`); s.classList.add('hidden'); s.classList.remove('text-rose-400', 'text-emerald-400'); }
-        }
-
-        function guessTop5() {
-            let guess = document.getElementById('top5-input').value.trim().toLowerCase(); document.getElementById('top5-input').value = ""; if(guess === "") return;
-            let foundIndex = -1;
-            for(let i=0; i<currentQuestion.correctAnswers.length; i++) { if(!top5Found[i] && currentQuestion.correctAnswers[i].includes(guess)) { foundIndex = i; break; } }
-            if(foundIndex !== -1) {
-                top5Found[foundIndex] = true; top5CorrectCount++;
-                let slot = document.querySelector(`#slot-${foundIndex} span`); slot.innerText = currentQuestion.correctAnswers[foundIndex][0]; slot.classList.remove('hidden'); slot.classList.add('text-emerald-400');
-                if(top5CorrectCount === 5) endGameTop5();
-            } else {
-                top5Mistakes++; document.getElementById('top5-lives-text').innerText = `Λάθη: ${top5Mistakes}/1`;
-                if(top5Mistakes > 1) endGameTop5();
+                function resetTop5() {
+            top5Found = [false, false, false, false, false]; 
+            top5Mistakes = 0; 
+            top5CorrectCount = 0;
+            document.getElementById('top5-found-text').innerText = `Βρέθηκαν: 0/5`; 
+            document.getElementById('top5-lives-text').innerText = `Λάθη: 0/1`;
+            document.getElementById('top5-input-area').classList.remove('hidden'); 
+            document.getElementById('top5-continue-btn').classList.add('hidden'); 
+            document.getElementById('top5-input').value = "";
+            
+            for(let i=0; i<5; i++) { 
+                let s = document.querySelector(`#slot-${i} span`); 
+                s.classList.add('hidden'); 
+                // Καθαρίζουμε όλα τα χρώματα για να είμαστε σίγουροι ότι ξεκινάει καθαρό
+                s.classList.remove('text-rose-400', 'text-emerald-400', 'text-white'); 
             }
+            document.getElementById('top5-warning-modal').classList.remove('hidden');
         }
 
+           function guessTop5() {
+    let guess = document.getElementById('top5-input').value.trim().toLowerCase(); 
+    document.getElementById('top5-input').value = ""; 
+    if(guess === "") return;
+    
+    let foundIndex = -1;
+    for(let i=0; i<currentQuestion.correctAnswers.length; i++) { 
+        if(!top5Found[i] && currentQuestion.correctAnswers[i].some(ans => ans.toLowerCase() === guess)) { 
+            foundIndex = i; 
+            break; 
+        } 
+    }
+    
+    if(foundIndex !== -1) {
+        top5Found[foundIndex] = true; 
+        top5CorrectCount++;
+        
+        document.getElementById('top5-found-text').innerText = `Βρέθηκαν: ${top5CorrectCount}/5`;
+        
+        let slot = document.querySelector(`#slot-${foundIndex} span`); 
+        slot.innerText = currentQuestion.correctAnswers[foundIndex][0]; 
+        
+        slot.classList.remove('hidden', 'text-white', 'text-rose-400'); 
+        slot.classList.add('text-emerald-400');
+        
+        // --- ΠΑΙΖΕΙ Ο ΗΧΟΣ ΤΗΣ ΣΩΣΤΗΣ ΑΠΑΝΤΗΣΗΣ ---
+        sfxCorrect.currentTime = 0;
+        sfxCorrect.play().catch(e => console.log(e));
+        
+        if(top5CorrectCount === 5) endGameTop5();
+    } else {
+        top5Mistakes++; 
+        document.getElementById('top5-lives-text').innerText = `Λάθη: ${top5Mistakes}/1`;
+        
+        // --- ΠΑΙΖΕΙ Ο ΗΧΟΣ ΤΗΣ ΛΑΘΟΣ ΑΠΑΝΤΗΣΗΣ ---
+        sfxWrong.currentTime = 0;
+        sfxWrong.play().catch(e => console.log(e));
+        
+        if(top5Mistakes > 1) endGameTop5();
+    }
+}
         function endGameTop5() {
-            document.getElementById('top5-input-area').classList.add('hidden'); document.getElementById('top5-continue-btn').classList.remove('hidden');
-            let pts = 0; if(top5CorrectCount === 5) pts = currentQuestion.points; else if(top5CorrectCount === 4) pts = 1; 
+            document.getElementById('top5-input-area').classList.add('hidden'); 
+            document.getElementById('top5-continue-btn').classList.remove('hidden');
+            
+            let pts = 0; 
+            if(top5CorrectCount === 5) pts = currentQuestion.points; 
+            else if(top5CorrectCount === 4) pts = 1; 
+            
             if(pts > 0) updateScore(pts);
-            for(let i=0; i<5; i++) { if(!top5Found[i]) { let slot = document.querySelector(`#slot-${i} span`); slot.innerText = currentQuestion.correctAnswers[i][0]; slot.classList.remove('hidden'); slot.classList.add('text-rose-400'); } }
+            
+            for(let i=0; i<5; i++) { 
+                if(!top5Found[i]) { 
+                    let slot = document.querySelector(`#slot-${i} span`); 
+                    slot.innerText = currentQuestion.correctAnswers[i][0]; 
+                    
+                    // Το κόκκινο για τα λάθη
+                    slot.classList.remove('hidden', 'text-white', 'text-emerald-400'); 
+                    slot.classList.add('text-rose-400'); 
+                } 
+            }
         }
 
         function takePenalty() {
@@ -347,4 +401,10 @@ function toggleRules() {
 function closeDiscordModal() {
     document.getElementById('discord-modal').classList.replace('flex', 'hidden');
 }
+
+window.closeTop5Warning = function() {
+    document.getElementById('top5-warning-modal').classList.add('hidden');
+    // Βάζει αυτόματα τον κέρσορα στο πεδίο κειμένου για ευκολία!
+    document.getElementById('top5-input').focus();
+};
    
