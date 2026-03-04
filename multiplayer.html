@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FootQuiz - Survival Multiplayer</title>
+    <link rel="icon" type="image/png" href="global-images/logo.png">
+    <script src="https://cdn.tailwindcss.com"></script> 
+
+    </head>
+<body class="bg-blue-900 text-white font-sans min-h-screen flex items-center justify-center">
+    
+    <div class="fixed inset-0 z-0 flex items-center justify-center opacity-20 pointer-events-none">
+        <span class="text-[500px] md:text-[800px]">⚽</span>
+    </div>
+
+    <div class="flex flex-col items-center justify-start w-full min-h-screen relative z-10 px-4 pt-4 md:pt-10">
+     <div class="absolute top-4 left-4 z-50">
+    <button id="backBtn" class="text-gray-400 hover:text-white transition-colors flex items-center gap-2 font-bold uppercase tracking-wider text-xs md:text-sm cursor-pointer">
+        &larr; ΠΙΣΩ
+    </button>
+</div>
+
+       <div id="lobby-screen" class="flex flex-col items-center justify-start w-full min-h-screen relative z-10 -mt-20">
+    
+    <div class="w-full flex flex-col items-center justify-center mb-6 pt-4 md:pt-8">
+        <img src="../global-images/logov1-removebg-preview.png" alt="FootQuiz Logo" 
+             class="h-64 md:h-80 w-auto drop-shadow-[0_0_30px_rgba(16,185,129,0.5)] brightness-0 invert object-contain -mb-20 md:-mb-24">
+        
+        <h1 class="text-4xl md:text-7xl font-black italic uppercase text-transparent bg-clip-text bg-gradient-to-b from-white to-emerald-400 tracking-tighter relative z-20 text-center">
+            SURVIVAL
+        </h1>
+        
+        <h2 class="text-lg md:text-xl font-bold text-yellow-400 uppercase tracking-[0.3em] drop-shadow-md -mt-2 text-center">
+            MULTIPLAYER
+        </h2>
+    </div>
+
+        <div id="name-container" class="w-full max-w-md relative z-20 mb-6">
+            <input type="text" id="playerName" placeholder="YOUR NAME (OPTIONAL)*" maxlength="12"
+                   class="w-full bg-gray-900/80 text-white border-2 border-gray-600 focus:border-green-400 rounded-xl p-4 text-center font-black text-xl uppercase tracking-widest outline-none transition-colors shadow-lg shadow-black/50">
+        </div>
+
+        <div id="action-buttons" class="flex flex-col md:flex-row w-full max-w-5xl gap-8 items-stretch justify-center relative">
+            
+            <div class="flex-1 bg-gray-900/80 backdrop-blur-md p-8 rounded-3xl border-2 border-gray-700 hover:border-blue-500 transition-all duration-300 shadow-2xl flex flex-col items-center justify-center relative overflow-hidden group">
+                <div class="absolute top-0 right-0 w-32 h-32 bg-blue-500/10 rounded-full blur-3xl -mr-10 -mt-10 transition-all group-hover:bg-blue-500/20"></div>
+                <div class="text-6xl mb-4 group-hover:scale-110 transition-transform duration-300 drop-shadow-lg">👑</div>
+                <h3 class="text-white font-black text-2xl mb-2 uppercase tracking-wide">CREATE A LOBBY</h3>
+                <p class="text-gray-400 text-sm text-center mb-8">Γίνε ο Host, φτιάξε το δικό σου lobby και κάλεσε τους φίλους σου.</p>
+                <button id="createLobbyBtn" class="w-full bg-gradient-to-r from-blue-700 to-blue-500 hover:from-blue-600 hover:to-blue-400 text-white py-4 rounded-xl font-black text-xl shadow-lg shadow-blue-500/30 transition-all transform hover:-translate-y-1">
+                    CREATE LOBBY
+                </button>
+            </div>
+
+            <div class="hidden md:flex flex-col items-center justify-center relative z-10">
+                <div class="h-full w-0.5 bg-gray-700 absolute"></div>
+                <div class="bg-gray-800 border-2 border-gray-600 text-gray-300 font-black text-lg rounded-full w-12 h-12 flex items-center justify-center z-10 shadow-lg">OR</div>
+            </div>
+
+            <div class="flex-1 bg-gray-900/80 backdrop-blur-md p-8 rounded-3xl border-2 border-gray-700 hover:border-green-500 transition-all duration-300 shadow-2xl flex flex-col items-center justify-center relative overflow-hidden group">
+                <div class="absolute top-0 left-0 w-32 h-32 bg-green-500/10 rounded-full blur-3xl -ml-10 -mt-10 transition-all group-hover:bg-green-500/20"></div>
+                <div class="text-6xl mb-4 group-hover:scale-110 transition-transform duration-300 drop-shadow-lg">🚀</div>
+                <h3 class="text-white font-black text-2xl mb-2 uppercase tracking-wide">JOIN A LOBBY</h3>
+                <p class="text-gray-400 text-sm text-center mb-8">Έχεις κωδικό; Βάλ' τον εδώ και μπες κατευθείαν στο παιχνίδι.</p>
+                <div class="flex w-full gap-3">
+                    <input type="text" id="roomCodeInput" placeholder="CODE..." maxlength="6"
+                           class="w-3/5 p-4 text-white bg-gray-800 font-black text-center rounded-xl outline-none border-2 border-gray-600 focus:border-green-400 uppercase tracking-widest text-lg placeholder-gray-500 transition-all shadow-inner">
+                    <button id="joinLobbyBtn" class="w-2/5 bg-gradient-to-r from-green-600 to-green-500 hover:from-green-500 hover:to-green-400 text-white rounded-xl font-black text-lg shadow-lg shadow-green-500/30 transition-all transform hover:-translate-y-1">
+                        JOIN
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div id="lobby-waiting-area" class="w-full max-w-3xl bg-black/60 p-6 rounded-2xl hidden border-2 border-yellow-500 relative z-30 mx-auto shadow-2xl">
+            <div class="bg-gray-900 p-3 rounded-xl mb-6 text-center border border-gray-700">
+                <p class="text-gray-400 text-sm font-bold uppercase mb-1">Κωδικος Δωματιου</p>
+                <h2 id="displayRoomCode" class="text-4xl font-black text-yellow-400 tracking-widest">---</h2>
+                <button id="copyLinkBtn" class="mt-3 bg-gray-700 hover:bg-gray-600 text-white text-sm py-2 px-4 rounded-lg flex items-center justify-center gap-2 mx-auto transition-colors">
+                      📋 Αντιγραφή Link
+                </button>
+            </div>
+            <h3 class="text-2xl font-bold mb-4 text-center">Παίκτες: <span id="playerCount" class="text-green-400">0</span>/100</h3>
+            <ul id="playersList" class="space-y-3 text-center text-xl font-medium max-h-60 overflow-y-auto custom-scrollbar"></ul>
+            
+            <button id="startGameBtn" class="w-full mt-6 bg-red-600 hover:bg-red-500 py-4 rounded-xl font-bold text-2xl shadow-xl transition-transform transform hover:scale-105 border-2 border-red-400 hidden animate-pulse">
+                🔥 START GAME 🔥
+            </button>
+            <p id="waitingMessage" class="mt-6 text-center text-sm text-yellow-400 animate-pulse hidden">Περιμένουμε τον Host να ξεκινήσει...</p>
+        </div>
+        <div id="game-screen" class="hidden flex-col items-center w-full max-w-4xl relative z-30 mt-4 md:mt-8">
+            
+            <div class="flex justify-between items-center w-full bg-gray-900/90 backdrop-blur-md border-b-4 border-emerald-500 p-4 md:p-6 rounded-t-3xl mb-6 shadow-2xl">
+                <div class="text-xl md:text-2xl tracking-widest flex items-center gap-2">
+                    <span id="playerLives">❤️❤️❤️</span>
+                </div>
+                <div id="gameTimer" class="text-5xl md:text-6xl font-black text-yellow-400 drop-shadow-[0_0_15px_rgba(250,204,21,0.6)] animate-pulse">
+                    15
+                </div>
+                <div id="roundCounter" class="text-lg md:text-xl font-black text-emerald-400 uppercase tracking-widest">
+                    Round 1
+                </div>
+            </div>
+
+            <div class="w-full bg-gradient-to-br from-gray-800 to-gray-900 border-2 border-gray-600 rounded-3xl p-8 md:p-12 mb-8 shadow-[0_0_30px_rgba(0,0,0,0.5)] text-center relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-32 h-32 bg-emerald-500/10 rounded-full blur-3xl -mr-10 -mt-10"></div>
+                <h2 id="questionText" class="text-2xl md:text-4xl font-black text-white leading-tight drop-shadow-md">
+                    Ετοιμάσου! Η ερώτηση φορτώνει...
+                </h2>
+            </div>
+
+            <div id="answersGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6 w-full">
+                <button class="answer-btn bg-gray-800/80 hover:bg-blue-600 border-2 border-gray-600 hover:border-blue-400 text-white rounded-2xl p-6 text-xl md:text-2xl font-black transition-all transform hover:-translate-y-1 shadow-lg">ΑΠΑΝΤΗΣΗ 1</button>
+                <button class="answer-btn bg-gray-800/80 hover:bg-blue-600 border-2 border-gray-600 hover:border-blue-400 text-white rounded-2xl p-6 text-xl md:text-2xl font-black transition-all transform hover:-translate-y-1 shadow-lg">ΑΠΑΝΤΗΣΗ 2</button>
+                <button class="answer-btn bg-gray-800/80 hover:bg-blue-600 border-2 border-gray-600 hover:border-blue-400 text-white rounded-2xl p-6 text-xl md:text-2xl font-black transition-all transform hover:-translate-y-1 shadow-lg">ΑΠΑΝΤΗΣΗ 3</button>
+                <button class="answer-btn bg-gray-800/80 hover:bg-blue-600 border-2 border-gray-600 hover:border-blue-400 text-white rounded-2xl p-6 text-xl md:text-2xl font-black transition-all transform hover:-translate-y-1 shadow-lg">ΑΠΑΝΤΗΣΗ 4</button>
+            </div>
+        </div>
+
+    </div>
+
+    <script type="module" src="multiplayer.js"></script>
+</body>
+</html>
