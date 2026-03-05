@@ -5,78 +5,124 @@
       "name": "Ιστορία",
       "logo": "📖",
       "questions": [
-        { "level": 1, "points": 1, "type": "standard", "questionText": "Πόσα πρωταθλήματα Αγγλίας έχει η Chelsea;", "correctAnswer": "6" },
-        { "level": 2, "points": 2, "type": "standard", "questionText": "Ποιά εθνική ομάδα σόκαρε την Βραζιλία στο Μουντιάλ του 1950 κερδίζοντας την 2-1 στο Maracana,σε ένα παιχνίδι που είναι γνωστό ως Maracanazo;", "correctAnswer": "Ουρουγουάη" },
-        { "level": 3, "points": 3, "type": "standard", "questionText": "Ποιός είναι ο παίκτης με τις περισσότερες κόκκινες κάρτες στην ιστορία του Europa League/Κύπελλο UEFA;", "correctAnswer": "Fabio Canavaro (4) " }
+        { "level": 1, "points": 1, "type": "standard", "questionText": "Πόσες Premier League έχει κατακτήσει η Άρσεναλ; (1992-2025)", "correctAnswer": "3 (97/98, 01/02, 03/04)"},
+        { "level": 2, "points": 2, "type": "standard", "questionText": "Ποιά ομάδα κατέχει το ρεκόρ με τις ΛΙΓΟΤΕΡΕΣ νίκες σε μια σεζόν Premier League;", "correctAnswer": "Derby County - 1 (2007/08)" },
+        { "level": 3, "points": 3, "type": "standard", "questionText": "Ποιός ήταν ο πρώτος σκόρερ στην Premier League τη σεζόν 2008/09;", "correctAnswer": "Nicolas Anelka (19)" }
       ]
     },
     {
       "name": "Γεωγραφία",
       "logo": "🌍",
       "questions": [
-        { "level": 1, "points": 1, "type": "standard", "questionText": "Σε ποιά χώρα θα γίνει ο τελικός του Champions League φέτος;(2026)", "correctAnswer": "Ουγγαρία" },
-        { "level": 2, "points": 2, "type": "standard", "questionText": "Σε ποιά πόλη θα γίνει ο τελικός του Conference League φέτος;(2026)", "correctAnswer": "Λειψία" },
-        { "level": 3, "points": 3, "type": "standard", "questionText": "Σε ποιά χώρα εδρεύει η Ντρίτα;", "correctAnswer": "Κόσοβο" }
+        { "level": 1, "points": 1, "type": "standard", "questionText": "Ποιά ομάδα αγωνίζεται στο γήπεδο Craven Cottage;", "correctAnswer": "Fulham" },
+        { "level": 2, "points": 2, "type": "standard", "questionText": "Ποιά ομάδα αγωνίζεται στο γήπεδο Portman Road", "correctAnswer": "Ipswich" },   
+        { "level": 3, "points": 3, "type": "standard", "questionText": "Ποιά είναι η δεύτερη εθνικότητα του Viktor Gyökeres", "correctAnswer": "Ουγγαρία" }
       ]
     },  
+    {
+      "name": "Manager ID",
+      "logo": "🧑🏻‍💼",
+      "questions": [
+        { "level": 1, "points": 1, "type": "standard","questionText": "Σε ποιόν προπονητή ανήκει αυτό το βιογραφικό;", "image":"images/pl-quiz/pellegrini.png" ,"correctAnswer": "Manuel Pellegrini"},
+        { "level": 2, "points": 2, "type": "standard", "questionText": "Σε ποιόν προπονητή ανήκει αυτό το βιογραφικό;","image":"images/pl-quiz/mancini.png" ,"correctAnswer": "Roberto Mancini"},
+        { "level": 3, "points": 3, "type": "standard","questionText": "Σε ποιόν προπονητή ανήκει αυτό το βιογραφικό;", "image":"images/pl-quiz/eriksson.png" ,"correctAnswer": "Sven-Goran Eriksson"}
+
+      ]
+    },
      {
       "name": "Top 5",
       "logo": "🔝",
       "questions": [
-        { "level": 1, "points": 3, "type": "top_5", "questionText": "Ποιές είναι οι 5 ακριβότερες μεταγραφές της La Liga το καλοκαίρι του 2025;", "correctAnswers": [["Dean Huijsen €62.5m", "Dean Huijsen","Huijsen","huijsen","hujisen","dean hujisen","dean huijsen"], ["Álvaro Carreras €50m", "Alvaro Carreras", "carreras","careras","alvaro carreras"], ["Franco Mastantuono €45m", "Mastantuono","mastantuono","Franco Mastantuono","manstantuono"], ["Álex Baena €42m", "Alex Baena","baena","alex baena"], ["Georges Mikautadze €31m","mikautadze"]] },
-        { "level": 2, "points": 3, "type": "top_5", "questionText": "Ποιές είναι οι 5 ακριβότερες πωλήσεις της Ελληνικής Super League το καλοκαίρι του 2025;", "correctAnswers": [["Charalampos Kostoulas €35m", "Kostoulas","kostoulas","Charalampos Kostoulas","mpampis kostoulas","charalampos kostoulas"], ["Fotis Ioannidis €22m","Fotis Ioannidis","ioannidis","ioanidis","fotis","fotis ioannidis"], ["Georgios Vagiannidis €12m","Georgios Vagiannidis","George Vagiannidis","Giorgos Vagiannidis","Vagiannidis","vagiannidis","giorgos vagiannidis"], ["Nemanja Maksimovic €5m","Nemanja Maksimovic","Maksimovic","maksimovic"], ["Dominik Kotarski €5m","Dominik Kotarski","Kotarski","kotarski"]] }
+        { "level": 1, "points": 3, "type": "top_5", "questionText": "Ποιοί είναι οι 5 παίκτες με τις περισσότερες ασίστ στην Premier League; (1992-2025)", "correctAnswers": [["Ryan Giggs (171)", "Ryan Giggs","Giggs","Gigs"], ["Kevin De Bruyne (121)", "Kevin De Bruyne", "De Bruyne","kdb","DeBruyne","best rb"], ["Frank Lampard (118)", "Frank Lampard","Lampard"], ["Cesc Fabregas (117)", "Cesc Fabregas","Cesc","Fabregas"], ["Wayne Rooney (109)","Wayne Rooney","Rooney"]] },
+        { "level": 2, "points": 3, "type": "top_5", "questionText": "Ποιές είναι οι 5 ακριβότερες πωλήσεις της Premier League; \n(Απο την Premier σε άλλα πρωταθλήματα)", "correctAnswers": [["Philippe Coutinho €135m", "Philippe Coutinho","Coutinho","Phelippe Coutinho"], ["Eden Hazard €120.8m","Eden Hazard","Hazard"], ["Gareth Bale €101m","Gareth Bale","Bale"], ["Harry Kane €95m","Harry Kane","Kane"], ["Cristiano Ronaldo €94m","Cristiano Ronaldo","Ronaldo","Cristiano"]] }
         
       ]
     },
-     
-  
-     {
-      "name": "Missing XI",
-      "logo": "🧩",
-      "questions": [
-        { "level": 1, "points": 3, "type": "standard","questionText": "UCL Final 2020 PSG vs Bayern Munich 0-1" ,"image":"images/quiz-02/psg2020.png" ,"correctAnswer": "Juan Bernat" },
-        { "level": 2, "points": 3, "type": "standard", "questionText": "UCL Final 2019 Tottenham vs Liverpool 0-2","image":"images/quiz-02/spurs2019.png" ,"correctAnswer": "Harry Winks"}
-      ]
-    },
+    
     {
       "name": "Career Path",
       "logo": "🛫",
       "questions": [
-        { "level": 1, "points": 2, "type": "standard","questionText": "Σε ποιόν παίκτη ανήκει αυτό το βιογραφικό;", "image":"images/quiz-02/mandada-path.png" ,"correctAnswer": "Steve Mandanda"},
-        { "level": 2, "points": 2, "type": "standard", "questionText": "Σε ποιόν παίκτη ανήκει αυτό το βιογραφικό;","image":"images/quiz-02/accerbi-path.png" ,"correctAnswer": "Francesco Acerbi"}
+        { "level": 1, "points": 3, "type": "standard","questionText": "Σε ποιόν παίκτη ανήκει αυτό το βιογραφικό;", "image":"images/pl-quiz/atsu.png" ,"correctAnswer": "Christian Atsu"},
+        { "level": 2, "points": 3, "type": "standard", "questionText": "Σε ποιόν παίκτη ανήκει αυτό το βιογραφικό;","image":"images/pl-quiz/janssen.png" ,"correctAnswer": "Vincent Janssen"}
+      ]
+    },
+    
+    {
+      "name": "Missing XI",
+      "logo": "🧩",
+      "questions": [
+        { "level": 1, "points": 2, "type": "standard","questionText": "Man City vs QPR 2012 3-2\n (Agueroooo)" ,"image":"images/pl-quiz/cityqpr.png" ,"correctAnswer": "Gaël Clichy" },
+        { "level": 2, "points": 2, "type": "standard", "questionText": "Liverpool vs Chelsea 2014 0-2\n (Γλίστρα Gerrard)","image":"images/pl-quiz/lfcchelsea.png" ,"correctAnswer": "Lucas Leiva"}
+      ]
+    },
+    {
+      "name": "Guess The Year",
+      "logo": "📅",
+      "questions": [
+        { "level": 1, "points": 2, "type": "standard","questionText": "Απο ποιό έτος είναι αυτό το στιγμιότυπο;", "image":"images/pl-quiz/handshakeconte.png" ,"correctAnswer": "2022" },
+        { "level": 2, "points": 2, "type": "standard", "questionText": " Ποιά χρονιά έγινε η μεταγραφή του Heung-min Son απο την Leverkusen στην Tottenham;","correctAnswer": "2015"}
       ]
     },
      {
       "name": "Multiple Choice",
       "logo": "🔢",
       "questions": [
-        { "level": 1, "points": 1, "type": "multiple_choice", "questionText": "Σε ποιά χώρα γεννήθηκε ο Παναγιώτης Ρέτσος;", "options": ["Ολλανδία", "Ελλάδα", "Νότια Αφρική", "Γερμανία"], "correctIndex": 2 },
-        { "level": 2, "points": 1, "type": "multiple_choice", "questionText": "Ποιός απο τους παρακάτω έχει περισσότερα γκόλ στο Champions League;", "options": ["Mohamed Salah", "Ryan Giggs", "Neymar", "Zlatan Ibrahimovic"], "correctIndex": 0 }
+        { "level": 1, "points": 1, "type": "multiple_choice", "questionText": "Ποιά απο τις παρακάτω ομάδες έβαλε περισσότερα γκόλ τη σεζόν 2024/25 στην Premier League;", "options": ["Chelsea", "Tottenham", "Arsenal", "Newcastle"], "correctIndex": 2 },
+        { "level": 2, "points": 1, "type": "multiple_choice", "questionText": "Ποιός απο τους παρακάτω έχει περισσότερα γκόλ στην Premier League;", "options": ["Ian Wright", "Raheem Sterling", "Sadio Mane", "Romelu Lukaku"], "correctIndex": 1 }
       ]
     },
-     {
-      "name": "Photo Quiz",
-      "logo": "📷",
+    {
+      "name": "Higher-Lower",
+       "logo": "📊",
       "questions": [
-        { "level": 1, "points": 1, "type": "standard","questionText": "Ποίος είναι ο κρυμμένος παίκτης στην φωτογραφία;", "image":"images/quiz-02/pq2-blur.jpeg" ,"correctAnswer": "Nemanja Vidić" ,"answerImage": "images/quiz-02/pq2-reveal.png"},
-        { "level": 2, "points": 1, "type": "standard", "questionText": "Ποίος είναι ο κρυμμένος παίκτης στην φωτογραφία;","image":"images/quiz-02/pq1-blur.png" ,"correctAnswer": "Michael Essien", "answerImage": "images/quiz-02/pq1-reveal.jpg  "}
+        { "level": 1, "points": 1, "type": "higher_lower", "questionText": "O Mohamed Salah έχει 4 Premier League Golden Boot. O Harry Kane έχει περισσότερα ή λιγότερα; ", "correctAnswer": "Lower (3)" },
+        { "level": 2, "points": 1, "type": "higher_lower", "questionText": "Ο Heung-min Son έχει 127 γκόλ στην Premier League. O Jamie Vardy έχει περισσότερα ή λιγότερα;", "correctAnswer": "Higher (145)" }
+  
       ]
     }
+  
 
 
 
     ],
     "penalties": [
+      { 
+      "questionText": "Ποιός έχει περρισότερα γκόλ στην Premier League;", 
+      "options": ["Steven Gerrard", "Dwight Yorke"], 
+      "correctIndex": 1 
+    },
+    { 
+      "questionText": "Ποιός έχει περρισότερα γκόλ στην Premier League;", 
+      "options": ["Robin van Persie", "Michael Owen"], 
+      "correctIndex": 1 
+    },
+    { 
+      "questionText": "Ποιός έχει περρισότερες ασίστ στην Premier League;", 
+      "options": ["Steven Gerrard", "David Silva"], 
+      "correctIndex": 1 
+    },
+    { 
+      "questionText": "Ποιός έχει περρισότερες συμμετοχές στην Premier League;", 
+      "options": ["James Milner", "Ryan Giggs"], 
+      "correctIndex": 0 
+    },
        { 
       "questionText": "Ποιά μεταγραφή ήταν πιο ακριβή;", 
       "options": ["Darwin Núñez->Liverpool", "Martín Zubimendi->Arsenal"], 
       "correctIndex": 0 
     },
     { 
-      "questionText": "Ποιός έχει περρισότερα γκόλ στο Champions League;", 
-      "options": ["Kylian Mbappé", "Raul"], 
+      "questionText": "Ποιά είναι η δεύτερη υπηκοότητα του Jeremie Frimpong;", 
+      "options": ["Σουρινάμ", "Γκάνα"], 
       "correctIndex": 1 
     },
+    { 
+      "questionText": "Ποιός έχει παραπάνω ασίστ στην Premier League;", 
+      "options": ["Trent Alexander-Arnold", "Andrew Robertson"], 
+      "correctIndex": 0 
+    },
+    
     { 
       "questionText": "Πόσα Champions League έχει η Chelsea;", 
       "options": ["2", "3"], 
@@ -93,11 +139,12 @@
       "options": ["Σάντος->Μπαρτσελόνα", "PSG->Αλ Χιλάλ"], 
       "correctIndex": 1 
     },
-     { 
-      "questionText": "Ποιός έχει παραπάνω ασίστ στην Premier League;", 
-      "options": ["Trent Alexander-Arnold", "Andrew Robertson"], 
-      "correctIndex": 0 
+    { 
+      "questionText": "Ποιός έχει περρισότερα γκόλ στο Champions League;", 
+      "options": ["Kylian Mbappé", "Raul"], 
+      "correctIndex": 1 
     },
+     
     { 
       "questionText": "Η Άρσεναλ έχει 13 πρωταθλήματα Αγγλίας", 
       "options": ["ΣΩΣΤΟ", "ΛΑΘΟΣ"], 
@@ -123,11 +170,7 @@
       "options": ["Oliver Kahn", "Manuel Neuer"], 
       "correctIndex": 0 
     },
-    { 
-      "questionText": "Ποιά είναι η δεύτερη υπηκοότητα του Jeremie Frimpong;", 
-      "options": ["Σουρινάμ", "Γκάνα"], 
-      "correctIndex": 1 
-    },
+    
     { 
       "questionText": "Ο τελικός του Champions League το 2025 έγινε στο Μόναχο", 
       "options": ["ΣΩΣΤΟ", "ΛΑΘΟΣ"], 

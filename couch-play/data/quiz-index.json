@@ -1,4 +1,5 @@
 [ 
+    {"file": "data/premierquiz.json", "title":"Premier League Quiz", "theme":"blue","logo":"images/themed-quiz-logos/pl-logo.png"},
   {"file":"data/quiz-02.json", "title":"⚽Quiz #2"},
   {"file": "data/quiz-02-lfc.json", "title": "🔴Liverpool FC Special🔴", "theme":"red","logo":"images/themed-quiz-logos/lfc-logo.png"},
   { "file": "data/test1.json", "title": "⚽Quiz #1: Ντεμπούτο"} 
