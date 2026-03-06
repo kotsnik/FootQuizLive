@@ -8,8 +8,14 @@ document.addEventListener('click', function(event) {
         event.target.closest('.group') || 
         event.target.closest('[onclick]')) {
         
-        let clickClone = sfxClick.cloneNode();
-        clickClone.volume = 0.4; // Απαλή ένταση 40%
-        clickClone.play().catch(e => console.log("Αναμονή για κλικ..."));
+        // Ελέγχουμε αν ο παίκτης έχει πατήσει το Mute
+        const isMuted = localStorage.getItem("footQuiz_muted") === "true";
+
+        // Αν ΔΕΝ είναι Mute, τότε παίζουμε το κλικ!
+        if (!isMuted) {
+            let clickClone = sfxClick.cloneNode();
+            clickClone.volume = 0.4; // Απαλή ένταση 40%
+            clickClone.play().catch(e => console.log("Αναμονή για κλικ..."));
+        }
     }
 });

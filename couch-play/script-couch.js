@@ -1,5 +1,4 @@
-
-        let players = { p1: { name: "", score: 0, color: '#3b82f6', x2Used: false }, p2: { name: "", score: 0, color: '#ef4444', x2Used: false } };        let currentTurn = 'p1', clickedButton = null, quizData = null, currentQuestion = null, selectedQuizFile = ""; 
+let players = { p1: { name: "", score: 0, color: '#3b82f6', x2Used: false }, p2: { name: "", score: 0, color: '#ef4444', x2Used: false } };        let currentTurn = 'p1', clickedButton = null, quizData = null, currentQuestion = null, selectedQuizFile = ""; 
         let totalQuestions = 0, answeredQuestions = 0, isPenaltyMode = false, penaltyIndex = 0, penaltyP1Correct = null, penaltyP2Correct = null;
         let top5Found = [false, false, false, false, false], top5Mistakes = 0, top5CorrectCount = 0;
         let isX2Active = false;
@@ -165,12 +164,12 @@
              if (isCorrect) { 
         // Αν πάτησες "Σωστό"
                  sfxCorrect.currentTime = 0;
-                 sfxCorrect.play().catch(e => console.log(e));
+                 if (localStorage.getItem("footQuiz_muted") !== "true") sfxCorrect.play().catch(e => console.log(e));
                  updateScore(currentQuestion.points); 
             } else {
         // Αν πάτησες "Λάθος"
                  sfxWrong.currentTime = 0;
-                sfxWrong.play().catch(e => console.log(e));
+                 if (localStorage.getItem("footQuiz_muted") !== "true") sfxWrong.play().catch(e => console.log(e));
              }
     
     endTurn(); 
@@ -189,11 +188,11 @@
             document.getElementById('auto-result-section').classList.replace('hidden', 'flex');
             document.getElementById('auto-correct-answer').innerText = correctAnswerText;
             if (isCorrect) {
-                sfxCorrect.play();
+                if (localStorage.getItem("footQuiz_muted") !== "true") sfxCorrect.play();
                 document.getElementById('auto-result-message').innerText = "ΣΩΣΤΟ! ✅"; document.getElementById('auto-result-message').className = "text-4xl font-black mb-4 text-emerald-400";
                 if(!isPenaltyMode) updateScore(currentQuestion.points); else { if(currentTurn === 'p1') penaltyP1Correct = true; else penaltyP2Correct = true; }
             } else {
-                sfxWrong.play();
+                if (localStorage.getItem("footQuiz_muted") !== "true") sfxWrong.play();
                 document.getElementById('auto-result-message').innerText = "ΛΑΘΟΣ! ❌"; document.getElementById('auto-result-message').className = "text-4xl font-black mb-4 text-rose-500";
                 if(isPenaltyMode) { if(currentTurn === 'p1') penaltyP1Correct = false; else penaltyP2Correct = false; }
             }
@@ -245,7 +244,7 @@
         
         // --- ΠΑΙΖΕΙ Ο ΗΧΟΣ ΤΗΣ ΣΩΣΤΗΣ ΑΠΑΝΤΗΣΗΣ ---
         sfxCorrect.currentTime = 0;
-        sfxCorrect.play().catch(e => console.log(e));
+        if (localStorage.getItem("footQuiz_muted") !== "true") sfxCorrect.play().catch(e => console.log(e));
         
         if(top5CorrectCount === 5) endGameTop5();
     } else {
@@ -254,7 +253,7 @@
         
         // --- ΠΑΙΖΕΙ Ο ΗΧΟΣ ΤΗΣ ΛΑΘΟΣ ΑΠΑΝΤΗΣΗΣ ---
         sfxWrong.currentTime = 0;
-        sfxWrong.play().catch(e => console.log(e));
+        if (localStorage.getItem("footQuiz_muted") !== "true") sfxWrong.play().catch(e => console.log(e));
         
         if(top5Mistakes > 1) endGameTop5();
     }
@@ -334,7 +333,7 @@
        function showWinner(name, finalScoreText) {
     // Παίζει ο ήχος
     sfxWin.currentTime = 0;
-    sfxWin.play().catch(e => console.log(e));
+    if (localStorage.getItem("footQuiz_muted") !== "true") sfxWin.play().catch(e => console.log(e));
 
     // Βάζει τα ονόματα και το σκορ στα σωστά ID
     document.getElementById('winner-name-display').innerText = name;
@@ -367,9 +366,11 @@
         
         document.addEventListener('click', function(event) {
             if (event.target.closest('button') || event.target.closest('a')) {
-                let clickClone = sfxClick.cloneNode();
-                clickClone.volume = 0.4;
-                clickClone.play().catch(e => console.log("Αναμονή για ήχο..."));
+                if (localStorage.getItem("footQuiz_muted") !== "true") {
+                    let clickClone = sfxClick.cloneNode();
+                    clickClone.volume = 0.4;
+                    clickClone.play().catch(e => console.log("Αναμονή για ήχο..."));
+                }
             }
         });
 
@@ -380,12 +381,12 @@
 
     if (!isX2Active) {
         isX2Active = true;
-        sfxX2.play();
+        if (localStorage.getItem("footQuiz_muted") !== "true") sfxX2.play();
         btnX2.classList.replace('bg-purple-600', 'bg-yellow-500');
         btnX2.classList.replace('border-purple-800', 'border-yellow-700');
     } else {
         isX2Active = false;
-        sfxClick.play(); 
+        if (localStorage.getItem("footQuiz_muted") !== "true") sfxClick.play(); 
         btnX2.classList.replace('bg-yellow-500', 'bg-purple-600');
         btnX2.classList.replace('border-yellow-700', 'border-purple-800');
     }
@@ -407,4 +408,3 @@ window.closeTop5Warning = function() {
     // Βάζει αυτόματα τον κέρσορα στο πεδίο κειμένου για ευκολία!
     document.getElementById('top5-input').focus();
 };
-   
