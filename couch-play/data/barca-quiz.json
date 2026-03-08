@@ -1,0 +1,182 @@
+{
+  "quizTitle": "🔴Barcelona FC Special🔵", 
+  "categories": [
+    {
+      "name": "Ιστορία",
+      "logo": "📖",
+      "questions": [
+        { "level": 1, "points": 1, "type": "standard", "questionText": "Ποιό είναι το έτος ίδρυσης της Μπαρτσελόνα;", "correctAnswer": "1899" },
+        { "level": 2, "points": 2, "type": "standard", "questionText": "Ποίος είναι δεύτερος σε  assists στην ιστορία της Μπαρτσελόνα μετά τον Lionel Messi;", "correctAnswer": "Xavi (185)" },
+        { "level": 3, "points": 3, "type": "standard", "questionText": "Ποιός είναι ο δεύτερος σκόρερ στην ιστορία της Μπαρτσελόνα μετά τον Lionel Messi;", "correctAnswer": "César Rodríguez (225 goals)" }
+      ]
+    },
+     {
+      "name": "Γεωγραφία",
+      "logo": "🌍",
+      "questions": [
+        { "level": 1, "points": 1, "type": "standard", "questionText": "Σε ποια πόλη πήρε το 5ο Champions League η Μπαρτσελόνα;", "correctAnswer": "Βερολίνο" },
+        { "level": 2, "points": 2, "type": "standard", "questionText": "Ποιά είναι η δεύτερη υπηκοότητα του Raphinha;", "correctAnswer": "Ιταλία" },
+        { "level": 3, "points": 3, "type": "standard", "questionText": "Ποιά είναι η εθνικότητα του πρώην προπονητή της Μπαρτσελόνα Gerardo Martino ;", "correctAnswer": "Αργεντινή" }
+      ]
+    },
+  
+    {
+      "name": "Top 5",
+      "logo": "🔝",
+      "questions": [
+        { "level": 1, "points": 3, "type": "top_5", "questionText": "Ποιές είναι οι 5 πιο ακριβές πωλήσεις της Μπαρτσελόνα; (Σύμφωνα με το Transfermarkt).", "correctAnswers": [["Neymar €222.00m", "Neymar","Neymar Jr"], ["Arthur Melo €80.60m", "Arthur Melo","Melo","Arthur"], ["Luís Figo €60.00m", "Luis Figo","Figo","Judas","Traitor"], ["Ousmane Dembélé €50.00m", "Ousmane Dembele","Dembele","EKAB"], ["Alexis Sánchez €42.50m", "Alexis Sanchez","Alexis Sánches","Alexis","Sanchez"]] },
+        { "level": 2, "points": 3, "type": "top_5", "questionText": "Ποιοί είναι οι 5 πρώτοι σκόρερ της Μπαρτσελόνα στο Champions League;(1992-2026).", "correctAnswers": [["Lionel Messi (120 Goals)","Lionel Messi","messi","Messi","GOAT"], ["Luis Suárez (25 Goals)","Luis Suarez","Suarez"], ["Rivaldo (22 Goals)","Rivaldo","rivaldo"], ["Robert Lewandowski (21 Goals)","Robert Lewandowski","Lewandowski","Lewagoalksi", "lewa"], ["Neymar Jr (21 Goals)","Neymar","neymar","Neymar Jr"]] }
+        
+      ]
+    },
+     {
+      "name": "Missing XI",
+      "logo": "🧩",
+      "questions": [
+        { "level": 1, "points": 3, "type": "standard","questionText": "Messi βγάζει φανέλα μέσα στο Santiago Bernabeu: El Classico 2017 Real Madrid vs Barcelona 2-3", "image":"images/barca-quiz/barcaxi1.png" ,"correctAnswer": "Paco Alcácer","answerImage": "images/barca-quiz/barcaxi.png" },
+        { "level": 2, "points": 3, "type": "standard", "questionText": "Τελευταίο τρόπαιο του Messi με την Μπαρτσελόνα: Copa del Rey Final 2021 Athletic Club vs Barcelona 0-4","image":"images/barca-quiz/barcaxi3.png" ,"correctAnswer": "Óscar Mingueza","answerImage": "images/barca-quiz/barcaxi2.png"}
+      ]
+    },
+    
+    {
+      "name": "Career Path",
+      "logo": "🛫",
+      "questions": [
+        { "level": 1, "points": 2, "type": "standard","questionText": "Σε ποιόν παίκτη ανήκει αυτό το βιογραφικό;", "image":"images/barca-quiz/neto-path.png" ,"correctAnswer": "Neto" },
+        { "level": 2, "points": 2, "type": "standard", "questionText": "Σε ποιόν παίκτη ανήκει αυτό το βιογραφικό;","image":"images/barca-quiz/batra-path.png" ,"correctAnswer": "Marc Bartra"}
+      ]
+    },
+    {
+      "name": "Guess The  Score",
+      "logo": "📟",
+      "questions": [
+        { "level": 1, "points": 1, "type": "standard", "questionText": "Barcelona vs Manchester United (27/5/09).Τελικός Champions League.", "correctAnswer": "2-0" },
+        { "level": 2, "points": 2, "type": "standard", "questionText": "Real Madrid vs Barcelona (12/1/25).Τελικός Supercopa de Espana.", "correctAnswer": "2-5" }
+      ]
+    },
+     {
+      "name": "Photo Quiz",
+      "logo": "📷",
+      "questions": [
+        { "level": 1, "points": 1, "type": "standard","questionText": "Ποίος είναι ο παίκτης στην φωτογραφία;", "image":"images/barca-quiz/gundogan-blur.jpeg" ,"correctAnswer": "İlkay Gündoğan" ,"answerImage": "images/barca-quiz/gundogan.jpeg"},
+        { "level": 2, "points": 2, "type": "standard", "questionText": "Ποίος είναι ο παίκτης στην φωτογραφία;","image":"images/barca-quiz/afellay-blur.jpg" ,"correctAnswer": "Ibrahim Afellay", "answerImage": "images/barca-quiz/afellay.jpg"}
+      ]
+    },
+{
+      "name": "Multiple Choice",
+      "logo": "🔢",
+      "questions": [
+        { "level": 1, "points": 1, "type": "multiple_choice", "questionText": "Πόσα trebles έχει η Μπαρτσελόνα;", "options": ["3", "1", "2", "4"], "correctIndex": 2 },
+        { "level": 2, "points": 1, "type": "multiple_choice", "questionText": "Ποιός απο τους παρακάτω έχει περισσότερες κίτρινες κάρτες με την φανέλα της Μπαρτσελόνα;", "options": ["Gerard Piqué", "Jordi Alba", "Carles Puyol", "Sergio Busquets"], "correctIndex": 3 }
+      ]
+    },
+    {
+      "name": "Higher-Lower",
+       "logo": "📊",
+      "questions": [
+        { "level": 1, "points": 1, "type": "higher_lower", "questionText": "Ο Ousmane Dembélé έχει 185 εμφανίσεις με την φανέλα της Μπαρτσελόνα. Ο Neymar Jr έχει περισσότερες ή λιγότερες;", "correctAnswer": "Higher (186)" },
+        { "level": 2, "points": 1, "type": "higher_lower", "questionText": "Ο Luis Suárez έχει 113 assists με την φανέλα της Μπαρτσελόνα. Ο Dani Alves έχει περισσότερες ή λιγότερες;", "correctAnswer": "Lower (105)" }
+  
+      ]
+    }
+  ],
+  "penalties": [
+  
+    { 
+      "questionText": "Ποιά ήταν η πιο ακριβή μεταγραφή;", 
+      "options": ["Neymar", "Frenkie De Jong"], 
+      "correctIndex": 0 
+    },
+     { 
+      "questionText": "Ποιός έχει παραπάνω goal στο Champions League;", 
+      "options": ["Lamine Yamal", "Ferran Torres"], 
+      "correctIndex": 1 
+    },
+    { 
+      "questionText": "Η Μπαρτσελόνα έχει 28 Πρωταθλήματα Ισπανίας", 
+      "options": ["ΣΩΣΤΟ", "ΛΑΘΟΣ"], 
+      "correctIndex": 0 
+    },
+    { 
+      "questionText": "Ο Μέσσι θα μπορούσε να παίξει για την εθνική Ισπανίας", 
+      "options": ["ΣΩΣΤΟ", "ΛΑΘΟΣ"], 
+      "correctIndex": 0 
+    },
+     { 
+      "questionText": "Ο Lamine Yamal είναι ο 2ος νεότερος που έχει αγωνιστεί στην LaLiga;", 
+      "options": ["ΝΑΙ", "ΟΧΙ"],
+      "correctIndex": 1
+     },
+     { 
+      "questionText": "Ποιός έχει περρισότερες συμμετοχές στο Champions League;", 
+      "options": ["Robert Lewandowski", "Karim Benzema"], 
+      "correctIndex": 1 
+    },
+    
+    { 
+      "questionText": "Ποιά μεταγραφή του Neymar ήταν πιο ακριβή;", 
+      "options": ["Σάντος->Μπαρτσελόνα", "PSG->Αλ Χιλάλ"], 
+      "correctIndex": 1 
+    },
+    { 
+      "questionText": "Ποιός έχει περρισότερα γκόλ στο Champions League;", 
+      "options": ["Kylian Mbappé", "Raul"], 
+      "correctIndex": 1 
+    },
+     { 
+      "questionText": "Ποιος είναι μεγαλύτερος σε ηλικία;", 
+      "options": ["Γιούργκεν Κλοπ", "Ζοσέ Μουρίνιο"], 
+      "correctIndex": 1 
+    },
+    { 
+      "questionText": "Τι ποσό έδωσε η Άρσεναλ για να αποκτήσει τον Martín Zubimendi", 
+      "options": ["70m € ", "75m € "], 
+      "correctIndex": 0 
+    },
+    { 
+      "questionText": "Ο Sergio Ramos έχει κατακτήσει 3 Champions League", 
+      "options": ["ΣΩΣΤΟ", "ΛΑΘΟΣ"], 
+      "correctIndex": 1 
+    },
+    { 
+      "questionText": "Ποιός έχει περισσότερες συμμετοχές με την φανέλα της Εθνικής Ελλάδος;", 
+      "options": ["Άγγελος Χαριστέας", "Αντώνης Νικοπολίδης"], 
+      "correctIndex": 1 
+    },
+     { 
+      "questionText": "Ο Neymar έχει περισσότερες ασίστ στην καριέρα του απο τον Cristiano Ronaldo", 
+      "options": ["ΣΩΣΤΟ", "ΛΑΘΟΣ"], 
+      "correctIndex": 1 
+    },
+     { 
+      "questionText": "Ποιός έχει περρισότερα γκόλ στην Premier League;", 
+      "options": ["Steven Gerrard", "Dwight Yorke"], 
+      "correctIndex": 1 
+    },
+    { 
+      "questionText": "Ποιός έχει περρισότερα γκόλ στην Premier League;", 
+      "options": ["Robin van Persie", "Michael Owen"], 
+      "correctIndex": 1 
+    },
+    { 
+      "questionText": "Ποιός έχει περρισότερες ασίστ στην Premier League;", 
+      "options": ["Steven Gerrard", "David Silva"], 
+      "correctIndex": 1 
+    },
+    { 
+      "questionText": "Ποιός έχει περρισότερες συμμετοχές στην Premier League;", 
+      "options": ["James Milner", "Ryan Giggs"], 
+      "correctIndex": 0 
+    },
+       { 
+      "questionText": "Ποιά μεταγραφή ήταν πιο ακριβή;", 
+      "options": ["Darwin Núñez->Liverpool", "Martín Zubimendi->Arsenal"], 
+      "correctIndex": 0 
+    },
+    { 
+      "questionText": "Ποιά είναι η δεύτερη υπηκοότητα του Jeremie Frimpong;", 
+      "options": ["Σουρινάμ", "Γκάνα"], 
+      "correctIndex": 1 
+    } 
+  ]
+}
