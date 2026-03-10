@@ -19,3 +19,27 @@ document.addEventListener('click', function(event) {
         }
     }
 });
+// ==========================================
+// HAMBURGER MENU (Πλοήγηση)
+// ==========================================
+document.addEventListener('DOMContentLoaded', () => {
+    const menuBtn = document.getElementById('menu-btn');
+    const closeBtn = document.getElementById('close-menu-btn');
+    const sideMenu = document.getElementById('side-menu');
+    const menuOverlay = document.getElementById('menu-overlay');
+
+    if (menuBtn && closeBtn && sideMenu && menuOverlay) {
+        console.log("Το μενού βρέθηκε και είναι έτοιμο!"); // Για να βλέπουμε αν τρέχει
+        
+        function toggleMenu() {
+            sideMenu.classList.toggle('-translate-x-full');
+            menuOverlay.classList.toggle('hidden');
+        }
+
+        menuBtn.addEventListener('click', toggleMenu);
+        closeBtn.addEventListener('click', toggleMenu);
+        menuOverlay.addEventListener('click', toggleMenu);
+    } else {
+        console.log("ΠΡΟΣΟΧΗ: Κάποιο κουμπί του μενού λείπει από το HTML.");
+    }
+});
