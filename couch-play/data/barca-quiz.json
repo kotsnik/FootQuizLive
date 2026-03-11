@@ -58,8 +58,8 @@
       "name": "Photo Quiz",
       "logo": "📷",
       "questions": [
-        { "level": 1, "points": 1, "type": "standard","questionText": "Ποίος είναι ο παίκτης στην φωτογραφία;", "image":"images/barca-quiz/gundogan-blur.jpeg" ,"correctAnswer": "İlkay Gündoğan" ,"answerImage": "images/barca-quiz/gundogan.jpeg"},
-        { "level": 2, "points": 2, "type": "standard", "questionText": "Ποίος είναι ο παίκτης στην φωτογραφία;","image":"images/barca-quiz/afellay-blur.jpg" ,"correctAnswer": "Ibrahim Afellay", "answerImage": "images/barca-quiz/afellay.jpg"}
+        { "level": 1, "points": 1, "type": "standard","questionText": "Ποιός είναι ο παίκτης στην φωτογραφία;", "image":"images/barca-quiz/gundogan-blur.jpeg" ,"correctAnswer": "İlkay Gündoğan" ,"answerImage": "images/barca-quiz/gundogan.jpeg"},
+        { "level": 2, "points": 2, "type": "standard", "questionText": "Ποιός είναι ο παίκτης στην φωτογραφία;","image":"images/barca-quiz/afellay-blur.jpg" ,"correctAnswer": "Ibrahim Afellay", "answerImage": "images/barca-quiz/afellay.jpg"}
       ]
     },
 {

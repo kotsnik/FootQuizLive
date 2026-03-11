@@ -59,8 +59,8 @@
       "name": "Photo Quiz",
       "logo": "📷",
       "questions": [
-        { "level": 1, "points": 1, "type": "standard","questionText": "Ποίος είναι ο παίκτης στην φωτογραφία;", "image":"images/quiz-02-lfc/leiva-blur.png" ,"correctAnswer": "Lucas Leiva" ,"answerImage": "images/quiz-02-lfc/leiva-reveal.webp"},
-        { "level": 2, "points": 2, "type": "standard", "questionText": "Ποίος είναι ο παίκτης στην φωτογραφία;","image":"images/quiz-02-lfc/poulsen-blur.png" ,"correctAnswer": "Christian Poulsen", "answerImage": "images/quiz-02-lfc/poulsen-reveal.jpg  "}
+        { "level": 1, "points": 1, "type": "standard","questionText": "Ποιός είναι ο παίκτης στην φωτογραφία;", "image":"images/quiz-02-lfc/leiva-blur.png" ,"correctAnswer": "Lucas Leiva" ,"answerImage": "images/quiz-02-lfc/leiva-reveal.webp"},
+        { "level": 2, "points": 2, "type": "standard", "questionText": "Ποιός είναι ο παίκτης στην φωτογραφία;","image":"images/quiz-02-lfc/poulsen-blur.png" ,"correctAnswer": "Christian Poulsen", "answerImage": "images/quiz-02-lfc/poulsen-reveal.jpg  "}
       ]
     },
     {
