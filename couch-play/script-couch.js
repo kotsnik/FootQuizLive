@@ -32,7 +32,8 @@ let players = { p1: { name: "", score: 0, color: '#3b82f6', x2Used: false }, p2:
             "red":     { border: "border-red-600 hover:border-red-400", text: "text-red-500", glow: "bg-red-900/30 shadow-[0_0_15px_rgba(220,38,38,0.5)]" },
             "orange":  { border: "border-orange-500 hover:border-orange-300", text: "text-orange-500", glow: "bg-orange-900/30 shadow-[0_0_15px_rgba(249,115,22,0.5)]" },
             "blue":    { border: "border-blue-500 hover:border-blue-300", text: "text-blue-400", glow: "bg-blue-900/30 shadow-[0_0_15px_rgba(59,130,246,0.5)]" },
-            "gold":    { border: "border-yellow-500 hover:border-yellow-300", text: "text-yellow-400", glow: "bg-yellow-900/30 shadow-[0_0_15px_rgba(234,179,8,0.5)]" }
+            "gold":    { border: "border-yellow-500 hover:border-yellow-300", text: "text-yellow-400", glow: "bg-yellow-900/30 shadow-[0_0_15px_rgba(234,179,8,0.5)]" },
+            "white":   { border: "border-gray-300 hover:border-white", text: "text-white", glow: "bg-white/10 shadow-[0_0_15px_rgba(255,255,255,0.4)]" }
         };
 
         quizList.forEach(quiz => {
@@ -138,8 +139,22 @@ let players = { p1: { name: "", score: 0, color: '#3b82f6', x2Used: false }, p2:
 
             if (currentQuestion.type === 'higher_lower') { document.getElementById('type-higher-lower').classList.replace('hidden', 'flex'); document.getElementById('type-higher-lower').classList.add('sm:flex-row'); } 
             else if (currentQuestion.type === 'top_5') { resetTop5(); document.getElementById('type-top-5').classList.replace('hidden', 'flex'); } 
-            else if (currentQuestion.type === 'multiple_choice') { for(let i=0; i<4; i++) document.getElementById(`mc-btn-${i}`).innerText = currentQuestion.options[i]; document.getElementById('type-multiple-choice').classList.replace('hidden', 'grid'); } 
-            else if (currentQuestion.type === 'who_am_i') { document.getElementById('who-am-i-clues').innerHTML = currentQuestion.clues.map(c => `<li>${c}</li>`).join(""); document.getElementById('whoami-input').value = ""; document.getElementById('correct-answer-text').innerText = currentQuestion.correctAnswer; document.getElementById('type-who-am-i').classList.replace('hidden', 'flex'); } 
+            else if (currentQuestion.type === 'multiple_choice') { 
+    // Αρχικά κρύβουμε και τα 4 κουμπιά
+             for(let i=0; i<4; i++) {
+                 let btn = document.getElementById(`mc-btn-${i}`);
+                 btn.classList.add('hidden'); 
+             }
+    
+    // Εμφανίζουμε και γεμίζουμε μόνο όσα κουμπιά έχει το JSON (2 ή 4)
+             for(let i=0; i<currentQuestion.options.length; i++) {
+                  let btn = document.getElementById(`mc-btn-${i}`);
+                btn.innerText = currentQuestion.options[i];
+                btn.classList.remove('hidden');
+             }
+    
+    document.getElementById('type-multiple-choice').classList.replace('hidden', 'grid'); 
+}            else if (currentQuestion.type === 'who_am_i') { document.getElementById('who-am-i-clues').innerHTML = currentQuestion.clues.map(c => `<li>${c}</li>`).join(""); document.getElementById('whoami-input').value = ""; document.getElementById('correct-answer-text').innerText = currentQuestion.correctAnswer; document.getElementById('type-who-am-i').classList.replace('hidden', 'flex'); } 
             else { document.getElementById('answer-input').value = ""; document.getElementById('correct-answer-text').innerText = currentQuestion.correctAnswer; document.getElementById('type-standard').classList.replace('hidden', 'flex'); }
             
             // Το Modal εμφανίζεται αλλάζοντας το display flex αντί για προσθήκη κλάσης 'active' που δεν ορίσαμε στο CSS
