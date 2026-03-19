@@ -309,22 +309,24 @@ let players = { p1: { name: "", score: 0, color: '#3b82f6', x2Used: false }, p2:
 
         function guess5050(idx) { document.getElementById('type-50-50').classList.replace('flex', 'hidden'); showAutoResult(idx === currentQuestion.correctIndex, currentQuestion.options[currentQuestion.correctIndex]); penaltyIndex++; }
 
-        function updateScore(pts) { 
-        let finalPoints = isX2Active ? pts * 2 : pts; // Ελέγχει αν το x2 είναι ενεργό
-        players[currentTurn].score += finalPoints; 
-       if (isX2Active) {
-             players[currentTurn].x2Used = true;
-                // Επαναφορά χρώματος μετά τη χρήση
-             const btnX2 = document.getElementById('btn-x2');
-            btnX2.classList.replace('bg-yellow-500', 'bg-purple-600');
-            btnX2.classList.replace('border-yellow-700', 'border-purple-800');
-            }
-            isX2Active = false; // Κλείνει το x2 αμέσως μόλις πάρει τους πόντους
-
+       function updateScore(pts) { 
+            // Βλέπει αν είναι x2 και διπλασιάζει τους πόντους
+            let finalPoints = isX2Active ? pts * 2 : pts; 
+            
+            // Τους προσθέτει στο σκορ
+            players[currentTurn].score += finalPoints; 
+            
+            // Ανανεώνει τα νούμερα στην οθόνη
             document.getElementById('score-1').innerText = players.p1.score;
-             document.getElementById('score-2').innerText = players.p2.score;
-}
-        function endTurn() {
+            document.getElementById('score-2').innerText = players.p2.score;
+        }
+       function endTurn() {
+            // ΚΛΕΙΔΩΜΑ ΤΟΥ X2: Αν είχε πατηθεί, το καίμε και το κλείνουμε, ανεξάρτητα αν κέρδισε ή έχασε.
+            if (isX2Active) {
+                players[currentTurn].x2Used = true;
+                isX2Active = false;
+            }
+
             document.getElementById('question-modal').classList.replace('flex', 'hidden');
             if (!isPenaltyMode) {
                 if (clickedButton) { clickedButton.classList.add('btn-disabled'); clickedButton = null; answeredQuestions++; }

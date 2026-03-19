@@ -5,7 +5,7 @@
       "name": "Ιστορία",
       "logo": "📖",
       "questions": [
-        { "level": 1, "points": 1, "type": "standard", "questionText": "Ποιός είναι ο παίκτης κέρδισε το ευρωπαϊκό χρυσό παπούτσι το 2025;", "correctAnswer": "Kylian Mbappé" },
+        { "level": 1, "points": 1, "type": "standard", "questionText": "Ποιός παίκτης κέρδισε το ευρωπαϊκό χρυσό παπούτσι το 2025;", "correctAnswer": "Kylian Mbappé" },
         { "level": 2, "points": 2, "type": "standard", "questionText": "Ποιός είναι ο μοναδίκος παίκτης εκτός του Messi που έχει κερδίσει την χρυσή μπάλα 3 συνεχόμενες χρονιές;", "correctAnswer": "Michel Platini (1983-84-85)" },
         { "level": 3, "points": 3, "type": "standard", "questionText": "Ποιός είναι ο τερματοφύλακας με τα περισσότερα clean sheets στην ιστορία της La Liga;", "correctAnswer": "Andoni Zubizarreta (235)" }
       ]
