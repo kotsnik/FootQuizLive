@@ -15,17 +15,14 @@
     <div class="bg-ball opacity-5 fixed top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 text-[40rem] pointer-events-none z-0">⚽</div>
 
     <div class="absolute top-4 left-4 flex items-center gap-4 z-50">
-        <button id="menu-btn" class="p-2.5 bg-slate-800/80 backdrop-blur-md rounded-xl border border-slate-700/50 text-emerald-400 hover:bg-slate-700 hover:text-white transition-all shadow-lg cursor-pointer">
-            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 6h16M4 12h16M4 18h16"></path>
-            </svg>
-        </button>
+      
         <a href="index.html" class="text-emerald-300 hover:text-white font-bold tracking-widest uppercase transition-colors text-sm md:text-base drop-shadow-md">
              ← ΠΙΣΩ ΣΤΟ ΠΑΙΧΝΙΔΙ
         </a>
     </div>
 
-   <button id="menu-btn" class="fixed top-4 left-4 z-[100] p-2.5 bg-slate-800/80 backdrop-blur-md rounded-xl border border-slate-700/50 text-emerald-400 hover:bg-slate-700 hover:text-white transition-all shadow-lg cursor-pointer">
+   
+     <button id="menu-btn" class="fixed top-4 left-4 z-[100] p-2.5 bg-slate-800/80 backdrop-blur-md rounded-xl border border-slate-700/50 text-emerald-400 hover:bg-slate-700 hover:text-white transition-all shadow-lg cursor-pointer">
         <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 6h16M4 12h16M4 18h16"></path>
         </svg>
@@ -43,29 +40,33 @@
             </button>
         </div>
         <nav class="flex flex-col p-4 gap-2 mt-2">
-            <a href="index.html" class="flex items-center gap-4 text-emerald-400 bg-slate-800/50 p-3.5 rounded-xl font-bold uppercase tracking-wider transition-all border border-emerald-500/20">
+            <a href="../index.html" class="flex items-center gap-4 text-emerald-400 bg-slate-800/50 p-3.5 rounded-xl font-bold uppercase tracking-wider transition-all border border-emerald-500/20">
                 <span class="text-2xl">🏠</span> Main Menu
             </a>
-            <a href="couch-play/index.html" class="flex items-center gap-4 text-gray-300 hover:text-white hover:bg-slate-800 p-3.5 rounded-xl font-bold uppercase tracking-wider transition-all">
+            <a href="../couch-play/index.html" class="flex items-center gap-4 text-gray-300 hover:text-white hover:bg-slate-800 p-3.5 rounded-xl font-bold uppercase tracking-wider transition-all">
                 <span class="text-2xl">🛋️</span> Couch Play
             </a>
-            <a href="coming-soon.html" class="flex items-center gap-4 text-gray-300 hover:text-white hover:bg-slate-800 p-3.5 rounded-xl font-bold uppercase tracking-wider transition-all">
+            <a href="../coming-soon.html" class="flex items-center gap-4 text-gray-300 hover:text-white hover:bg-slate-800 p-3.5 rounded-xl font-bold uppercase tracking-wider transition-all">
                 <span class="text-2xl">🌍</span> Multiplayer
             </a>
-            <a href="how-to-play.html" class="flex items-center gap-4 text-gray-300 hover:text-white hover:bg-slate-800 p-3.5 rounded-xl font-bold uppercase tracking-wider transition-all">
+            <a href="../how-to-play.html" class="flex items-center gap-4 text-gray-300 hover:text-white hover:bg-slate-800 p-3.5 rounded-xl font-bold uppercase tracking-wider transition-all">
                 <span class="text-2xl">📖</span> How to Play
             </a>
-            <a href="about.html" class="flex items-center gap-4 text-gray-300 hover:text-white hover:bg-slate-800 p-3.5 rounded-xl font-bold uppercase tracking-wider transition-all">
+            <a href="../about.html" class="flex items-center gap-4 text-gray-300 hover:text-white hover:bg-slate-800 p-3.5 rounded-xl font-bold uppercase tracking-wider transition-all">
                  <span class="text-2xl">📝</span> About Us
             </a>
-            <a href="faq.html" class="flex items-center gap-4 text-gray-300 hover:text-white hover:bg-slate-800 p-3.5 rounded-xl font-bold uppercase tracking-wider transition-all">
+            <a href="../blog.html" class="flex items-center gap-4 text-gray-300 hover:text-white hover:bg-slate-800 p-3.5 rounded-xl font-bold uppercase tracking-wider transition-all">
+                 <span class="text-2xl">⚽</span> Blog
+            </a>
+            <a href="../faq.html" class="flex items-center gap-4 text-gray-300 hover:text-white hover:bg-slate-800 p-3.5 rounded-xl font-bold uppercase tracking-wider transition-all">
                  <span class="text-2xl">❓</span> FAQ
             </a>
-            <a href="privacy.html" class="flex items-center gap-4 text-gray-300 hover:text-white hover:bg-slate-800 p-3.5 rounded-xl font-bold uppercase tracking-wider transition-all mt-4 border border-slate-700/50">
+            <a href="../privacy.html" class="flex items-center gap-4 text-gray-300 hover:text-white hover:bg-slate-800 p-3.5 rounded-xl font-bold uppercase tracking-wider transition-all mt-4 border border-slate-700/50">
                 <span class="text-xl">🔒</span> Privacy
             </a>
         </nav>
     </div>
+
     <main class="w-full max-w-4xl mx-auto mt-24 mb-32 z-10">
         
         <header class="text-center mb-12">
@@ -169,6 +170,8 @@
             <span>|</span>
             <a href="../about.html" class="hover:text-emerald-400 transition-colors">About Us</a>
             <span>|</span>
+             <a href="../blog.html" class="hover:text-emerald-400 transition-colors">Blog</a>
+            <span class="hidden md:inline">|</span>
             <a href="../privacy.html" class="hover:text-emerald-400 transition-colors">Privacy Policy</a>
             <span>|</span>
             <a href="../faq.html" class="hover:text-emerald-400 transition-colors">FAQ</a>

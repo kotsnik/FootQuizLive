@@ -43,7 +43,7 @@
       "logo":"👥",
       "questions": [
         { "level": 1, "points": 3, "type": "who_am_i","questionText": "Έχω παίξει συμπαίκτης με τους παρακάτω.(μετράνε και οι εθνικές ομάδες)\nΠοιος παίκτης είμαι;", "clues": ["Lionel Messi", "Cristiano Ronaldo", "Eden Hazard","Kalidou Koulibaly"], "correctAnswer": "Gonzalo Higuain" },
-        { "level": 2, "points": 3, "type": "who_am_i","questionText": "Έχω παίξει συμπαίκτης με τους παρακάτω.(μετράνε και οι εθνικές ομάδες)\nΠοιος παίκτης είμαι;", "clues": ["Ronaldinho", "Wesley Sneijder", "Eden Hazard","Roberto Carlos"], "correctAnswer": "Samuel Eto'o" }
+        { "level": 2, "points": 3, "type": "who_am_i","questionText": "Έχω παίξει συμπαίκτης με τους παρακάτω.(μετράνε και οι εθνικές ομάδες)\nΠοιος παίκτης είμαι;", "clues": ["Ronaldinho", "Wesley Sneijder", "Eden Hazard","Roberto Carlos"], "correctAnswer": "Samuel Eto'o / Marcelo" }
         
       ]
     },
