@@ -79,7 +79,7 @@
       "name": "50-50",
       "logo": "⚖️",
       "questions": [
-        { "level": 1, "points": 1, "type": "multiple_choice", "questionText": "Ποια ομάδα έχει φτάσει παραπάνω φορές στον τελικό του κυπέλλου Ελλάδος;", "options": ["Olympiacos", "PAOK"], "correctIndex": 1 },
+        { "level": 1, "points": 1, "type": "multiple_choice", "questionText": "Ποια ομάδα έχει χάσει παραπάνω φορές στον τελικό του κυπέλλου Ελλάδος;", "options": ["Olympiacos", "PAOK"], "correctIndex": 1 },
         { "level": 2, "points": 1, "type": "multiple_choice", "questionText": "Ποιος είναι ο νεότερος σκόρερ στην ιστορία του Champions League;", "options": ["Λαμίν Γιαμάλ", "Ανσού Φατί"], "correctIndex": 1 }
       ]
     }
