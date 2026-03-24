@@ -1,0 +1,15 @@
+{
+  "quizTitle": "ΑΝΕΡΓΟ QUIZ", 
+  "categories": [
+    {
+      "name": "Ανεργία",
+      "logo": "💀",
+      "questions": [
+        { "level": 1, "points": 1, "type": "standard", "questionText": "Ποιός έκλεψε την Γατούλα απο τον Γατούλη;","image":"images/tiktoks/afipnisths.png" , "correctAnswer": "Αφυπνιστής","answerImage": "images/tiktoks/IMG_2510.jpeg" },
+        { "level": 2, "points": 2, "type": "standard", "questionText": "Ποίος είναι δεύτερος σε  assists στην ιστορία της Μπαρτσελόνα μετά τον Lionel Messi;", "correctAnswer": "Xavi (185)" },
+        { "level": 3, "points": 3, "type": "standard", "questionText": "Ποιός είναι ο δεύτερος σκόρερ στην ιστορία της Μπαρτσελόνα μετά τον Lionel Messi;", "correctAnswer": "César Rodríguez (225 goals)" }
+      ]
+    }
+   
+  ]
+}

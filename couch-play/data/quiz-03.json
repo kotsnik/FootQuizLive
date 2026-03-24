@@ -1,0 +1,208 @@
+{
+  "quizTitle": "⚽Quiz #3", 
+  "categories": [
+    {
+      "name": "Ιστορία",
+      "logo": "📖",
+      "questions": [
+        { "level": 1, "points": 1, "type": "standard", "questionText": "Ποιός είναι ο παίκτης με τις περισσότερες συμμετοχές στο Champions League;", "correctAnswer": "Cristiano Ronaldo (183)" },
+        { "level": 2, "points": 2, "type": "standard", "questionText": "Ποιά εθνική ομάδα έχει τις περισσότερες συμμετοχές σε τελική φάση Μουντιάλ μετα την Βραζιλία (23);", "correctAnswer": "Γερμανία (21)" },
+        { "level": 3, "points": 3, "type": "standard", "questionText": "Ποιός ΜΗ επιθετικός (εξτρέμ-φορ) είχε τα περισσότερα γκόλ στο Champions League την σεζόν 2024/25;", "correctAnswer": "Florian Wirtz (6 Goals)" }
+      ]
+    },
+     {
+      "name": "Γεωγραφία",
+      "logo": "🌍",
+      "questions": [
+        { "level": 1, "points": 1, "type": "standard", "questionText": "Σε πόσες χώρες έχει παίξει ο Arjen Robben;", "correctAnswer": "4" },
+        { "level": 2, "points": 2, "type": "standard", "questionText": "Ποιανής ομάδας γήπεδο είναι το Ramón Sánchez-Pizjuán Stadium;", "correctAnswer": "Sevilla" },
+        { "level": 3, "points": 3, "type": "standard", "questionText": "Σε ποιά χώρα εδρεύει η Dewa United στην οποία αγωνίστηκε ο Δημήτρης Κολοβός τη σεζόν 23/24;", "correctAnswer": "Ινδονησία" }
+      ]
+    },
+     {
+      "name": "Guess The Logo",
+      "logo": "🛑",
+      "questions": [  
+        { "level": 1, "points": 1, "type": "standard","questionText": "Σε ποιά ομάδα ανήκει αυτό το Logo;", "image":"images/quiz-03/kalamata-blur.png" ,"correctAnswer": "ΠΣ Καλαμάτα" ,"answerImage": "images/quiz-03/kalamata.png"},
+        { "level": 2, "points": 2, "type": "standard", "questionText": "Σε ποιά ομάδα ανήκει αυτό το Logo;","image":"images/quiz-03/Estoril.png" ,"correctAnswer": "Estoril", "answerImage": "images/quiz-03/Estoril.png"},
+         { "level": 3, "points": 3, "type": "standard", "questionText": "Σε ποιά ομάδα ανήκει αυτό το Logo;","image":"images/quiz-03/kayserispor.png" ,"correctAnswer": "Kayserispor", "answerImage": "images/quiz-03/kayserispor.png"}
+
+      ]
+    },  
+  
+    {
+      "name": "Top 5",
+      "logo": "🔝",
+      "questions": [
+        { "level": 1, "points": 3, "type": "top_5", "questionText": "Ποιοί είναι οι 5 πρώτοι σκόρερ στην ιστορία του Μουντιάλ; (εξαιρούνται τα προκριματικά)", "correctAnswers": [["Miroslav Klose (16)", "Miroslav Klose","Klose","kloze"], ["Ronaldo Nazario (15)", "Ronaldo","Ronaldo Nazario","r9","fenomeno","Nazario"], ["Gerd Müller (14)", "Gerd Muller","Muller","Gerd Muler","muler","gerd","Gert Muller"], ["Lionel Messi (13)", "Lionel Messi","messi","goat"], ["Just Fontaine (13)", "Just Fontaine","Fontaine","Fontain","Just Fontain"]] },
+        { "level": 2, "points": 3, "type": "top_5", "questionText": "Ποιοί είναι οι 5 παίκτες με τα περισσότερα ματς ως συμπαίκτες του Neymar;(ως σήμερα 11/3/26)", "correctAnswers": [["Lionel Messi (206)","Lionel Messi","messi","GOAT"], ["Marquinhos (202)","Marquinhos","Marquinos","Marquinios"], ["Dani Alves (200)","Dani Alves","alves","dani"], ["Durval (167)","Durval"], ["Sergio Busquets (158)","Sergio Busquets","Busquets","Sergio"]] }
+        
+      ]
+    },
+
+    {
+      "name": "Teammates Web",
+      "logo":"👥",
+      "questions": [
+        { "level": 1, "points": 3, "type": "who_am_i","questionText": "Έχω παίξει συμπαίκτης με τους παρακάτω.(μετράνε και οι εθνικές ομάδες)\nΠοιος παίκτης είμαι;", "clues": ["Jordi Alba", "Luka Modrić", "Kylian Mbappe","Hugo Ekitike"], "correctAnswer": "Sergio Ramos" },
+        { "level": 2, "points": 3, "type": "who_am_i","questionText": "Έχω παίξει συμπαίκτης με τους παρακάτω.(μετράνε και οι εθνικές ομάδες)\nΠοιος παίκτης είμαι;", "clues": ["Adrien Rabiot", "Gianluigi Donnarumma", "Matthijs de Ligt","Virgil van Dijk"], "correctAnswer": "Federico Chiesa" }
+        
+      ]
+    },
+
+     {
+      "name": "Missing XI",
+      "logo": "🧩",
+      "questions": [
+        { "level": 1, "points": 2, "type": "standard","questionText": "Τελικός Κυπέλλου Ελλάδος 2020. ΑΕΚ vs Ολυμπιακός 0-1", "image":"images/quiz-03/ofsp1xi.png" ,"correctAnswer": "Βασίλης Τοροσίδης","answerImage": "images/quiz-03/ofsp2xi.png" },
+        { "level": 2, "points": 2, "type": "standard", "questionText": "Τελικός Κυπέλλου Ελλάδος 2019. ΠΑΟΚ vs AEK 1-0","image":"images/quiz-03/aek1xi.png" ,"correctAnswer": "Τάσος Μπακασέτας","answerImage": "images/quiz-03/aek2xi.png"}
+      ]
+    },
+    
+    {
+      "name": "Career Path",
+      "logo": "🛫",
+      "questions": [
+        { "level": 1, "points": 2, "type": "standard","questionText": "Σε ποιόν παίκτη ανήκει αυτό το βιογραφικό;", "image":"images/quiz-03/lenglet.png" ,"correctAnswer": "Clément Lenglet" },
+        { "level": 2, "points": 2, "type": "standard", "questionText": "Σε ποιόν παίκτη ανήκει αυτό το βιογραφικό;","image":"images/quiz-03/nicolas-pepe.png" ,"correctAnswer": "Nicolas Pépé"}
+      ]
+    },
+
+    
+  {
+      "name": "Multiple Choice",
+      "logo": "🔢",
+      "questions": [
+        { "level": 1, "points": 1, "type": "multiple_choice", "questionText": "Πόσα Euros έχει η Γερμανία;", "options": ["1", "2", "3", "4"], "correctIndex": 2 },
+        { "level": 2, "points": 1, "type": "multiple_choice", "questionText": "Πόσα Europa League έχει η Ατλέτικο Μαδρίτης;", "options": ["1", "2", "3", "4"], "correctIndex": 2 }
+      ]
+    },
+    {
+      "name": "Higher-Lower",
+       "logo": "📊",
+      "questions": [
+        { "level": 1, "points": 1, "type": "higher_lower", "questionText": "Ο Γιώργος Σαμαράς έχει 9 γκόλ με την φανέλα της Εθνικής ομάδας. Ο Γιώργος Καραγκούνης έχει περισσότερα ή λιγότερα;", "correctAnswer": "Higher (10)" },
+        { "level": 2, "points": 1, "type": "higher_lower", "questionText": "Ο Ντέμης Νικολαΐδης έχει 54 συμμετοχές την φανέλα της Εθνικής ομάδας. Ο Κώστας Φορτούνης έχει περισσότερες ή λιγότερες;", "correctAnswer": "Higher (56  )" }
+  
+      ]
+    }
+  ],
+  "penalties": [
+
+   {
+    "questionText": "Ποια Εθνική ομάδα έχει χάσει τους περισσότερους τελικούς Μουντιάλ;",
+    "options": ["Netherlands", "Germany"],
+    "correctIndex": 1
+  },
+  {
+    "questionText": "Ποιος είναι ο νεότερος σκόρερ στην ιστορία του Champions League;",
+    "options": ["Lamine Yamal", "Ansu Fati"],
+    "correctIndex": 1
+  },
+  {
+    "questionText": "Ποιος από τους δύο έχει δεχτεί περισσότερες κόκκινες κάρτες στην καριέρα του;",
+    "options": ["Sergio Ramos", "Pepe"],
+    "correctIndex": 0
+  },
+  {
+    "questionText": "Ποιος προπονητής έχει κοουτσάρει στα περισσότερα ματς στην ιστορία του Champions League;",
+    "options": ["Carlo Ancelotti", "Sir Alex Ferguson"],
+    "correctIndex": 0
+  },
+ 
+  {
+    "questionText": "Ποιανού παίκτη η μεταγραφή έσπασε πρώτη το φράγμα των 100 εκατομμυρίων ευρώ στην ιστορία του ποδοσφαίρου;",
+    "options": ["Cristiano Ronaldo", "Gareth Bale"],
+    "correctIndex": 1
+  },
+     { 
+      "questionText": "Ποιός έχει παραπάνω goal στο Champions League;", 
+      "options": ["Lamine Yamal", "Ferran Torres"], 
+      "correctIndex": 1 
+    },
+    { 
+      "questionText": "Η Μπαρτσελόνα έχει 28 Πρωταθλήματα Ισπανίας", 
+      "options": ["ΣΩΣΤΟ", "ΛΑΘΟΣ"], 
+      "correctIndex": 0 
+    },
+     { 
+      "questionText": "Ποιος είναι μεγαλύτερος σε ηλικία;", 
+      "options": ["Γιούργκεν Κλοπ", "Ζοσέ Μουρίνιο"], 
+      "correctIndex": 1 
+    },
+   
+    
+     { 
+      "questionText": "Ποιός έχει περρισότερες συμμετοχές στο Champions League;", 
+      "options": ["Robert Lewandowski", "Karim Benzema"], 
+      "correctIndex": 1 
+    },
+    
+    { 
+      "questionText": "Ποιά μεταγραφή του Neymar ήταν πιο ακριβή;", 
+      "options": ["Σάντος->Μπαρτσελόνα", "PSG->Αλ Χιλάλ"], 
+      "correctIndex": 1 
+    },
+    { 
+      "questionText": "Ποιός έχει περρισότερα γκόλ στο Champions League;", 
+      "options": ["Kylian Mbappé", "Raul"], 
+      "correctIndex": 1 
+    },
+    
+    { 
+      "questionText": "Τι ποσό έδωσε η Άρσεναλ για να αποκτήσει τον Martín Zubimendi", 
+      "options": ["70m € ", "75m € "], 
+      "correctIndex": 0 
+    },
+     { 
+      "questionText": "Ο Lamine Yamal είναι ο 2ος νεότερος που έχει αγωνιστεί στην LaLiga;", 
+      "options": ["ΝΑΙ", "ΟΧΙ"],
+      "correctIndex": 1
+     },
+    { 
+      "questionText": "Ο Sergio Ramos έχει κατακτήσει 3 Champions League", 
+      "options": ["ΣΩΣΤΟ", "ΛΑΘΟΣ"], 
+      "correctIndex": 1 
+    },
+    { 
+      "questionText": "Ποιός έχει περισσότερες συμμετοχές με την φανέλα της Εθνικής Ελλάδος;", 
+      "options": ["Άγγελος Χαριστέας", "Αντώνης Νικοπολίδης"], 
+      "correctIndex": 1 
+    },
+     { 
+      "questionText": "Ο Neymar έχει περισσότερες ασίστ στην καριέρα του απο τον Cristiano Ronaldo", 
+      "options": ["ΣΩΣΤΟ", "ΛΑΘΟΣ"], 
+      "correctIndex": 1 
+    },
+     { 
+      "questionText": "Ποιός έχει περρισότερα γκόλ στην Premier League;", 
+      "options": ["Steven Gerrard", "Dwight Yorke"], 
+      "correctIndex": 1 
+    },
+    { 
+      "questionText": "Ποιός έχει περρισότερα γκόλ στην Premier League;", 
+      "options": ["Robin van Persie", "Michael Owen"], 
+      "correctIndex": 1 
+    },
+    { 
+      "questionText": "Ποιός έχει περρισότερες ασίστ στην Premier League;", 
+      "options": ["Steven Gerrard", "David Silva"], 
+      "correctIndex": 1 
+    },
+    { 
+      "questionText": "Ποιός έχει περρισότερες συμμετοχές στην Premier League;", 
+      "options": ["James Milner", "Ryan Giggs"], 
+      "correctIndex": 0 
+    },
+       { 
+      "questionText": "Ποιά μεταγραφή ήταν πιο ακριβή;", 
+      "options": ["Darwin Núñez->Liverpool", "Martín Zubimendi->Arsenal"], 
+      "correctIndex": 0 
+    },
+    { 
+      "questionText": "Ποιά είναι η δεύτερη υπηκοότητα του Jeremie Frimpong;", 
+      "options": ["Σουρινάμ", "Γκάνα"], 
+      "correctIndex": 1 
+    } 
+  ]
+}

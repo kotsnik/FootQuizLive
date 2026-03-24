@@ -77,8 +77,8 @@
       "name": "Photo Quiz",
       "logo": "📷",
       "questions": [
-        { "level": 1, "points": 1, "type": "standard","questionText": "Ποίος είναι ο κρυμμένος παίκτης στην φωτογραφία;", "image":"images/quiz-02/pq2-blur.jpeg" ,"correctAnswer": "Nemanja Vidić" ,"answerImage": "images/quiz-02/pq2-reveal.png"},
-        { "level": 2, "points": 1, "type": "standard", "questionText": "Ποίος είναι ο κρυμμένος παίκτης στην φωτογραφία;","image":"images/quiz-02/pq1-blur.png" ,"correctAnswer": "Michael Essien", "answerImage": "images/quiz-02/pq1-reveal.jpg  "}
+        { "level": 1, "points": 1, "type": "standard","questionText": "Ποιός είναι ο κρυμμένος παίκτης στην φωτογραφία;", "image":"images/quiz-02/pq2-blur.jpeg" ,"correctAnswer": "Nemanja Vidić" ,"answerImage": "images/quiz-02/pq2-reveal.png"},
+        { "level": 2, "points": 1, "type": "standard", "questionText": "Ποιός είναι ο κρυμμένος παίκτης στην φωτογραφία;","image":"images/quiz-02/pq1-blur.png" ,"correctAnswer": "Michael Essien", "answerImage": "images/quiz-02/pq1-reveal.jpg  "}
       ]
     }
 

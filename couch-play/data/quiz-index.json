@@ -1,5 +1,11 @@
-[
-  {"file":"data/quiz-02.json", "title":"⚽Quiz #2"},
+[   
+    {"file":"data/quiz-04.json", "title":"⚽Quiz #4"},
+    {"file": "data/real-quiz.json", "title":"⚪Real Madrid Special⚪", "theme":"white","logo":"images/themed-quiz-logos/real-logo.webp"},
+    {"file":"data/quiz-03.json", "title":"⚽Quiz #3"},
+    {"file": "data/barca-quiz.json", "title":"🔵Barcelona FC Special🔴", "theme":"red","logo":"images/themed-quiz-logos/Barcelona-Logo.png"},
+    {"file": "data/premierquiz.json", "title":"Premier League Quiz", "theme":"blue","logo":"images/themed-quiz-logos/pl-logo.png"},
+    {"file":"data/quiz-02.json", "title":"⚽Quiz #2"},
     {"file": "data/quiz-02-lfc.json", "title": "🔴Liverpool FC Special🔴", "theme":"red","logo":"images/themed-quiz-logos/lfc-logo.png"},
-  { "file": "data/test1.json", "title": "⚽Quiz #1: Ντεμπούτο"} 
+    { "file": "data/test1.json", "title": "⚽Quiz #1: Ντεμπούτο"}
+ 
 ]

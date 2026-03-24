@@ -1,5 +1,4 @@
-
-        let players = { p1: { name: "", score: 0, color: '#3b82f6', x2Used: false }, p2: { name: "", score: 0, color: '#ef4444', x2Used: false } };        let currentTurn = 'p1', clickedButton = null, quizData = null, currentQuestion = null, selectedQuizFile = ""; 
+let players = { p1: { name: "", score: 0, color: '#3b82f6', x2Used: false }, p2: { name: "", score: 0, color: '#ef4444', x2Used: false } };        let currentTurn = 'p1', clickedButton = null, quizData = null, currentQuestion = null, selectedQuizFile = ""; 
         let totalQuestions = 0, answeredQuestions = 0, isPenaltyMode = false, penaltyIndex = 0, penaltyP1Correct = null, penaltyP2Correct = null;
         let top5Found = [false, false, false, false, false], top5Mistakes = 0, top5CorrectCount = 0;
         let isX2Active = false;
@@ -33,7 +32,8 @@
             "red":     { border: "border-red-600 hover:border-red-400", text: "text-red-500", glow: "bg-red-900/30 shadow-[0_0_15px_rgba(220,38,38,0.5)]" },
             "orange":  { border: "border-orange-500 hover:border-orange-300", text: "text-orange-500", glow: "bg-orange-900/30 shadow-[0_0_15px_rgba(249,115,22,0.5)]" },
             "blue":    { border: "border-blue-500 hover:border-blue-300", text: "text-blue-400", glow: "bg-blue-900/30 shadow-[0_0_15px_rgba(59,130,246,0.5)]" },
-            "gold":    { border: "border-yellow-500 hover:border-yellow-300", text: "text-yellow-400", glow: "bg-yellow-900/30 shadow-[0_0_15px_rgba(234,179,8,0.5)]" }
+            "gold":    { border: "border-yellow-500 hover:border-yellow-300", text: "text-yellow-400", glow: "bg-yellow-900/30 shadow-[0_0_15px_rgba(234,179,8,0.5)]" },
+            "white":   { border: "border-gray-300 hover:border-white", text: "text-white", glow: "bg-white/10 shadow-[0_0_15px_rgba(255,255,255,0.4)]" }
         };
 
         quizList.forEach(quiz => {
@@ -139,8 +139,22 @@
 
             if (currentQuestion.type === 'higher_lower') { document.getElementById('type-higher-lower').classList.replace('hidden', 'flex'); document.getElementById('type-higher-lower').classList.add('sm:flex-row'); } 
             else if (currentQuestion.type === 'top_5') { resetTop5(); document.getElementById('type-top-5').classList.replace('hidden', 'flex'); } 
-            else if (currentQuestion.type === 'multiple_choice') { for(let i=0; i<4; i++) document.getElementById(`mc-btn-${i}`).innerText = currentQuestion.options[i]; document.getElementById('type-multiple-choice').classList.replace('hidden', 'grid'); } 
-            else if (currentQuestion.type === 'who_am_i') { document.getElementById('who-am-i-clues').innerHTML = currentQuestion.clues.map(c => `<li>${c}</li>`).join(""); document.getElementById('whoami-input').value = ""; document.getElementById('correct-answer-text').innerText = currentQuestion.correctAnswer; document.getElementById('type-who-am-i').classList.replace('hidden', 'flex'); } 
+            else if (currentQuestion.type === 'multiple_choice') { 
+    // Αρχικά κρύβουμε και τα 4 κουμπιά
+             for(let i=0; i<4; i++) {
+                 let btn = document.getElementById(`mc-btn-${i}`);
+                 btn.classList.add('hidden'); 
+             }
+    
+    // Εμφανίζουμε και γεμίζουμε μόνο όσα κουμπιά έχει το JSON (2 ή 4)
+             for(let i=0; i<currentQuestion.options.length; i++) {
+                  let btn = document.getElementById(`mc-btn-${i}`);
+                btn.innerText = currentQuestion.options[i];
+                btn.classList.remove('hidden');
+             }
+    
+    document.getElementById('type-multiple-choice').classList.replace('hidden', 'grid'); 
+}            else if (currentQuestion.type === 'who_am_i') { document.getElementById('who-am-i-clues').innerHTML = currentQuestion.clues.map(c => `<li>${c}</li>`).join(""); document.getElementById('whoami-input').value = ""; document.getElementById('correct-answer-text').innerText = currentQuestion.correctAnswer; document.getElementById('type-who-am-i').classList.replace('hidden', 'flex'); } 
             else { document.getElementById('answer-input').value = ""; document.getElementById('correct-answer-text').innerText = currentQuestion.correctAnswer; document.getElementById('type-standard').classList.replace('hidden', 'flex'); }
             
             // Το Modal εμφανίζεται αλλάζοντας το display flex αντί για προσθήκη κλάσης 'active' που δεν ορίσαμε στο CSS
@@ -165,12 +179,12 @@
              if (isCorrect) { 
         // Αν πάτησες "Σωστό"
                  sfxCorrect.currentTime = 0;
-                 sfxCorrect.play().catch(e => console.log(e));
+                 if (localStorage.getItem("footQuiz_muted") !== "true") sfxCorrect.play().catch(e => console.log(e));
                  updateScore(currentQuestion.points); 
             } else {
         // Αν πάτησες "Λάθος"
                  sfxWrong.currentTime = 0;
-                sfxWrong.play().catch(e => console.log(e));
+                 if (localStorage.getItem("footQuiz_muted") !== "true") sfxWrong.play().catch(e => console.log(e));
              }
     
     endTurn(); 
@@ -189,11 +203,11 @@
             document.getElementById('auto-result-section').classList.replace('hidden', 'flex');
             document.getElementById('auto-correct-answer').innerText = correctAnswerText;
             if (isCorrect) {
-                sfxCorrect.play();
+                if (localStorage.getItem("footQuiz_muted") !== "true") sfxCorrect.play();
                 document.getElementById('auto-result-message').innerText = "ΣΩΣΤΟ! ✅"; document.getElementById('auto-result-message').className = "text-4xl font-black mb-4 text-emerald-400";
                 if(!isPenaltyMode) updateScore(currentQuestion.points); else { if(currentTurn === 'p1') penaltyP1Correct = true; else penaltyP2Correct = true; }
             } else {
-                sfxWrong.play();
+                if (localStorage.getItem("footQuiz_muted") !== "true") sfxWrong.play();
                 document.getElementById('auto-result-message').innerText = "ΛΑΘΟΣ! ❌"; document.getElementById('auto-result-message').className = "text-4xl font-black mb-4 text-rose-500";
                 if(isPenaltyMode) { if(currentTurn === 'p1') penaltyP1Correct = false; else penaltyP2Correct = false; }
             }
@@ -245,7 +259,7 @@
         
         // --- ΠΑΙΖΕΙ Ο ΗΧΟΣ ΤΗΣ ΣΩΣΤΗΣ ΑΠΑΝΤΗΣΗΣ ---
         sfxCorrect.currentTime = 0;
-        sfxCorrect.play().catch(e => console.log(e));
+        if (localStorage.getItem("footQuiz_muted") !== "true") sfxCorrect.play().catch(e => console.log(e));
         
         if(top5CorrectCount === 5) endGameTop5();
     } else {
@@ -254,7 +268,7 @@
         
         // --- ΠΑΙΖΕΙ Ο ΗΧΟΣ ΤΗΣ ΛΑΘΟΣ ΑΠΑΝΤΗΣΗΣ ---
         sfxWrong.currentTime = 0;
-        sfxWrong.play().catch(e => console.log(e));
+        if (localStorage.getItem("footQuiz_muted") !== "true") sfxWrong.play().catch(e => console.log(e));
         
         if(top5Mistakes > 1) endGameTop5();
     }
@@ -295,22 +309,24 @@
 
         function guess5050(idx) { document.getElementById('type-50-50').classList.replace('flex', 'hidden'); showAutoResult(idx === currentQuestion.correctIndex, currentQuestion.options[currentQuestion.correctIndex]); penaltyIndex++; }
 
-        function updateScore(pts) { 
-        let finalPoints = isX2Active ? pts * 2 : pts; // Ελέγχει αν το x2 είναι ενεργό
-        players[currentTurn].score += finalPoints; 
-       if (isX2Active) {
-             players[currentTurn].x2Used = true;
-                // Επαναφορά χρώματος μετά τη χρήση
-             const btnX2 = document.getElementById('btn-x2');
-            btnX2.classList.replace('bg-yellow-500', 'bg-purple-600');
-            btnX2.classList.replace('border-yellow-700', 'border-purple-800');
-            }
-            isX2Active = false; // Κλείνει το x2 αμέσως μόλις πάρει τους πόντους
-
+       function updateScore(pts) { 
+            // Βλέπει αν είναι x2 και διπλασιάζει τους πόντους
+            let finalPoints = isX2Active ? pts * 2 : pts; 
+            
+            // Τους προσθέτει στο σκορ
+            players[currentTurn].score += finalPoints; 
+            
+            // Ανανεώνει τα νούμερα στην οθόνη
             document.getElementById('score-1').innerText = players.p1.score;
-             document.getElementById('score-2').innerText = players.p2.score;
-}
-        function endTurn() {
+            document.getElementById('score-2').innerText = players.p2.score;
+        }
+       function endTurn() {
+            // ΚΛΕΙΔΩΜΑ ΤΟΥ X2: Αν είχε πατηθεί, το καίμε και το κλείνουμε, ανεξάρτητα αν κέρδισε ή έχασε.
+            if (isX2Active) {
+                players[currentTurn].x2Used = true;
+                isX2Active = false;
+            }
+
             document.getElementById('question-modal').classList.replace('flex', 'hidden');
             if (!isPenaltyMode) {
                 if (clickedButton) { clickedButton.classList.add('btn-disabled'); clickedButton = null; answeredQuestions++; }
@@ -334,7 +350,7 @@
        function showWinner(name, finalScoreText) {
     // Παίζει ο ήχος
     sfxWin.currentTime = 0;
-    sfxWin.play().catch(e => console.log(e));
+    if (localStorage.getItem("footQuiz_muted") !== "true") sfxWin.play().catch(e => console.log(e));
 
     // Βάζει τα ονόματα και το σκορ στα σωστά ID
     document.getElementById('winner-name-display').innerText = name;
@@ -367,9 +383,11 @@
         
         document.addEventListener('click', function(event) {
             if (event.target.closest('button') || event.target.closest('a')) {
-                let clickClone = sfxClick.cloneNode();
-                clickClone.volume = 0.4;
-                clickClone.play().catch(e => console.log("Αναμονή για ήχο..."));
+                if (localStorage.getItem("footQuiz_muted") !== "true") {
+                    let clickClone = sfxClick.cloneNode();
+                    clickClone.volume = 0.4;
+                    clickClone.play().catch(e => console.log("Αναμονή για ήχο..."));
+                }
             }
         });
 
@@ -380,12 +398,12 @@
 
     if (!isX2Active) {
         isX2Active = true;
-        sfxX2.play();
+        if (localStorage.getItem("footQuiz_muted") !== "true") sfxX2.play();
         btnX2.classList.replace('bg-purple-600', 'bg-yellow-500');
         btnX2.classList.replace('border-purple-800', 'border-yellow-700');
     } else {
         isX2Active = false;
-        sfxClick.play(); 
+        if (localStorage.getItem("footQuiz_muted") !== "true") sfxClick.play(); 
         btnX2.classList.replace('bg-yellow-500', 'bg-purple-600');
         btnX2.classList.replace('border-yellow-700', 'border-purple-800');
     }
@@ -407,4 +425,3 @@ window.closeTop5Warning = function() {
     // Βάζει αυτόματα τον κέρσορα στο πεδίο κειμένου για ευκολία!
     document.getElementById('top5-input').focus();
 };
-   
