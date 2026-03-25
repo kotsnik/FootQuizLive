@@ -1,4 +1,5 @@
 [   
+    {"file":"data/quiz-05.json", "title":"⚽Quiz #5"},
     {"file":"data/quiz-04.json", "title":"⚽Quiz #4"},
     {"file": "data/real-quiz.json", "title":"⚪Real Madrid Special⚪", "theme":"white","logo":"images/themed-quiz-logos/real-logo.webp"},
     {"file":"data/quiz-03.json", "title":"⚽Quiz #3"},
