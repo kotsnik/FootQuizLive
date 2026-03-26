@@ -295,7 +295,12 @@ let players = { p1: { name: "", score: 0, color: '#3b82f6', x2Used: false }, p2:
             }
         }
 
-        function takePenalty() {
+       function takePenalty() {
+            // 🧹 ΚΑΘΑΡΙΣΜΟΣ ΕΙΚΟΝΑΣ: Κρύβουμε και αδειάζουμε τυχόν εικόνα από προηγούμενη ερώτηση
+            document.getElementById('modal-image-container').classList.replace('flex', 'hidden');
+            document.getElementById('modal-image-container').classList.add('hidden'); // Προληπτικό
+            document.getElementById('modal-image').src = '';
+
             currentQuestion = quizData.penalties[penaltyIndex % quizData.penalties.length];
             document.getElementById('modal-cancel-btn').classList.add('hidden'); 
             document.getElementById('modal-category').innerText = `ΠΕΝΑΛΤΙ - ΣΕΙΡΑ ΤΟΥ ${players[currentTurn].name}`;
