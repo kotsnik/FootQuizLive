@@ -35,8 +35,9 @@
       "name": "Guess The Logo",
       "logo": "🛑",
       "questions": [  
-        { "level": 1, "points": 2, "type": "standard","questionText": "Σε ποιά ομάδα ανήκει αυτό το Logo;", "image":"images/sl-quiz/ilisiakos2.jpg" ,"correctAnswer": "Ηλυσιακός Α.Ο." ,"answerImage": "images/sl-quiz/ilisiakos1.png"},
-        { "level": 2, "points": 3, "type": "standard", "questionText": "Σε ποιά ομάδα ανήκει αυτό το Logo;","image":"images/sl-quiz/paniliakos2.jpg" ,"correctAnswer": "Πανηλειακός Α.Ο.", "answerImage": "images/sl-quiz/paniliakos1.png"}
+      
+        { "level": 1, "points": 2, "type": "standard", "questionText": "Σε ποιά ομάδα ανήκει αυτό το Logo;","image":"images/sl-quiz/paniliakos2.jpg" ,"correctAnswer": "Πανηλειακός Α.Ο.", "answerImage": "images/sl-quiz/paniliakos1.png"},
+        { "level": 2, "points": 3, "type": "standard","questionText": "Σε ποιά ομάδα ανήκει αυτό το Logo;", "image":"images/sl-quiz/ilisiakos2.jpg" ,"correctAnswer": "Ηλυσιακός Α.Ο." ,"answerImage": "images/sl-quiz/ilisiakos1.png"}
       ]
     },  
 

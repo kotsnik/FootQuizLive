@@ -64,6 +64,7 @@ let players = { p1: { name: "", score: 0, color: '#3b82f6', x2Used: false }, p2:
           sfxWin.pause();
           sfxWin.currentTime = 0;
        }
+       window.location.hash = pageId;
 
     
     document.querySelectorAll('.page-section').forEach(s => s.classList.remove('active'));
