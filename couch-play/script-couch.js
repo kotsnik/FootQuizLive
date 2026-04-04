@@ -93,8 +93,7 @@ let players = { p1: { name: "", score: 0, color: '#3b82f6', x2Used: false }, p2:
             document.getElementById('regular-board').classList.remove('hidden'); document.getElementById('penalty-board').classList.remove('flex'); document.getElementById('penalty-board').classList.add('hidden');
 
             try {
-                const response = await fetch(selectedQuizFile);
-                if (!response.ok) throw new Error("File not found");
+                const response = await fetch(selectedQuizFile + '?v=' + new Date().getTime());                if (!response.ok) throw new Error("File not found");
                 quizData = await response.json();
                 document.getElementById('quiz-main-title').innerText = quizData.quizTitle;
                 buildTable(); updateTurnUI(); goToPage('page-game');
@@ -127,6 +126,7 @@ let players = { p1: { name: "", score: 0, color: '#3b82f6', x2Used: false }, p2:
 
         function openQ(btn, catName, lvl) {
             clickedButton = btn; currentQuestion = quizData.categories.find(c => c.name === catName).questions.find(q => q.level === lvl);
+            console.log("!!! ΔΙΑΒΑΖΩ ΤΥΠΟ ΕΡΩΤΗΣΗΣ: ", currentQuestion.type);
             document.getElementById('modal-category').innerText = `${catName} - ${currentQuestion.points} ΠΟΝΤΟΙ`;
             document.getElementById('modal-question-text').innerText = currentQuestion.questionText;
             document.getElementById('modal-cancel-btn').classList.remove('hidden'); 
@@ -154,8 +154,21 @@ let players = { p1: { name: "", score: 0, color: '#3b82f6', x2Used: false }, p2:
                 btn.classList.remove('hidden');
              }
     
-    document.getElementById('type-multiple-choice').classList.replace('hidden', 'grid'); 
-}            else if (currentQuestion.type === 'who_am_i') { document.getElementById('who-am-i-clues').innerHTML = currentQuestion.clues.map(c => `<li>${c}</li>`).join(""); document.getElementById('whoami-input').value = ""; document.getElementById('correct-answer-text').innerText = currentQuestion.correctAnswer; document.getElementById('type-who-am-i').classList.replace('hidden', 'flex'); } 
+            document.getElementById('type-multiple-choice').classList.replace('hidden', 'grid'); }
+                        else if (currentQuestion.type === 'who_am_i') { document.getElementById('who-am-i-clues').innerHTML = currentQuestion.clues.map(c => `<li>${c}</li>`).join(""); document.getElementById('whoami-input').value = ""; document.getElementById('correct-answer-text').innerText = currentQuestion.correctAnswer; document.getElementById('type-who-am-i').classList.replace('hidden', 'flex'); } 
+       // Αν είναι club combo...
+            else if (currentQuestion.type === 'club_combo') {
+                // 1. Καθαρίζει το πεδίο που γράφουν την απάντηση (όπως στο standard)
+                document.getElementById('answer-input').value = ""; 
+                
+                // 2. Φορτώνει τη σωστή απάντηση στο κρυφό κείμενο (όπως στο standard)
+                document.getElementById('correct-answer-text').innerText = currentQuestion.correctAnswer; 
+                
+                // 3. Εμφανίζει το input για να γράψουν (όπως στο standard)
+                document.getElementById('type-standard').classList.replace('hidden', 'flex');
+                
+                // 4. Η ΜΟΝΑΔΙΚΗ ΔΙΑΦΟΡΑ: Εμφανίζει το προειδοποιητικό μήνυμα!
+                document.getElementById('clubcombo-warning-modal').classList.replace('hidden', 'flex');            }
             else { document.getElementById('answer-input').value = ""; document.getElementById('correct-answer-text').innerText = currentQuestion.correctAnswer; document.getElementById('type-standard').classList.replace('hidden', 'flex'); }
             
             // Το Modal εμφανίζεται αλλάζοντας το display flex αντί για προσθήκη κλάσης 'active' που δεν ορίσαμε στο CSS
@@ -430,4 +443,10 @@ window.closeTop5Warning = function() {
     document.getElementById('top5-warning-modal').classList.add('hidden');
     // Βάζει αυτόματα τον κέρσορα στο πεδίο κειμένου για ευκολία!
     document.getElementById('top5-input').focus();
+};
+
+window.closeClubComboWarning = function() {
+    document.getElementById('clubcombo-warning-modal').classList.add('hidden');
+    // Βάζει αυτόματα τον κέρσορα στο πεδίο κειμένου για ευκολία
+    document.getElementById('answer-input').focus();
 };
