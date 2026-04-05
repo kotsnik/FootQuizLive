@@ -214,18 +214,21 @@ let players = { p1: { name: "", score: 0, color: '#3b82f6', x2Used: false }, p2:
         function guessMultipleChoice(idx) { document.getElementById('type-multiple-choice').classList.replace('grid', 'hidden'); showAutoResult(idx === currentQuestion.correctIndex, currentQuestion.options[currentQuestion.correctIndex]); }
         
         function showAutoResult(isCorrect, correctAnswerText) {
-            document.getElementById('auto-result-section').classList.replace('hidden', 'flex');
-            document.getElementById('auto-correct-answer').innerText = correctAnswerText;
-            if (isCorrect) {
-                if (localStorage.getItem("footQuiz_muted") !== "true") sfxCorrect.play();
-                document.getElementById('auto-result-message').innerText = "ΣΩΣΤΟ! ✅"; document.getElementById('auto-result-message').className = "text-4xl font-black mb-4 text-emerald-400";
-                if(!isPenaltyMode) updateScore(currentQuestion.points); else { if(currentTurn === 'p1') penaltyP1Correct = true; else penaltyP2Correct = true; }
-            } else {
-                if (localStorage.getItem("footQuiz_muted") !== "true") sfxWrong.play();
-                document.getElementById('auto-result-message').innerText = "ΛΑΘΟΣ! ❌"; document.getElementById('auto-result-message').className = "text-4xl font-black mb-4 text-rose-500";
-                if(isPenaltyMode) { if(currentTurn === 'p1') penaltyP1Correct = false; else penaltyP2Correct = false; }
-            }
-        }
+    // ---- ΕΔΩ ΜΠΑΙΝΕΙ ΤΟ ΛΟΥΚΕΤΟ: Κρύβει το ΑΚΥΡΟ ----
+    document.getElementById('modal-cancel-btn').classList.add('hidden');
+
+    document.getElementById('auto-result-section').classList.replace('hidden', 'flex');
+    document.getElementById('auto-correct-answer').innerText = correctAnswerText;
+    if (isCorrect) {
+        if (localStorage.getItem("footQuiz_muted") !== "true") sfxCorrect.play();
+        document.getElementById('auto-result-message').innerText = "ΣΩΣΤΟ! ✅"; document.getElementById('auto-result-message').className = "text-4xl font-black mb-4 text-emerald-400";
+        if(!isPenaltyMode) updateScore(currentQuestion.points); else { if(currentTurn === 'p1') penaltyP1Correct = true; else penaltyP2Correct = true; }
+    } else {
+        if (localStorage.getItem("footQuiz_muted") !== "true") sfxWrong.play();
+        document.getElementById('auto-result-message').innerText = "ΛΑΘΟΣ! ❌"; document.getElementById('auto-result-message').className = "text-4xl font-black mb-4 text-rose-500";
+        if(isPenaltyMode) { if(currentTurn === 'p1') penaltyP1Correct = false; else penaltyP2Correct = false; }
+    }
+}
         
                 function resetTop5() {
             top5Found = [false, false, false, false, false]; 
@@ -287,27 +290,30 @@ let players = { p1: { name: "", score: 0, color: '#3b82f6', x2Used: false }, p2:
         if(top5Mistakes > 1) endGameTop5();
     }
 }
-        function endGameTop5() {
-            document.getElementById('top5-input-area').classList.add('hidden'); 
-            document.getElementById('top5-continue-btn').classList.remove('hidden');
+       function endGameTop5() {
+    // ---- ΕΔΩ ΜΠΑΙΝΕΙ ΤΟ ΛΟΥΚΕΤΟ ΚΑΙ ΓΙΑ ΤΟ TOP 5: Κρύβει το ΑΚΥΡΟ ----
+    document.getElementById('modal-cancel-btn').classList.add('hidden');
+
+    document.getElementById('top5-input-area').classList.add('hidden'); 
+    document.getElementById('top5-continue-btn').classList.remove('hidden');
+    
+    let pts = 0; 
+    if(top5CorrectCount === 5) pts = currentQuestion.points; 
+    else if(top5CorrectCount === 4) pts = 1; 
+    
+    if(pts > 0) updateScore(pts);
+    
+    for(let i=0; i<5; i++) { 
+        if(!top5Found[i]) { 
+            let slot = document.querySelector(`#slot-${i} span`); 
+            slot.innerText = currentQuestion.correctAnswers[i][0]; 
             
-            let pts = 0; 
-            if(top5CorrectCount === 5) pts = currentQuestion.points; 
-            else if(top5CorrectCount === 4) pts = 1; 
-            
-            if(pts > 0) updateScore(pts);
-            
-            for(let i=0; i<5; i++) { 
-                if(!top5Found[i]) { 
-                    let slot = document.querySelector(`#slot-${i} span`); 
-                    slot.innerText = currentQuestion.correctAnswers[i][0]; 
-                    
-                    // Το κόκκινο για τα λάθη
-                    slot.classList.remove('hidden', 'text-white', 'text-emerald-400'); 
-                    slot.classList.add('text-rose-400'); 
-                } 
-            }
-        }
+            // Το κόκκινο για τα λάθη
+            slot.classList.remove('hidden', 'text-white', 'text-emerald-400'); 
+            slot.classList.add('text-rose-400'); 
+        } 
+    }
+}
 
        function takePenalty() {
             // 🧹 ΚΑΘΑΡΙΣΜΟΣ ΕΙΚΟΝΑΣ: Κρύβουμε και αδειάζουμε τυχόν εικόνα από προηγούμενη ερώτηση
