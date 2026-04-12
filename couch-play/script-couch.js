@@ -1,27 +1,27 @@
-let players = { p1: { name: "", score: 0, color: '#3b82f6', x2Used: false }, p2: { name: "", score: 0, color: '#ef4444', x2Used: false } };        let currentTurn = 'p1', clickedButton = null, quizData = null, currentQuestion = null, selectedQuizFile = ""; 
-        let totalQuestions = 0, answeredQuestions = 0, isPenaltyMode = false, penaltyIndex = 0, penaltyP1Correct = null, penaltyP2Correct = null;
-        let top5Found = [false, false, false, false, false], top5Mistakes = 0, top5CorrectCount = 0;
-        let isX2Active = false;
-        const sfxClick = new Audio('sounds/click.mp3');
-        const sfxCorrect = new Audio('sounds/correct.MP3'); 
-        const sfxWrong = new Audio('sounds/wrong.mp3');
-        const sfxX2 = new Audio('sounds/x2.wav');
-        const sfxWin = new Audio('sounds/win.mp3');
-        
-        sfxCorrect.volume = 0.6;
-        sfxWrong.volume = 0.4;
-       
-        
+let players = { p1: { name: "", score: 0, color: '#3b82f6', x2Used: false }, p2: { name: "", score: 0, color: '#ef4444', x2Used: false } }; 
+let currentTurn = 'p1', clickedButton = null, quizData = null, currentQuestion = null, selectedQuizFile = ""; 
+let totalQuestions = 0, answeredQuestions = 0, isPenaltyMode = false, penaltyIndex = 0, penaltyP1Correct = null, penaltyP2Correct = null;
+let top5Found = [false, false, false, false, false], top5Mistakes = 0, top5CorrectCount = 0;
+let isX2Active = false;
 
-        document.addEventListener("DOMContentLoaded", loadQuizMenu);
+const sfxClick = new Audio('sounds/click.mp3');
+const sfxCorrect = new Audio('sounds/correct.MP3'); 
+const sfxWrong = new Audio('sounds/wrong.mp3');
+const sfxX2 = new Audio('sounds/x2.wav');
+const sfxWin = new Audio('sounds/win.mp3');
 
-      async function loadQuizMenu() {
-        if (!sessionStorage.getItem('hasSeenDiscord')) {
+sfxCorrect.volume = 0.6;
+sfxWrong.volume = 0.4;
+
+document.addEventListener("DOMContentLoaded", loadQuizMenu);
+
+async function loadQuizMenu() {
+    if (!sessionStorage.getItem('hasSeenDiscord')) {
         document.getElementById('discord-modal').classList.replace('hidden', 'flex');
         sessionStorage.setItem('hasSeenDiscord', 'true');
-         }
+    }
 
-        try {
+    try {
         const response = await fetch('data/quiz-index.json');
         const quizList = await response.json();
         const container = document.getElementById('menu-container');
@@ -38,18 +38,14 @@ let players = { p1: { name: "", score: 0, color: '#3b82f6', x2Used: false }, p2:
 
         quizList.forEach(quiz => {
             const activeTheme = themes[quiz.theme] || themes["default"];
-            
-            // Κάναμε το logo w-14 h-14 (αρκετά πιο μεγάλο) και βάλαμε shrink-0 για να μη ζουλιέται
             const logoHtml = quiz.logo ? `<img src="${quiz.logo}" alt="Logo" class="w-14 h-14 object-contain mr-4 shrink-0">` : "";
 
             container.innerHTML += `
                 <button onclick="selectQuiz('${quiz.file}')" class="flex justify-between items-center glass-panel border-2 ${activeTheme.border} ${activeTheme.glow} transition p-4 mb-4 w-full">
-                    
                     <div class="flex items-center text-left flex-1 pr-4">
                         ${logoHtml}
                         <span class="text-xl font-bold text-white leading-tight">${quiz.title}</span>
                     </div>
-
                     <span class="${activeTheme.text} font-black shrink-0">PLAY →</span>
                 </button>
             `;
@@ -59,14 +55,13 @@ let players = { p1: { name: "", score: 0, color: '#3b82f6', x2Used: false }, p2:
     }
 }
 
-       function goToPage(pageId) {
-        if (pageId !== 'page-winner') {
-          sfxWin.pause();
-          sfxWin.currentTime = 0;
-       }
-       window.location.hash = pageId;
+function goToPage(pageId) {
+    if (pageId !== 'page-winner') {
+        sfxWin.pause();
+        sfxWin.currentTime = 0;
+    }
+    window.location.hash = pageId;
 
-    
     document.querySelectorAll('.page-section').forEach(s => s.classList.remove('active'));
     
     const targetPage = document.getElementById(pageId);
@@ -75,39 +70,52 @@ let players = { p1: { name: "", score: 0, color: '#3b82f6', x2Used: false }, p2:
     }
 }
 
-            function selectQuiz(fileName) { 
-            selectedQuizFile = fileName; 
-            goToPage('page-names'); }
+function selectQuiz(fileName) { 
+    selectedQuizFile = fileName; 
+    goToPage('page-names'); 
+}
 
-        async function initGame() {
-            players.p1.name = document.getElementById('p1-input').value.trim() || "P1";
-            players.p2.name = document.getElementById('p2-input').value.trim() || "P2";
-            document.getElementById('board-p1-name').innerText = players.p1.name;
-            document.getElementById('board-p2-name').innerText = players.p2.name;
-            players.p1.score = 0; players.p2.score = 0; document.getElementById('score-1').innerText = "0"; document.getElementById('score-2').innerText = "0";
-            
-            currentTurn = 'p1'; answeredQuestions = 0; isPenaltyMode = false; penaltyIndex = 0;
-            players.p1.x2Used = false;
-            players.p2.x2Used = false;
-            isX2Active = false;
-            document.getElementById('regular-board').classList.remove('hidden'); document.getElementById('penalty-board').classList.remove('flex'); document.getElementById('penalty-board').classList.add('hidden');
+async function initGame() {
+    players.p1.name = document.getElementById('p1-input').value.trim() || "P1";
+    players.p2.name = document.getElementById('p2-input').value.trim() || "P2";
+    document.getElementById('board-p1-name').innerText = players.p1.name;
+    document.getElementById('board-p2-name').innerText = players.p2.name;
+    players.p1.score = 0; players.p2.score = 0; 
+    document.getElementById('score-1').innerText = "0"; 
+    document.getElementById('score-2').innerText = "0";
+    
+    currentTurn = 'p1'; answeredQuestions = 0; isPenaltyMode = false; penaltyIndex = 0;
+    players.p1.x2Used = false;
+    players.p2.x2Used = false;
+    isX2Active = false;
+    document.getElementById('regular-board').classList.remove('hidden'); 
+    document.getElementById('penalty-board').classList.remove('flex'); 
+    document.getElementById('penalty-board').classList.add('hidden');
 
-            try {
-                const response = await fetch(selectedQuizFile + '?v=' + new Date().getTime());                if (!response.ok) throw new Error("File not found");
-                quizData = await response.json();
-                document.getElementById('quiz-main-title').innerText = quizData.quizTitle;
-                buildTable(); updateTurnUI(); goToPage('page-game');
-            } catch (error) { alert(`Σφάλμα φόρτωσης ${selectedQuizFile}`); goToPage('page-select'); }
-        }
+    try {
+        const response = await fetch(selectedQuizFile + '?v=' + new Date().getTime());                
+        if (!response.ok) throw new Error("File not found");
+        quizData = await response.json();
+        document.getElementById('quiz-main-title').innerText = quizData.quizTitle;
+        buildTable(); 
+        updateTurnUI(); 
+        goToPage('page-game');
+    } catch (error) { 
+        alert(`Σφάλμα φόρτωσης ${selectedQuizFile}`); 
+        goToPage('page-select'); 
+    }
+}
 
-        function confirmExitGame() { if (confirm("Είσαι σίγουρος;")) goToPage('page-select'); }
+function confirmExitGame() { 
+    if (confirm("Είσαι σίγουρος;")) goToPage('page-select'); 
+}
 
-        function buildTable() {
-            const tbody = document.getElementById('quiz-table-body'); tbody.innerHTML = ""; totalQuestions = 0; 
-            quizData.categories.forEach(cat => {
-                
+function buildTable() {
+    const tbody = document.getElementById('quiz-table-body'); 
+    tbody.innerHTML = ""; 
+    totalQuestions = 0; 
+    quizData.categories.forEach(cat => {
         const categoryLogo = cat.logo ? cat.logo : '⚽';
-        
         let row = `<tr class="border-b border-emerald-500/30">
             <td class="p-3 md:p-6 text-left flex items-center gap-4 text-white uppercase">
                 <div class="flex-shrink-0 w-10 h-10 bg-emerald-500/10 rounded-xl flex items-center justify-center border border-emerald-500/20 shadow-inner">
@@ -115,141 +123,161 @@ let players = { p1: { name: "", score: 0, color: '#3b82f6', x2Used: false }, p2:
                 </div>
                 <span class="font-black tracking-wider">${cat.name}</span>
             </td>`;
-                for (let i = 1; i <= 3; i++) {
-                    let q = cat.questions.find(qu => qu.level === i);
-                    if (q) { totalQuestions++; row += `<td class="p-2 md:p-4"><button class="btn-points" onclick="openQ(this, '${cat.name}', ${i})">${q.points}</button></td>`; } 
-                    else { row += `<td class="p-2 md:p-4"></td>`; }
-                }
-                row += `</tr>`; tbody.innerHTML += row;
-            });
+        for (let i = 1; i <= 3; i++) {
+            let q = cat.questions.find(qu => qu.level === i);
+            if (q) { 
+                totalQuestions++; 
+                row += `<td class="p-2 md:p-4"><button class="btn-points" onclick="openQ(this, '${cat.name}', ${i})">${q.points}</button></td>`; 
+            } else { 
+                row += `<td class="p-2 md:p-4"></td>`; 
+            }
         }
+        row += `</tr>`; 
+        tbody.innerHTML += row;
+    });
+}
 
-        function openQ(btn, catName, lvl) {
-            clickedButton = btn; currentQuestion = quizData.categories.find(c => c.name === catName).questions.find(q => q.level === lvl);
-            console.log("!!! ΔΙΑΒΑΖΩ ΤΥΠΟ ΕΡΩΤΗΣΗΣ: ", currentQuestion.type);
-            document.getElementById('modal-category').innerText = `${catName} - ${currentQuestion.points} ΠΟΝΤΟΙ`;
-            document.getElementById('modal-question-text').innerText = currentQuestion.questionText;
-            document.getElementById('modal-cancel-btn').classList.remove('hidden'); 
-            
-            ['type-standard', 'judge-section', 'type-higher-lower', 'auto-result-section', 'type-top-5', 'type-multiple-choice', 'type-who-am-i', 'type-50-50'].forEach(id => {
-                document.getElementById(id).classList.add('hidden'); document.getElementById(id).classList.remove('flex', 'sm:flex-row', 'grid');
-            });
-
-            if (currentQuestion.image) { document.getElementById('modal-image').src = currentQuestion.image; document.getElementById('modal-image-container').classList.replace('hidden', 'flex'); } 
-            else { document.getElementById('modal-image-container').classList.replace('flex', 'hidden'); }
-
-            if (currentQuestion.type === 'higher_lower') { document.getElementById('type-higher-lower').classList.replace('hidden', 'flex'); document.getElementById('type-higher-lower').classList.add('sm:flex-row'); } 
-            else if (currentQuestion.type === 'top_5') { resetTop5(); document.getElementById('type-top-5').classList.replace('hidden', 'flex'); } 
-            else if (currentQuestion.type === 'multiple_choice') { 
-    // Αρχικά κρύβουμε και τα 4 κουμπιά
-             for(let i=0; i<4; i++) {
-                 let btn = document.getElementById(`mc-btn-${i}`);
-                 btn.classList.add('hidden'); 
-             }
+function openQ(btn, catName, lvl) {
+    clickedButton = btn; 
+    currentQuestion = quizData.categories.find(c => c.name === catName).questions.find(q => q.level === lvl);
     
-    // Εμφανίζουμε και γεμίζουμε μόνο όσα κουμπιά έχει το JSON (2 ή 4)
-             for(let i=0; i<currentQuestion.options.length; i++) {
-                  let btn = document.getElementById(`mc-btn-${i}`);
-                btn.innerText = currentQuestion.options[i];
-                btn.classList.remove('hidden');
-             }
+    document.getElementById('modal-category').innerText = `${catName} - ${currentQuestion.points} ΠΟΝΤΟΙ`;
+    document.getElementById('modal-question-text').innerText = currentQuestion.questionText;
+    document.getElementById('modal-cancel-btn').classList.remove('hidden'); 
     
-            document.getElementById('type-multiple-choice').classList.replace('hidden', 'grid'); }
-                        else if (currentQuestion.type === 'who_am_i') { document.getElementById('who-am-i-clues').innerHTML = currentQuestion.clues.map(c => `<li>${c}</li>`).join(""); document.getElementById('whoami-input').value = ""; document.getElementById('correct-answer-text').innerText = currentQuestion.correctAnswer; document.getElementById('type-who-am-i').classList.replace('hidden', 'flex'); } 
-       // Αν είναι club combo...
-            else if (currentQuestion.type === 'club_combo') {
-                // 1. Καθαρίζει το πεδίο που γράφουν την απάντηση (όπως στο standard)
-                document.getElementById('answer-input').value = ""; 
-                
-                // 2. Φορτώνει τη σωστή απάντηση στο κρυφό κείμενο (όπως στο standard)
-                document.getElementById('correct-answer-text').innerText = currentQuestion.correctAnswer; 
-                
-                // 3. Εμφανίζει το input για να γράψουν (όπως στο standard)
-                document.getElementById('type-standard').classList.replace('hidden', 'flex');
-                
-                // 4. Η ΜΟΝΑΔΙΚΗ ΔΙΑΦΟΡΑ: Εμφανίζει το προειδοποιητικό μήνυμα!
-                document.getElementById('clubcombo-warning-modal').classList.replace('hidden', 'flex');            }
-            else { document.getElementById('answer-input').value = ""; document.getElementById('correct-answer-text').innerText = currentQuestion.correctAnswer; document.getElementById('type-standard').classList.replace('hidden', 'flex'); }
-            
-            // Το Modal εμφανίζεται αλλάζοντας το display flex αντί για προσθήκη κλάσης 'active' που δεν ορίσαμε στο CSS
-            document.getElementById('question-modal').classList.replace('hidden', 'flex');
+    ['type-standard', 'judge-section', 'type-higher-lower', 'auto-result-section', 'type-top-5', 'type-multiple-choice', 'type-who-am-i', 'type-50-50'].forEach(id => {
+        document.getElementById(id).classList.add('hidden'); 
+        document.getElementById(id).classList.remove('flex', 'sm:flex-row', 'grid');
+    });
+
+    if (currentQuestion.image) { 
+        document.getElementById('modal-image').src = currentQuestion.image; 
+        document.getElementById('modal-image-container').classList.replace('hidden', 'flex'); 
+    } else { 
+        document.getElementById('modal-image-container').classList.replace('flex', 'hidden'); 
+    }
+
+    if (currentQuestion.type === 'higher_lower') { 
+        document.getElementById('type-higher-lower').classList.replace('hidden', 'flex'); 
+        document.getElementById('type-higher-lower').classList.add('sm:flex-row'); 
+    } 
+    else if (currentQuestion.type === 'top_5') { 
+        resetTop5(); 
+        document.getElementById('type-top-5').classList.replace('hidden', 'flex'); 
+    } 
+    else if (currentQuestion.type === 'multiple_choice') { 
+        for(let i=0; i<4; i++) {
+            document.getElementById(`mc-btn-${i}`).classList.add('hidden'); 
         }
-
-        function cancelQuestion() { document.getElementById('question-modal').classList.replace('flex', 'hidden'); clickedButton = null; }
-        function revealAnswer() { 
-         // 1. Κρύβει το πεδίο που γράφουν την απάντηση
-             document.getElementById('type-standard').classList.replace('flex', 'hidden'); 
-
-            // 2. Εμφανίζει τα κουμπιά "Σωστό / Λάθος" (το judge-section)
-            document.getElementById('judge-section').classList.replace('hidden', 'flex'); 
+        for(let i=0; i<currentQuestion.options.length; i++) {
+            let btn = document.getElementById(`mc-btn-${i}`);
+            btn.innerText = currentQuestion.options[i];
+            btn.classList.remove('hidden');
+        }
+        document.getElementById('type-multiple-choice').classList.replace('hidden', 'grid'); 
+    }
+    else if (currentQuestion.type === 'who_am_i') { 
+        document.getElementById('who-am-i-clues').innerHTML = currentQuestion.clues.map(c => `<li>${c}</li>`).join(""); 
+        document.getElementById('whoami-input').value = ""; 
+        document.getElementById('correct-answer-text').innerText = currentQuestion.correctAnswer; 
+        document.getElementById('type-who-am-i').classList.replace('hidden', 'flex'); 
+    } 
+    else if (currentQuestion.type === 'club_combo') {
+        document.getElementById('answer-input').value = ""; 
+        document.getElementById('correct-answer-text').innerText = currentQuestion.correctAnswer; 
+        document.getElementById('type-standard').classList.replace('hidden', 'flex');
+        document.getElementById('clubcombo-warning-modal').classList.replace('hidden', 'flex');            
+    }
+    else { 
+        document.getElementById('answer-input').value = ""; 
+        document.getElementById('correct-answer-text').innerText = currentQuestion.correctAnswer; 
+        document.getElementById('type-standard').classList.replace('hidden', 'flex'); 
+    }
     
-            // 3. Η ΝΕΑ ΛΕΙΤΟΥΡΓΙΑ: Αν έχεις βάλει εικόνα απάντησης στο JSON, την εμφανίζει!
-                if (currentQuestion.answerImage) {
-                     document.getElementById('modal-image').src = currentQuestion.answerImage;
-                     document.getElementById('modal-image-container').classList.replace('hidden', 'flex');
-                    }
-}        function revealWhoAmIAnswer() { document.getElementById('type-who-am-i').classList.replace('flex', 'hidden'); document.getElementById('judge-section').classList.replace('hidden', 'flex'); }
-        function answerQuestion(isCorrect) { 
-             if (isCorrect) { 
-        // Αν πάτησες "Σωστό"
-                 sfxCorrect.currentTime = 0;
-                 if (localStorage.getItem("footQuiz_muted") !== "true") sfxCorrect.play().catch(e => console.log(e));
-                 updateScore(currentQuestion.points); 
-            } else {
-        // Αν πάτησες "Λάθος"
-                 sfxWrong.currentTime = 0;
-                 if (localStorage.getItem("footQuiz_muted") !== "true") sfxWrong.play().catch(e => console.log(e));
-             }
-    
+    document.getElementById('question-modal').classList.replace('hidden', 'flex');
+}
+
+function cancelQuestion() { 
+    document.getElementById('question-modal').classList.replace('flex', 'hidden'); 
+    clickedButton = null; 
+}
+
+function revealAnswer() { 
+    document.getElementById('type-standard').classList.replace('flex', 'hidden'); 
+    document.getElementById('judge-section').classList.replace('hidden', 'flex'); 
+
+    if (currentQuestion.answerImage) {
+        document.getElementById('modal-image').src = currentQuestion.answerImage;
+        document.getElementById('modal-image-container').classList.replace('hidden', 'flex');
+    }
+}        
+
+function revealWhoAmIAnswer() { 
+    document.getElementById('type-who-am-i').classList.replace('flex', 'hidden'); 
+    document.getElementById('judge-section').classList.replace('hidden', 'flex'); 
+}
+
+function answerQuestion(isCorrect) { 
+    if (isCorrect) { 
+        sfxCorrect.currentTime = 0;
+        if (localStorage.getItem("footQuiz_muted") !== "true") sfxCorrect.play().catch(e => console.log(e));
+        updateScore(currentQuestion.points); 
+    } else {
+        sfxWrong.currentTime = 0;
+        if (localStorage.getItem("footQuiz_muted") !== "true") sfxWrong.play().catch(e => console.log(e));
+    }
     endTurn(); 
 }        
-       function guessHigherLower(guess) {
+
+function guessHigherLower(guess) {
     document.getElementById('type-higher-lower').classList.replace('flex', 'hidden');
-    
-    // Μετατρέπουμε και την απάντηση και το guess σε κεφαλαία για να ταιριάξουν 100%
     let isCorrect = currentQuestion.correctAnswer.toUpperCase().includes(guess.toUpperCase());
-    
     showAutoResult(isCorrect, currentQuestion.correctAnswer);
 }
-        function guessMultipleChoice(idx) { document.getElementById('type-multiple-choice').classList.replace('grid', 'hidden'); showAutoResult(idx === currentQuestion.correctIndex, currentQuestion.options[currentQuestion.correctIndex]); }
-        
-        function showAutoResult(isCorrect, correctAnswerText) {
-    // ---- ΕΔΩ ΜΠΑΙΝΕΙ ΤΟ ΛΟΥΚΕΤΟ: Κρύβει το ΑΚΥΡΟ ----
-    document.getElementById('modal-cancel-btn').classList.add('hidden');
 
+function guessMultipleChoice(idx) { 
+    document.getElementById('type-multiple-choice').classList.replace('grid', 'hidden'); 
+    showAutoResult(idx === currentQuestion.correctIndex, currentQuestion.options[currentQuestion.correctIndex]); 
+}
+
+function showAutoResult(isCorrect, correctAnswerText) {
+    document.getElementById('modal-cancel-btn').classList.add('hidden');
     document.getElementById('auto-result-section').classList.replace('hidden', 'flex');
     document.getElementById('auto-correct-answer').innerText = correctAnswerText;
+    
     if (isCorrect) {
         if (localStorage.getItem("footQuiz_muted") !== "true") sfxCorrect.play();
-        document.getElementById('auto-result-message').innerText = "ΣΩΣΤΟ! ✅"; document.getElementById('auto-result-message').className = "text-4xl font-black mb-4 text-emerald-400";
-        if(!isPenaltyMode) updateScore(currentQuestion.points); else { if(currentTurn === 'p1') penaltyP1Correct = true; else penaltyP2Correct = true; }
+        document.getElementById('auto-result-message').innerText = "ΣΩΣΤΟ! ✅"; 
+        document.getElementById('auto-result-message').className = "text-4xl font-black mb-4 text-emerald-400";
+        if(!isPenaltyMode) updateScore(currentQuestion.points); 
+        else { if(currentTurn === 'p1') penaltyP1Correct = true; else penaltyP2Correct = true; }
     } else {
         if (localStorage.getItem("footQuiz_muted") !== "true") sfxWrong.play();
-        document.getElementById('auto-result-message').innerText = "ΛΑΘΟΣ! ❌"; document.getElementById('auto-result-message').className = "text-4xl font-black mb-4 text-rose-500";
+        document.getElementById('auto-result-message').innerText = "ΛΑΘΟΣ! ❌"; 
+        document.getElementById('auto-result-message').className = "text-4xl font-black mb-4 text-rose-500";
         if(isPenaltyMode) { if(currentTurn === 'p1') penaltyP1Correct = false; else penaltyP2Correct = false; }
     }
 }
-        
-                function resetTop5() {
-            top5Found = [false, false, false, false, false]; 
-            top5Mistakes = 0; 
-            top5CorrectCount = 0;
-            document.getElementById('top5-found-text').innerText = `Βρέθηκαν: 0/5`; 
-            document.getElementById('top5-lives-text').innerText = `Λάθη: 0/1`;
-            document.getElementById('top5-input-area').classList.remove('hidden'); 
-            document.getElementById('top5-continue-btn').classList.add('hidden'); 
-            document.getElementById('top5-input').value = "";
-            
-            for(let i=0; i<5; i++) { 
-                let s = document.querySelector(`#slot-${i} span`); 
-                s.classList.add('hidden'); 
-                // Καθαρίζουμε όλα τα χρώματα για να είμαστε σίγουροι ότι ξεκινάει καθαρό
-                s.classList.remove('text-rose-400', 'text-emerald-400', 'text-white'); 
-            }
-            document.getElementById('top5-warning-modal').classList.remove('hidden');
-        }
 
-           function guessTop5() {
+function resetTop5() {
+    top5Found = [false, false, false, false, false]; 
+    top5Mistakes = 0; 
+    top5CorrectCount = 0;
+    document.getElementById('top5-found-text').innerText = `Βρέθηκαν: 0/5`; 
+    document.getElementById('top5-lives-text').innerText = `Λάθη: 0/1`;
+    document.getElementById('top5-input-area').classList.remove('hidden'); 
+    document.getElementById('top5-continue-btn').classList.add('hidden'); 
+    document.getElementById('top5-input').value = "";
+    
+    for(let i=0; i<5; i++) { 
+        let s = document.querySelector(`#slot-${i} span`); 
+        s.classList.add('hidden'); 
+        s.classList.remove('text-rose-400', 'text-emerald-400', 'text-white'); 
+    }
+    document.getElementById('top5-warning-modal').classList.remove('hidden');
+}
+
+function guessTop5() {
     let guess = document.getElementById('top5-input').value.trim().toLowerCase(); 
     document.getElementById('top5-input').value = ""; 
     if(guess === "") return;
@@ -265,16 +293,13 @@ let players = { p1: { name: "", score: 0, color: '#3b82f6', x2Used: false }, p2:
     if(foundIndex !== -1) {
         top5Found[foundIndex] = true; 
         top5CorrectCount++;
-        
         document.getElementById('top5-found-text').innerText = `Βρέθηκαν: ${top5CorrectCount}/5`;
         
         let slot = document.querySelector(`#slot-${foundIndex} span`); 
         slot.innerText = currentQuestion.correctAnswers[foundIndex][0]; 
-        
         slot.classList.remove('hidden', 'text-white', 'text-rose-400'); 
         slot.classList.add('text-emerald-400');
         
-        // --- ΠΑΙΖΕΙ Ο ΗΧΟΣ ΤΗΣ ΣΩΣΤΗΣ ΑΠΑΝΤΗΣΗΣ ---
         sfxCorrect.currentTime = 0;
         if (localStorage.getItem("footQuiz_muted") !== "true") sfxCorrect.play().catch(e => console.log(e));
         
@@ -283,17 +308,15 @@ let players = { p1: { name: "", score: 0, color: '#3b82f6', x2Used: false }, p2:
         top5Mistakes++; 
         document.getElementById('top5-lives-text').innerText = `Λάθη: ${top5Mistakes}/1`;
         
-        // --- ΠΑΙΖΕΙ Ο ΗΧΟΣ ΤΗΣ ΛΑΘΟΣ ΑΠΑΝΤΗΣΗΣ ---
         sfxWrong.currentTime = 0;
         if (localStorage.getItem("footQuiz_muted") !== "true") sfxWrong.play().catch(e => console.log(e));
         
         if(top5Mistakes > 1) endGameTop5();
     }
 }
-       function endGameTop5() {
-    // ---- ΕΔΩ ΜΠΑΙΝΕΙ ΤΟ ΛΟΥΚΕΤΟ ΚΑΙ ΓΙΑ ΤΟ TOP 5: Κρύβει το ΑΚΥΡΟ ----
-    document.getElementById('modal-cancel-btn').classList.add('hidden');
 
+function endGameTop5() {
+    document.getElementById('modal-cancel-btn').classList.add('hidden');
     document.getElementById('top5-input-area').classList.add('hidden'); 
     document.getElementById('top5-continue-btn').classList.remove('hidden');
     
@@ -307,116 +330,140 @@ let players = { p1: { name: "", score: 0, color: '#3b82f6', x2Used: false }, p2:
         if(!top5Found[i]) { 
             let slot = document.querySelector(`#slot-${i} span`); 
             slot.innerText = currentQuestion.correctAnswers[i][0]; 
-            
-            // Το κόκκινο για τα λάθη
             slot.classList.remove('hidden', 'text-white', 'text-emerald-400'); 
             slot.classList.add('text-rose-400'); 
         } 
     }
 }
 
-       function takePenalty() {
-            // 🧹 ΚΑΘΑΡΙΣΜΟΣ ΕΙΚΟΝΑΣ: Κρύβουμε και αδειάζουμε τυχόν εικόνα από προηγούμενη ερώτηση
-            document.getElementById('modal-image-container').classList.replace('flex', 'hidden');
-            document.getElementById('modal-image-container').classList.add('hidden'); // Προληπτικό
-            document.getElementById('modal-image').src = '';
+function takePenalty() {
+    document.getElementById('modal-image-container').classList.replace('flex', 'hidden');
+    document.getElementById('modal-image-container').classList.add('hidden'); 
+    document.getElementById('modal-image').src = '';
 
-            currentQuestion = quizData.penalties[penaltyIndex % quizData.penalties.length];
-            document.getElementById('modal-cancel-btn').classList.add('hidden'); 
-            document.getElementById('modal-category').innerText = `ΠΕΝΑΛΤΙ - ΣΕΙΡΑ ΤΟΥ ${players[currentTurn].name}`;
-            document.getElementById('modal-question-text').innerText = currentQuestion.questionText;
-            
-            ['type-standard', 'judge-section', 'type-higher-lower', 'auto-result-section', 'type-top-5', 'type-multiple-choice', 'type-who-am-i', 'type-50-50'].forEach(id => { document.getElementById(id).classList.add('hidden'); document.getElementById(id).classList.remove('flex', 'sm:flex-row', 'grid'); });
-            document.getElementById('pen-btn-0').innerText = currentQuestion.options[0]; document.getElementById('pen-btn-1').innerText = currentQuestion.options[1];
-            document.getElementById('type-50-50').classList.replace('hidden', 'flex'); document.getElementById('type-50-50').classList.add('sm:flex-row');
-            document.getElementById('question-modal').classList.replace('hidden', 'flex');
-        }
+    currentQuestion = quizData.penalties[penaltyIndex % quizData.penalties.length];
+    document.getElementById('modal-cancel-btn').classList.add('hidden'); 
+    document.getElementById('modal-category').innerText = `ΠΕΝΑΛΤΙ - ΣΕΙΡΑ ΤΟΥ ${players[currentTurn].name}`;
+    document.getElementById('modal-question-text').innerText = currentQuestion.questionText;
+    
+    ['type-standard', 'judge-section', 'type-higher-lower', 'auto-result-section', 'type-top-5', 'type-multiple-choice', 'type-who-am-i', 'type-50-50'].forEach(id => { 
+        document.getElementById(id).classList.add('hidden'); 
+        document.getElementById(id).classList.remove('flex', 'sm:flex-row', 'grid'); 
+    });
+    
+    document.getElementById('pen-btn-0').innerText = currentQuestion.options[0]; 
+    document.getElementById('pen-btn-1').innerText = currentQuestion.options[1];
+    document.getElementById('type-50-50').classList.replace('hidden', 'flex'); 
+    document.getElementById('type-50-50').classList.add('sm:flex-row');
+    document.getElementById('question-modal').classList.replace('hidden', 'flex');
+}
 
-        function guess5050(idx) { document.getElementById('type-50-50').classList.replace('flex', 'hidden'); showAutoResult(idx === currentQuestion.correctIndex, currentQuestion.options[currentQuestion.correctIndex]); penaltyIndex++; }
+function guess5050(idx) { 
+    document.getElementById('type-50-50').classList.replace('flex', 'hidden'); 
+    showAutoResult(idx === currentQuestion.correctIndex, currentQuestion.options[currentQuestion.correctIndex]); 
+    penaltyIndex++; 
+}
 
-       function updateScore(pts) { 
-            // Βλέπει αν είναι x2 και διπλασιάζει τους πόντους
-            let finalPoints = isX2Active ? pts * 2 : pts; 
-            
-            // Τους προσθέτει στο σκορ
-            players[currentTurn].score += finalPoints; 
-            
-            // Ανανεώνει τα νούμερα στην οθόνη
-            document.getElementById('score-1').innerText = players.p1.score;
-            document.getElementById('score-2').innerText = players.p2.score;
-        }
-       function endTurn() {
-            // ΚΛΕΙΔΩΜΑ ΤΟΥ X2: Αν είχε πατηθεί, το καίμε και το κλείνουμε, ανεξάρτητα αν κέρδισε ή έχασε.
-            if (isX2Active) {
-                players[currentTurn].x2Used = true;
-                isX2Active = false;
+function updateScore(pts) { 
+    let finalPoints = isX2Active ? pts * 2 : pts; 
+    players[currentTurn].score += finalPoints; 
+    document.getElementById('score-1').innerText = players.p1.score;
+    document.getElementById('score-2').innerText = players.p2.score;
+}
+
+function endTurn() {
+    if (isX2Active) {
+        players[currentTurn].x2Used = true;
+        isX2Active = false;
+    }
+
+    document.getElementById('question-modal').classList.replace('flex', 'hidden');
+    
+    if (!isPenaltyMode) {
+        if (clickedButton) { clickedButton.classList.add('btn-disabled'); clickedButton = null; answeredQuestions++; }
+        if (answeredQuestions >= totalQuestions) {
+            if (players.p1.score > players.p2.score) showWinner(players.p1.name, `${players.p1.score} - ${players.p2.score}`);
+            else if (players.p2.score > players.p1.score) showWinner(players.p2.name, `${players.p2.score} - ${players.p1.score}`);
+            else { 
+                isPenaltyMode = true; currentTurn = 'p1'; 
+                document.getElementById('regular-board').classList.add('hidden'); 
+                document.getElementById('penalty-board').classList.replace('hidden', 'flex'); 
+                updateTurnUI(); 
             }
-
-            document.getElementById('question-modal').classList.replace('flex', 'hidden');
-            if (!isPenaltyMode) {
-                if (clickedButton) { clickedButton.classList.add('btn-disabled'); clickedButton = null; answeredQuestions++; }
-                if (answeredQuestions >= totalQuestions) {
-                    if (players.p1.score > players.p2.score) showWinner(players.p1.name, `${players.p1.score} - ${players.p2.score}`);
-                    else if (players.p2.score > players.p1.score) showWinner(players.p2.name, `${players.p2.score} - ${players.p1.score}`);
-                    else { isPenaltyMode = true; currentTurn = 'p1'; document.getElementById('regular-board').classList.add('hidden'); document.getElementById('penalty-board').classList.replace('hidden', 'flex'); updateTurnUI(); }
-                    return;
-                }
-                currentTurn = (currentTurn === 'p1') ? 'p2' : 'p1'; updateTurnUI();
-            } else {
-                if (currentTurn === 'p1') { currentTurn = 'p2'; updateTurnUI(); } 
-                else {
-                    if (penaltyP1Correct === true && penaltyP2Correct === false) showWinner(players.p1.name, "ΣΤΑ ΠΕΝΑΛΤΙ");
-                    else if (penaltyP2Correct === true && penaltyP1Correct === false) showWinner(players.p2.name, "ΣΤΑ ΠΕΝΑΛΤΙ");
-                    else { currentTurn = 'p1'; updateTurnUI(); }
-                }
-            }
+            return;
         }
+        currentTurn = (currentTurn === 'p1') ? 'p2' : 'p1'; 
+        updateTurnUI();
+    } else {
+        if (currentTurn === 'p1') { currentTurn = 'p2'; updateTurnUI(); } 
+        else {
+            if (penaltyP1Correct === true && penaltyP2Correct === false) showWinner(players.p1.name, "ΣΤΑ ΠΕΝΑΛΤΙ");
+            else if (penaltyP2Correct === true && penaltyP1Correct === false) showWinner(players.p2.name, "ΣΤΑ ΠΕΝΑΛΤΙ");
+            else { currentTurn = 'p1'; updateTurnUI(); }
+        }
+    }
+}
 
-       function showWinner(name, finalScoreText) {
-    // Παίζει ο ήχος
+function showWinner(name, finalScoreText) {
     sfxWin.currentTime = 0;
     if (localStorage.getItem("footQuiz_muted") !== "true") sfxWin.play().catch(e => console.log(e));
 
-    // Βάζει τα ονόματα και το σκορ στα σωστά ID
     document.getElementById('winner-name-display').innerText = name;
     document.getElementById('winner-score-display').innerText = finalScoreText;
     
-    // ΑΛΛΑΖΕΙ ΣΕΛΙΔΑ ΚΑΙ ΔΕΙΧΝΕΙ ΤΟΝ ΝΙΚΗΤΗ
     goToPage('page-winner');
+
+    // Το χρονόμετρο για το Pop-up δωρεάς!
+    setTimeout(() => {
+        const modal = document.getElementById('donate-modal');
+        const modalContent = document.getElementById('donate-modal-content');
+        
+        // Το δίχτυ ασφαλείας μας! Αν υπάρχει το HTML, το ανοίγει. Αν όχι, δεν κρασάρει!
+        if (modal && modalContent) {
+            modal.classList.replace('hidden', 'flex');
+            setTimeout(() => {
+                modal.classList.add('opacity-100');
+                modalContent.classList.add('scale-100');
+            }, 50);
+        }
+    }, 2500); 
 }
 
-        function updateTurnUI() { document.getElementById('turn-indicator').innerText = players[currentTurn].name; document.getElementById('turn-indicator').style.color = players[currentTurn].color; document.getElementById('score-box-p1').style.borderColor = (currentTurn === 'p1') ? players.p1.color : 'transparent'; document.getElementById('score-box-p2').style.borderColor = (currentTurn === 'p2') ? players.p2.color : 'transparent'; 
-            const btnX2 = document.getElementById('btn-x2');
-            btnX2.classList.remove('bg-yellow-500', 'border-yellow-700', 'opacity-50', 'cursor-not-allowed');
-            btnX2.classList.add('bg-purple-600', 'border-purple-800');
+function updateTurnUI() { 
+    document.getElementById('turn-indicator').innerText = players[currentTurn].name; 
+    document.getElementById('turn-indicator').style.color = players[currentTurn].color; 
+    document.getElementById('score-box-p1').style.borderColor = (currentTurn === 'p1') ? players.p1.color : 'transparent'; 
+    document.getElementById('score-box-p2').style.borderColor = (currentTurn === 'p2') ? players.p2.color : 'transparent'; 
     
-            if (players[currentTurn].x2Used) {
-                btnX2.innerText = "x2";
-                 btnX2.classList.add('opacity-50', 'cursor-not-allowed');
-                btnX2.disabled = true;
-         } else {
-             btnX2.innerText = "x2";
-            btnX2.disabled = false;
-            }
+    const btnX2 = document.getElementById('btn-x2');
+    btnX2.classList.remove('bg-yellow-500', 'border-yellow-700', 'opacity-50', 'cursor-not-allowed');
+    btnX2.classList.add('bg-purple-600', 'border-purple-800');
+
+    if (players[currentTurn].x2Used) {
+        btnX2.innerText = "x2";
+        btnX2.classList.add('opacity-50', 'cursor-not-allowed');
+        btnX2.disabled = true;
+    } else {
+        btnX2.innerText = "x2";
+        btnX2.disabled = false;
+    }
+}
+
+document.getElementById('answer-input').addEventListener('keypress', function (e) { if (e.key === 'Enter' && !document.getElementById('type-standard').classList.contains('hidden')) revealAnswer(); });
+document.getElementById('top5-input').addEventListener('keypress', function (e) { if (e.key === 'Enter' && !document.getElementById('top5-input-area').classList.contains('hidden')) guessTop5(); });
+document.getElementById('whoami-input').addEventListener('keypress', function (e) { if (e.key === 'Enter' && !document.getElementById('type-who-am-i').classList.contains('hidden')) revealWhoAmIAnswer(); });
+
+document.addEventListener('click', function(event) {
+    if (event.target.closest('button') || event.target.closest('a')) {
+        if (localStorage.getItem("footQuiz_muted") !== "true") {
+            let clickClone = sfxClick.cloneNode();
+            clickClone.volume = 0.4;
+            clickClone.play().catch(e => console.log("Αναμονή για ήχο..."));
         }
+    }
+});
 
-        document.getElementById('answer-input').addEventListener('keypress', function (e) { if (e.key === 'Enter' && !document.getElementById('type-standard').classList.contains('hidden')) revealAnswer(); });
-        document.getElementById('top5-input').addEventListener('keypress', function (e) { if (e.key === 'Enter' && !document.getElementById('top5-input-area').classList.contains('hidden')) guessTop5(); });
-        document.getElementById('whoami-input').addEventListener('keypress', function (e) { if (e.key === 'Enter' && !document.getElementById('type-who-am-i').classList.contains('hidden')) revealWhoAmIAnswer(); });
-    
-        
-        
-        document.addEventListener('click', function(event) {
-            if (event.target.closest('button') || event.target.closest('a')) {
-                if (localStorage.getItem("footQuiz_muted") !== "true") {
-                    let clickClone = sfxClick.cloneNode();
-                    clickClone.volume = 0.4;
-                    clickClone.play().catch(e => console.log("Αναμονή για ήχο..."));
-                }
-            }
-        });
-
-     function activateX2() {
+function activateX2() {
     if (players[currentTurn].x2Used && !isX2Active) return; 
 
     const btnX2 = document.getElementById('btn-x2');
@@ -447,12 +494,23 @@ function closeDiscordModal() {
 
 window.closeTop5Warning = function() {
     document.getElementById('top5-warning-modal').classList.add('hidden');
-    // Βάζει αυτόματα τον κέρσορα στο πεδίο κειμένου για ευκολία!
     document.getElementById('top5-input').focus();
 };
 
 window.closeClubComboWarning = function() {
     document.getElementById('clubcombo-warning-modal').classList.add('hidden');
-    // Βάζει αυτόματα τον κέρσορα στο πεδίο κειμένου για ευκολία
     document.getElementById('answer-input').focus();
 };
+
+function closeDonateModal() {
+    const modal = document.getElementById('donate-modal');
+    const modalContent = document.getElementById('donate-modal-content');
+    
+    if (modal && modalContent) {
+        modal.classList.remove('opacity-100');
+        modalContent.classList.remove('scale-100');
+        setTimeout(() => {
+            modal.classList.replace('flex', 'hidden');
+        }, 300);
+    }
+}

@@ -79,15 +79,27 @@
                 </a>
             </div>
             
-            <div class="mt-4 mb-20 flex flex-col items-center">
-                <span class="text-gray-400 text-xs uppercase tracking-widest mb-4">FootQuiz Couch Play Is Inspired by</span>
-                <a href="https://www.youtube.com/@Aimilios" target="_blank" class="flex items-center gap-2 bg-red-600/10 hover:bg-red-600/20 border border-red-600/50 px-4 py-2 rounded-full transition-all group">
-                    <svg class="w-5 h-5 text-red-600 group-hover:scale-110 transition-transform" fill="currentColor" viewBox="0 0 24 24">
-                        <path d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816zm-10.615 12.816v-8l8 3.993-8 4.007z"/>
-                    </svg>
-                    <span class="text-white font-bold text-sm tracking-wide">AIMILIOS</span>
-                </a>
-            </div>
+            <div class="mt-4 mb-6 flex flex-col items-center relative z-20"> <span class="text-gray-400 text-xs uppercase tracking-widest mb-4">FootQuiz Couch Play Is Inspired by</span>
+    <a href="https://www.youtube.com/@Aimilios" target="_blank" class="flex items-center gap-2 bg-red-600/10 hover:bg-red-600/20 border border-red-600/50 px-4 py-2 rounded-full transition-all group">
+        <svg class="w-5 h-5 text-red-600 group-hover:scale-110 transition-transform" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816zm-10.615 12.816v-8l8 3.993-8 4.007z"/>
+        </svg>
+        <span class="text-white font-bold text-sm tracking-wide">AIMILIOS</span>
+    </a>
+</div>
+
+<div class="flex justify-center w-full mb-16 relative z-20"> <a href="https://www.paypal.com/paypalme/kotsnik" target="_blank" class="flex items-center space-x-3 bg-yellow-500/10 hover:bg-yellow-500/20 border-2 border-yellow-500/50 px-8 py-3.5 rounded-full group cursor-pointer transition-all duration-300 shadow-[0_0_15px_rgba(234,179,8,0.2)] hover:shadow-[0_0_25px_rgba(234,179,8,0.4)]">
+        <span class="text-2xl group-hover:scale-110 transition-transform drop-shadow-md">
+            💰
+        </span>
+        <span class="text-yellow-400 group-hover:text-yellow-300 font-black tracking-widest uppercase text-sm md:text-base drop-shadow-md">
+            ΛΑΔΩΣΕ ΤΟΝ ΔΙΑΙΤΗΤΗ
+        </span>
+        <span class="text-2xl group-hover:scale-110 transition-transform drop-shadow-md">
+            🤫
+        </span>
+    </a>
+</div>
         </section>
 
         <section id="page-names" class="page-section flex-col items-center justify-center min-h-screen p-6 relative z-10 w-full">
@@ -253,6 +265,29 @@
         <div class="flex justify-center">
             <a href="https://discord.gg/jRrHZ4a7sP" target="_blank" class="bg-[#5865F2] hover:bg-[#4752C4] text-white text-lg font-black py-3 px-8 rounded-xl transition-all hover:scale-105 shadow-lg">JOIN DISCORD</a>
         </div>
+    </div>
+</div>
+
+<div id="donate-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm hidden items-center justify-center z-[100] p-4 opacity-0 transition-opacity duration-500">
+    <div class="glass-panel border-2 border-yellow-500 p-6 md:p-8 max-w-lg w-full relative shadow-[0_0_30px_rgba(234,179,8,0.3)] text-center transform scale-95 transition-transform duration-500" id="donate-modal-content">
+        <button onclick="closeDonateModal()" class="absolute top-2 right-4 text-gray-400 hover:text-white text-4xl font-black transition">&times;</button>
+        
+        <h2 class="text-3xl font-black text-white mb-2">ΣΦΥΡΙΓΜΑ ΛΗΞΗΣ! 🏁</h2>
+        <p class="text-gray-300 mb-8 text-base md:text-lg leading-relaxed">
+            Σας άρεσε το κουίζ; Αν γουστάρατε τις ερωτήσεις και την παρέα, εαν θέλετε μπορείτε να ρίξετε κάτι στο ταμείο για να συνεχίσουμε να βγάζουμε νέο υλικό!
+        </p>
+        
+        <div class="flex justify-center">
+            <a href="https://www.paypal.com/paypalme/kotsnik" target="_blank" onclick="closeDonateModal()" class="flex items-center space-x-3 bg-yellow-500 hover:bg-yellow-400 text-black text-lg md:text-xl font-black py-4 px-8 rounded-xl transition-all hover:scale-105 shadow-[0_0_15px_rgba(234,179,8,0.5)]">
+                <span class="text-3xl drop-shadow-md">💰</span>
+                <span class="tracking-widest uppercase text-sm md:text-base">ΛΑΔΩΣΕ ΤΟΝ ΔΙΑΙΤΗΤΗ</span>
+                <span class="text-3xl drop-shadow-md">🤫</span>
+            </a>
+        </div>
+        
+        <button onclick="closeDonateModal()" class="mt-6 text-gray-400 hover:text-white text-xs font-bold uppercase tracking-widest underline decoration-gray-600 underline-offset-4">
+            ΟΧΙ ΤΩΡΑ, ΠΗΓΑ ΚΟΥΒΑ
+        </button>
     </div>
 </div>
 
