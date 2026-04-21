@@ -3,6 +3,8 @@ let currentTurn = 'p1', clickedButton = null, quizData = null, currentQuestion =
 let totalQuestions = 0, answeredQuestions = 0, isPenaltyMode = false, penaltyIndex = 0, penaltyP1Correct = null, penaltyP2Correct = null;
 let top5Found = [false, false, false, false, false], top5Mistakes = 0, top5CorrectCount = 0;
 let isX2Active = false;
+let tpFoundCount = 0;
+let tpFoundList = [];
 
 const sfxClick = new Audio('sounds/click.mp3');
 const sfxCorrect = new Audio('sounds/correct.MP3'); 
@@ -142,10 +144,10 @@ function openQ(btn, catName, lvl) {
     currentQuestion = quizData.categories.find(c => c.name === catName).questions.find(q => q.level === lvl);
     
     document.getElementById('modal-category').innerText = `${catName} - ${currentQuestion.points} ΠΟΝΤΟΙ`;
-    document.getElementById('modal-question-text').innerText = currentQuestion.questionText;
+    document.getElementById('modal-question-text').innerHTML = currentQuestion.questionText;
     document.getElementById('modal-cancel-btn').classList.remove('hidden'); 
     
-    ['type-standard', 'judge-section', 'type-higher-lower', 'auto-result-section', 'type-top-5', 'type-multiple-choice', 'type-who-am-i', 'type-50-50'].forEach(id => {
+    ['type-standard', 'judge-section', 'type-higher-lower', 'auto-result-section', 'type-top-5', 'type-multiple-choice', 'type-who-am-i', 'type-50-50','type-three-peat'].forEach(id => {
         document.getElementById(id).classList.add('hidden'); 
         document.getElementById(id).classList.remove('flex', 'sm:flex-row', 'grid');
     });
@@ -188,11 +190,16 @@ function openQ(btn, catName, lvl) {
         document.getElementById('type-standard').classList.replace('hidden', 'flex');
         document.getElementById('clubcombo-warning-modal').classList.replace('hidden', 'flex');            
     }
+    else if (currentQuestion.type === 'three_peat') { 
+    resetThreePeat(); 
+    document.getElementById('type-three-peat').classList.replace('hidden', 'flex'); 
+    }
     else { 
         document.getElementById('answer-input').value = ""; 
         document.getElementById('correct-answer-text').innerText = currentQuestion.correctAnswer; 
         document.getElementById('type-standard').classList.replace('hidden', 'flex'); 
     }
+    
     
     document.getElementById('question-modal').classList.replace('hidden', 'flex');
 }
@@ -452,7 +459,9 @@ function updateTurnUI() {
 document.getElementById('answer-input').addEventListener('keypress', function (e) { if (e.key === 'Enter' && !document.getElementById('type-standard').classList.contains('hidden')) revealAnswer(); });
 document.getElementById('top5-input').addEventListener('keypress', function (e) { if (e.key === 'Enter' && !document.getElementById('top5-input-area').classList.contains('hidden')) guessTop5(); });
 document.getElementById('whoami-input').addEventListener('keypress', function (e) { if (e.key === 'Enter' && !document.getElementById('type-who-am-i').classList.contains('hidden')) revealWhoAmIAnswer(); });
-
+document.getElementById('tp-input').addEventListener('keypress', function (e) { 
+    if (e.key === 'Enter' && !document.getElementById('type-three-peat').classList.contains('hidden')) guessThreePeat(); 
+});
 document.addEventListener('click', function(event) {
     if (event.target.closest('button') || event.target.closest('a')) {
         if (localStorage.getItem("footQuiz_muted") !== "true") {
@@ -514,3 +523,93 @@ function closeDonateModal() {
         }, 300);
     }
 }
+function resetThreePeat() {
+    tpFoundCount = 0;
+    tpFoundList = [];
+    document.getElementById('tp-input').value = "";
+    document.getElementById('tp-input-area').classList.remove('hidden');
+    document.getElementById('tp-continue-btn').classList.add('hidden');
+    document.getElementById('tp-game-over').classList.replace('flex', 'hidden'); // Κρύβουμε το Game Over
+
+    document.getElementById('threepeat-warning-modal').classList.remove('hidden');
+    document.getElementById('modal-question-text').innerHTML = currentQuestion.questionText; 
+
+
+
+    for(let i=0; i<3; i++) {
+        let slot = document.getElementById(`tp-slot-${i}`);
+        slot.innerText = "?";
+        slot.classList.replace('bg-emerald-900/60', 'bg-black/40');
+        slot.classList.replace('border-yellow-400', 'border-emerald-500');
+    }
+}
+function guessThreePeat() {
+    let guess = document.getElementById('tp-input').value.trim().toLowerCase();
+    document.getElementById('tp-input').value = "";
+    if (guess === "") return;
+
+    // (Αφαιρέσαμε το κρύψιμο του κουμπιού από εδώ)
+
+    let matchedArray = currentQuestion.correctAnswers.find(arr => 
+        arr.some(variation => variation.toLowerCase() === guess)
+    );
+
+    if (matchedArray) {
+        let primaryName = matchedArray[0]; 
+        let isAlreadyFound = tpFoundList.includes(primaryName);
+
+        if (!isAlreadyFound) {
+            // --- ΣΩΣΤΗ ΑΠΑΝΤΗΣΗ ---
+            tpFoundList.push(primaryName);
+            
+            let slot = document.getElementById(`tp-slot-${tpFoundCount}`);
+            slot.innerText = primaryName.toUpperCase(); 
+            slot.classList.replace('bg-black/40', 'bg-emerald-900/60');
+            slot.classList.replace('border-emerald-500', 'border-yellow-400');
+            
+            tpFoundCount++;
+            
+            sfxCorrect.currentTime = 0;
+            if (localStorage.getItem("footQuiz_muted") !== "true") sfxCorrect.play().catch(e=>console.log(e));
+
+            if (tpFoundCount === 3) {
+                // ΝΕΟ: Εδώ κρύβουμε το "Άκυρο" (Εφόσον βρήκε και τα 3, τελείωσε η ερώτηση)
+                document.getElementById('modal-cancel-btn').classList.add('hidden');
+                
+                updateScore(currentQuestion.points);
+                document.getElementById('tp-input-area').classList.add('hidden');
+                document.getElementById('tp-continue-btn').classList.remove('hidden');
+                document.getElementById('tp-continue-btn').innerText = "3-PEAT! + " + (isX2Active ? currentQuestion.points * 2 : currentQuestion.points);
+            }
+        } else {
+            triggerThreePeatError();
+        }
+    } else {
+        triggerThreePeatError();
+    }
+}
+
+function triggerThreePeatError() {
+    sfxWrong.currentTime = 0;
+    if (localStorage.getItem("footQuiz_muted") !== "true") sfxWrong.play().catch(e=>console.log(e));
+    
+    // ΝΕΟ: Εδώ κρύβουμε το "Άκυρο" (Έκανε λάθος, άρα τελείωσε η ερώτηση και πρέπει να πατήσει υποχρεωτικά 'Τέλος Γύρου')
+    document.getElementById('modal-cancel-btn').classList.add('hidden');
+    
+    document.getElementById('tp-input-area').classList.add('hidden');
+    
+    let missedAnswers = currentQuestion.correctAnswers
+        .map(arr => arr[0]) 
+        .filter(primaryName => !tpFoundList.includes(primaryName)); 
+    
+    let missedHtml = missedAnswers.map(ans => `<span class="bg-gray-800 text-rose-400 px-3 py-1 rounded border border-rose-500/50 font-bold">${ans}</span>`).join('');
+    document.getElementById('tp-missed-list').innerHTML = missedHtml;
+    
+    document.getElementById('tp-game-over').classList.replace('hidden', 'flex');
+}
+
+window.closeThreePeatWarning = function() {
+    document.getElementById('threepeat-warning-modal').classList.add('hidden');
+    // Κάνει αυτόματα κλικ μέσα στο κουτάκι για να γράψει κατευθείαν
+    document.getElementById('tp-input').focus(); 
+};

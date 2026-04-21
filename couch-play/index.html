@@ -88,7 +88,7 @@
     </a>
 </div>
 
-<div class="flex justify-center w-full mb-16 relative z-20"> <a href="https://www.paypal.com/paypalme/kotsnik" target="_blank" class="flex items-center space-x-3 bg-yellow-500/10 hover:bg-yellow-500/20 border-2 border-yellow-500/50 px-8 py-3.5 rounded-full group cursor-pointer transition-all duration-300 shadow-[0_0_15px_rgba(234,179,8,0.2)] hover:shadow-[0_0_25px_rgba(234,179,8,0.4)]">
+<div class="flex justify-center w-full mb-16 relative z-20"> <a href="https://ko-fi.com/footquiz" target="_blank" class="flex items-center space-x-3 bg-yellow-500/10 hover:bg-yellow-500/20 border-2 border-yellow-500/50 px-8 py-3.5 rounded-full group cursor-pointer transition-all duration-300 shadow-[0_0_15px_rgba(234,179,8,0.2)] hover:shadow-[0_0_25px_rgba(234,179,8,0.4)]">
         <span class="text-2xl group-hover:scale-110 transition-transform drop-shadow-md">
             💰
         </span>
@@ -241,6 +241,28 @@
             <button onclick="revealWhoAmIAnswer()" class="btn-yellow w-full py-4 text-2xl">ΥΠΟΒΟΛΗ</button>
         </div>
 
+        <div id="type-three-peat" class="hidden flex-col items-center w-full">
+    <div class="flex gap-4 mb-6">
+        <div id="tp-slot-0" class="w-28 h-14 border-2 border-emerald-500 rounded-xl flex items-center justify-center bg-black/40 font-bold text-white shadow-lg text-sm px-2 text-center">?</div>
+        <div id="tp-slot-1" class="w-28 h-14 border-2 border-emerald-500 rounded-xl flex items-center justify-center bg-black/40 font-bold text-white shadow-lg text-sm px-2 text-center">?</div>
+        <div id="tp-slot-2" class="w-28 h-14 border-2 border-emerald-500 rounded-xl flex items-center justify-center bg-black/40 font-bold text-white shadow-lg text-sm px-2 text-center">?</div>
+    </div>
+    
+    <div id="tp-input-area" class="flex flex-col items-center w-full">
+        <input type="text" id="tp-input" class="w-full max-w-xs p-3 rounded-lg bg-gray-900 border-2 border-emerald-500 text-white text-center mb-4" placeholder="Απάντηση...">
+        <button onclick="guessThreePeat()" class="bg-emerald-600 px-8 py-2 rounded-full font-black text-white">ΕΛΕΓΧΟΣ</button>
+    </div>
+
+    <button id="tp-continue-btn" onclick="endTurn()" class="hidden bg-blue-600 px-10 py-3 rounded-full font-black text-white mt-4">ΣΥΝΕΧΕΙΑ</button>
+
+    <div id="tp-game-over" class="hidden flex-col items-center w-full mt-2">
+        <h3 class="text-rose-500 font-black text-3xl mb-2">ΛΑΘΟΣ! ❌</h3>
+        <p class="text-gray-300 text-sm mb-3">Οι υπόλοιπες σωστές απαντήσεις ήταν:</p>
+        <div id="tp-missed-list" class="flex flex-wrap justify-center gap-2 mb-6"></div>
+        <button onclick="endTurn()" class="bg-rose-700 hover:bg-rose-600 px-8 py-2 rounded-full font-black text-white shadow-lg transition">ΤΕΛΟΣ ΓΥΡΟΥ</button>
+    </div>
+</div>
+
         <div id="auto-result-section" class="w-full hidden flex-col items-center gap-6">
             <div class="bg-slate-700 w-full p-6 rounded-2xl border-2 border-slate-500 text-center">
                 <p id="auto-result-message" class="text-4xl font-black mb-4"></p>
@@ -278,7 +300,7 @@
         </p>
         
         <div class="flex justify-center">
-            <a href="https://www.paypal.com/paypalme/kotsnik" target="_blank" onclick="closeDonateModal()" class="flex items-center space-x-3 bg-yellow-500 hover:bg-yellow-400 text-black text-lg md:text-xl font-black py-4 px-8 rounded-xl transition-all hover:scale-105 shadow-[0_0_15px_rgba(234,179,8,0.5)]">
+            <a href="https://ko-fi.com/footquiz" target="_blank" onclick="closeDonateModal()" class="flex items-center space-x-3 bg-yellow-500 hover:bg-yellow-400 text-black text-lg md:text-xl font-black py-4 px-8 rounded-xl transition-all hover:scale-105 shadow-[0_0_15px_rgba(234,179,8,0.5)]">
                 <span class="text-3xl drop-shadow-md">💰</span>
                 <span class="tracking-widest uppercase text-sm md:text-base">ΛΑΔΩΣΕ ΤΟΝ ΔΙΑΙΤΗΤΗ</span>
                 <span class="text-3xl drop-shadow-md">🤫</span>
@@ -297,6 +319,25 @@
         <h3 class="text-2xl font-extrabold text-white mb-2">ΠΡΟΣΟΧΗ</h3>
         <p class="text-slate-300 mb-6 text-lg">Παρακαλώ να γράφετε τα ονόματα ΜΟΝΟ στα αγγλικά και προσέξτε την ορθογραφία τους!</p>
         <button onclick="closeTop5Warning()" class="w-full bg-amber-500 hover:bg-amber-600 text-black font-bold py-3 rounded-xl transition-transform active:scale-95 text-lg">Κατάλαβα!</button>
+    </div>
+</div>
+
+<div id="threepeat-warning-modal" class="hidden fixed inset-0 z-[100] bg-black/85 flex items-center justify-center p-4">
+    <div class="bg-gray-900 border-2 border-yellow-500 rounded-xl p-6 max-w-sm w-full text-center shadow-[0_0_20px_rgba(234,179,8,0.4)]">
+        <div class="text-5xl mb-4">⚠️</div>
+        <h3 class="text-yellow-400 font-black text-2xl mb-2">ΠΡΟΣΟΧΗ!</h3>
+        
+        <p class="text-white text-sm mb-3">
+            Στο 3-Peat πρέπει να βρεις και τις 3 απαντήσεις.<br><br> 
+            <span class="text-rose-400 font-black text-lg">ΔΕΝ ΕΧΕΙΣ ΠΕΡΙΘΩΡΙΟ ΛΑΘΟΥΣ!</span><br> 
+            Αν γράψεις έστω και μία λάθος απάντηση, χάνεις τη σειρά σου.
+        </p>
+        
+        <p class="bg-blue-900/40 border border-blue-500/50 rounded-lg p-3 text-blue-100 text-sm font-bold mb-6 shadow-inner">
+         Γράψτε τις απαντήσεις στα <span class="text-white font-black uppercase tracking-wider">Αγγλικα</span> και προσέξτε την ορθογραφία τους!
+        </p>
+
+        <button onclick="closeThreePeatWarning()" class="bg-yellow-500 hover:bg-yellow-400 text-black px-8 py-3 rounded-full font-black w-full transition-transform active:scale-95">ΤΟ ΚΑΤΑΛΑΒΑ</button>
     </div>
 </div>
 

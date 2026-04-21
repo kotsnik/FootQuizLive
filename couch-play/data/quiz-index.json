@@ -1,4 +1,6 @@
 [   
+    {"file":"data/quiz-08.json", "title":"⚽Quiz #8"},
+    {"file":"data/quiz-07.json", "title":"⚽Quiz #7"},
     {"file":"data/logo-quiz1.json", "title":"🛑Logo Quiz #1"},
     {"file":"data/quiz-06.json", "title":"⚽Quiz #6"},
     {"file": "data/sl-quiz.json", "title":"🔵Greek Football Quiz⚪", "theme":"blue","logo":"images/themed-quiz-logos/greece.png"},
