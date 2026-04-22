@@ -4,17 +4,46 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>FootQuiz - About Us</title>
-    <meta name="description" content="Διαβάστε για την ιστορία του ποδοσφαίρου, την εξέλιξη των sports trivia και πώς το FootQuiz αλλάζει το παιχνίδι γνώσεων.">
+    <meta name="description" content="Γνωρίστε την ομάδα πίσω από το FootQuiz, την κορυφαία ελληνική πλατφόρμα ποδοσφαιρικών trivia.">
     <link rel="icon" type="image/png" href="global-images/logo.png">
     <meta name="google-adsense-account" content="ca-pub-7405954812447460">
     <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="couch-play/style.css">
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7405954812447460"
-     crossorigin="anonymous"></script>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7405954812447460" crossorigin="anonymous"></script>
     
+    <style>
+        body {
+            background-color: #050B14;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(0, 255, 135, 0.05), transparent 30%),
+                radial-gradient(circle at 90% 80%, rgba(0, 163, 255, 0.05), transparent 30%);
+            background-attachment: fixed;
+            color: #f8fafc;
+            font-family: 'DM Sans', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .glass-panel {
+            background: rgba(13, 27, 42, 0.65);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
+        }
+        .header-img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 1.5rem;
+            margin-bottom: 2rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+        }
+        @media (min-width: 768px) {
+            .header-img { height: 350px; }
+        }
+    </style>
 </head>
 
-<body class="bg-gradient-to-br from-indigo-900 via-teal-900 to-emerald-900 text-white min-h-screen flex flex-col items-center p-6 relative overflow-x-hidden bg-fixed font-sans">
+<body class="min-h-screen flex flex-col leading-relaxed">
 
    <button id="menu-btn" class="fixed top-4 left-4 z-[100] p-2.5 bg-slate-800/80 backdrop-blur-md rounded-xl border border-slate-700/50 text-emerald-400 hover:bg-slate-700 hover:text-white transition-all shadow-lg cursor-pointer">
         <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
@@ -61,95 +90,79 @@
         </nav>
     </div>
 
-    <main class="w-full max-w-4xl mx-auto mt-20 mb-32 z-10">
+    <main class="flex-grow container mx-auto px-4 py-12 max-w-4xl z-10">
         
-        <header class="text-center mb-12">
-            <span class="text-emerald-400 font-bold tracking-widest uppercase text-sm mb-2 block">The Beautiful Game</span>
-            <h1 class="text-4xl md:text-5xl font-black text-white mb-6 leading-tight drop-shadow-lg">Η Ιστορία του Ποδοσφαίρου και η Μαγεία των Trivia Quizzes</h1>
-            <p class="text-gray-400 italic">Γραμμένο από την ομάδα του FootQuiz</p>
+        <header class="text-center mb-10">
+            <span class="text-emerald-400 font-bold tracking-widest uppercase text-sm mb-2 block">Ποιοι Ειμαστε</span>
+            <h1 class="text-4xl md:text-5xl font-black text-white mb-4 leading-tight drop-shadow-lg">Η Ταυτότητα του FootQuiz</h1>
+            <p class="text-gray-400 italic">Από φιλάθλους, για φιλάθλους.</p>
         </header>
 
-        <article class="bg-slate-900/80 backdrop-blur-md rounded-3xl p-8 md:p-12 border border-slate-700/50 shadow-2xl text-gray-300 leading-relaxed space-y-8 text-lg">
+        <article class="glass-panel rounded-3xl p-8 md:p-12 shadow-2xl text-gray-300 leading-relaxed text-lg">
             
-            <section>
-                <h2 class="text-2xl font-bold text-emerald-300 mb-4 uppercase tracking-wide">Οι Ρίζες του Βασιλιά των Σπορ</h2>
+            <img src="global-images/logo.png" class="header-img">
+
+            <section class="mb-10">
+                <h2 class="text-2xl font-bold text-emerald-300 mb-4 uppercase tracking-wide border-b border-slate-700/50 pb-2">Η Αποστολή Μας</h2>
                 <p>
-                    Το ποδόσφαιρο δεν είναι απλώς ένα άθλημα. Είναι ένα παγκόσμιο φαινόμενο, μια κοινή γλώσσα που ενώνει δισεκατομμύρια ανθρώπους σε κάθε γωνιά του πλανήτη. Από τις αλάνες και τις λασπωμένες γειτονιές, μέχρι τα υπερσύγχρονα γήπεδα του <strong>Champions League</strong> και του <strong>World Cup</strong>, η μπάλα έχει τη δύναμη να σταματάει τον χρόνο.
+                    Το <strong>FootQuiz</strong> γεννήθηκε από μια απλή ιδέα: Να δημιουργήσουμε την κορυφαία, αμιγώς ελληνική πλατφόρμα ποδοσφαιρικών γνώσεων. Παρατηρήσαμε ότι έλειπε ένα σύγχρονο εργαλείο που να ενώνει τις ποδοσφαιρικές παρέες και να τεστάρει τη μνήμη τους γύρω από το αγαπημένο τους άθλημα, χωρίς πολύπλοκες διαδικασίες.
                 </p>
                 <p class="mt-4">
-                    Η σύγχρονη ιστορία του ξεκίνησε τον 19ο αιώνα στην Αγγλία, αλλά οι ρίζες του παιχνιδιού φτάνουν χιλιάδες χρόνια πίσω, σε αρχαίους πολιτισμούς. Σήμερα, θρύλοι όπως ο Πελέ, ο Μαραντόνα, ο Μέσι και ο Κριστιάνο Ρονάλντο έχουν γράψει με χρυσά γράμματα το όνομά τους στην ιστορία, δημιουργώντας ρεκόρ που μοιάζουν ακατάρριπτα.
+                    Στόχος μας είναι να προσφέρουμε μια γρήγορη, ανταγωνιστική και οπτικά άρτια εμπειρία, η οποία ανανεώνεται συνεχώς με νέα δεδομένα, ρεκόρ και μεταγραφές από το παγκόσμιο στερέωμα.
                 </p>
             </section>
 
-            <section>
-                <h2 class="text-2xl font-bold text-emerald-300 mb-4 uppercase tracking-wide">Γιατί Αγαπάμε τα Ποδοσφαιρικά Quizzes;</h2>
-                <p>
-                    Όταν το σφύριγμα της λήξης ακούγεται, το παιχνίδι μεταφέρεται στις κερκίδες, στα καφενεία και στις παρέες. Εκεί ξεκινάει μια άλλη μάχη: η μάχη των γνώσεων. Ποιος θυμάται τον πρώτο σκόρερ του Μουντιάλ του 2002; Ποια ομάδα έχει κατακτήσει τα περισσότερα τρόπαια; Σε ποιο λεπτό μπήκε εκείνο το ιστορικό γκολ;
+            <section class="bg-emerald-900/20 p-6 rounded-2xl border border-emerald-500/30 shadow-inner mb-10">
+                <h2 class="text-2xl font-bold text-white mb-4 uppercase tracking-wide">Τι Προσφέρουμε</h2>
+                <p class="mb-4">
+                    Στο FootQuiz δεν αρκεί απλά να παρακολουθείς ποδόσφαιρο· πρέπει να το γνωρίζεις. Η πλατφόρμα μας είναι σχεδιασμένη να καλύπτει όλα τα επίπεδα δυσκολίας μέσω ειδικά διαμορφωμένων λειτουργιών:
                 </p>
-                <p class="mt-4">
-                    Τα <strong>Sports Trivia</strong> (παιχνίδια ερωτήσεων) γεννήθηκαν από αυτή ακριβώς την ανάγκη των φιλάθλων να αποδείξουν τις γνώσεις τους. Δεν αρκεί μόνο να βλέπεις ποδόσφαιρο· πρέπει να το ξέρεις. Τα quizzes ακονίζουν τη μνήμη, ξυπνούν νοσταλγικές στιγμές από αγώνες του παρελθόντος και δημιουργούν τον πιο υγιή και διασκεδαστικό ανταγωνισμό μεταξύ φίλων.
-                </p>
-            </section>
-
-            <section class="bg-emerald-900/30 p-6 rounded-2xl border-l-4 border-emerald-500">
-                <h2 class="text-2xl font-bold text-white mb-4 uppercase tracking-wide">Το Οραμα του FootQuiz</h2>
-                <p>
-                    Αυτός είναι ο λόγος που δημιουργήσαμε το <strong>FootQuiz</strong>. Θέλαμε να φτιάξουμε την απόλυτη ελληνική πλατφόρμα δοκιμασίας ποδοσφαιρικών γνώσεων. Ένα web app σχεδιασμένο από φιλάθλους, για φιλάθλους.
-                </p>
-                <ul class="list-disc list-inside mt-4 space-y-2 text-gray-200">
-                    <li>Με το <strong>Couch Play</strong>, φέρνουμε το παιχνίδι στον καναπέ σου, για να παίξεις 1v1 με την παρέα σου σε πραγματικό χρόνο.</li>
-                    <li>Καλύπτουμε κατηγορίες από το Ελληνικό Πρωτάθλημα μέχρι τα κορυφαία ευρωπαϊκά σαλόνια και την ιστορία των μεταγραφών.</li>
-                    <li>Πολύ σύντομα, το <strong>Multiplayer Mode</strong> θα σας επιτρέψει να ανταγωνιστείτε παίκτες από όλο τον κόσμο!</li>
+                <ul class="list-none space-y-3 text-gray-200">
+                    <li class="flex gap-3 items-start"><span class="text-emerald-400">🎮</span> <strong>Couch Play:</strong> Σχεδιασμένο για να παίζεις τοπικά με την παρέα σου. Μία συσκευή, δύο ομάδες, αμέτρητες ερωτήσεις.</li>
+                    <li class="flex gap-3 items-start"><span class="text-emerald-400">📊</span> <strong>Δυναμικές Κατηγορίες:</strong> Από απλές ερωτήσεις πολλαπλής επιλογής μέχρι τα απαιτητικά "Top 5" και "3-Peat Mode" που απαιτούν εξειδικευμένες γνώσεις.</li>
+                    <li class="flex gap-3 items-start"><span class="text-emerald-400">🚀</span> <strong>Συνεχής Εξέλιξη:</strong> Δουλεύουμε καθημερινά για την προσθήκη νέων modes, συμπεριλαμβανομένου ενός ολοκληρωμένου Online Multiplayer συστήματος.</li>
                 </ul>
-                 <div class="w-full flex flex-col items-center mt-16 px-4">
-            <span class="text-gray-400 font-bold uppercase tracking-widest text-sm mb-4 drop-shadow-md">Contact Us on:</span>
-            
-            <div class="flex flex-wrap justify-center items-center gap-4">
-                <a href="https://discord.gg/jRrHZ4a7sP" target="_blank" class="flex items-center gap-2 bg-[#5865F2] hover:bg-[#4752C4] text-white px-5 py-2.5 rounded-full font-bold transition-all shadow-lg text-sm">
-                    <img src="global-images/discord-icon.png" class="w-5 h-5" alt="Discord">
-                    Discord
-                </a>
-
-                <a href="https://www.tiktok.com/@footquiz_games" target="_blank" class="flex items-center gap-2 bg-black hover:bg-gray-800 border border-gray-700 text-white px-5 py-2.5 rounded-full font-bold transition-all shadow-lg text-sm">
-                    <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
-                    TikTok
-                </a>
-
-                <a href="mailto:footquizgr@gmail.com" class="flex items-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white px-5 py-2.5 rounded-full font-bold transition-all shadow-lg text-sm">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
-                    Mail
-                </a>
-            </div>
-        </div>
-
             </section>
 
-            <section>
-                <p class="text-center font-bold text-xl mt-8 text-yellow-400">
-                    Είσαι έτοιμος να αποδείξεις ότι ξέρεις μπαλίτσα; Μπες στην αρένα του FootQuiz και η μάχη ξεκινά!
+            <section class="w-full flex flex-col items-center pt-8 border-t border-slate-700/50">
+                <h2 class="text-2xl font-bold text-white mb-6 uppercase tracking-wide text-center">Γίνε Μέρος της Κοινότητας</h2>
+                <p class="text-center text-gray-400 mb-8 max-w-2xl">
+                    Το FootQuiz μεγαλώνει μαζί με εσάς. Ακολουθήστε μας στα social media για να μαθαίνετε πρώτοι τα νέα updates, να συμμετέχετε σε διαγωνισμούς και να μοιράζεστε τα σκορ σας!
                 </p>
-                <div class="text-center mt-8">
-                    <a href="index.html" class="inline-block bg-emerald-500 hover:bg-emerald-400 text-black font-black uppercase tracking-widest py-4 px-10 rounded-full transition-transform hover:scale-105 shadow-[0_0_20px_rgba(16,185,129,0.4)]">
-                        ΠΑΙΞΕ ΤΩΡΑ
+                
+                <div class="flex flex-wrap justify-center items-center gap-4 mb-10">
+                    <a href="https://discord.gg/jRrHZ4a7sP" target="_blank" class="flex items-center gap-2 bg-[#5865F2]/20 hover:bg-[#5865F2]/40 border border-[#5865F2]/50 text-white px-6 py-3 rounded-full font-bold transition-all shadow-lg text-sm">
+                        <img src="global-images/discord-icon.png" class="w-5 h-5" alt="Discord">
+                        Discord
+                    </a>
+
+                    <a href="https://www.tiktok.com/@footquiz_games" target="_blank" class="flex items-center gap-2 bg-black/40 hover:bg-black/60 border border-gray-600 text-white px-6 py-3 rounded-full font-bold transition-all shadow-lg text-sm">
+                        <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
+                        TikTok
+                    </a>
+
+                    <a href="mailto:footquizgr@gmail.com" class="flex items-center gap-2 bg-emerald-600/20 hover:bg-emerald-600/40 border border-emerald-500/50 text-white px-6 py-3 rounded-full font-bold transition-all shadow-lg text-sm">
+                        <svg class="w-5 h-5 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                        Mail
                     </a>
                 </div>
+
+                <a href="index.html" class="inline-block bg-emerald-500 hover:bg-emerald-400 text-black font-black uppercase tracking-widest py-4 px-10 rounded-full transition-transform hover:scale-105 shadow-[0_0_20px_rgba(16,185,129,0.3)] text-lg">
+                    ΕΠΙΣΤΡΟΦΗ ΣΤΟ ΜΕΝΟΥ
+                </a>
             </section>
 
         </article>
     </main>
 
-    <button id="globalMuteBtn" class="fixed top-4 right-4 z-[100] bg-gray-800/80 border-2 border-gray-600 hover:border-emerald-400 text-white rounded-full w-12 h-12 flex items-center justify-center text-2xl shadow-lg transition-all duration-300">
-        🔊
-    </button>
-    
-   <footer class="absolute bottom-0 pb-6 w-full text-center text-gray-400 text-xs z-10 bg-gradient-to-t from-slate-900 to-transparent pt-10">
+    <footer class="w-full mt-auto pb-6 text-center text-gray-400 text-xs z-10 bg-gradient-to-t from-slate-900 to-transparent pt-10">
         <div class="flex justify-center gap-4 mb-2 font-bold uppercase tracking-wider">
             <a href="how-to-play.html" class="hover:text-emerald-400 transition-colors">How to play</a>
             <span>|</span>
             <a href="about.html" class="hover:text-emerald-400 transition-colors">About Us</a>
             <span>|</span>
             <a href="blog.html" class="hover:text-emerald-400 transition-colors">Blog</a>
-        <span class="hidden md:inline">|</span>
+            <span class="hidden md:inline">|</span>
             <a href="privacy.html" class="hover:text-emerald-400 transition-colors">Privacy Policy</a>
             <span>|</span>
             <a href="faq.html" class="hover:text-emerald-400 transition-colors">FAQ</a>
@@ -178,30 +191,21 @@
             var acceptBtn = document.getElementById("accept-btn");
             var declineBtn = document.getElementById("decline-btn");
             
-            // Αν ο χρήστης ΔΕΝ έχει απαντήσει, το εμφανίζουμε με animation
             if (!localStorage.getItem("userConsented")) {
                 setTimeout(function() {
-                    // Αφαιρούμε το "κατέβασμα" και τη διαφάνεια για να ανέβει πάνω!
                     noticeBox.classList.remove("translate-y-32", "opacity-0", "pointer-events-none");
                     noticeBox.classList.add("translate-y-0", "opacity-100");
-                }, 800); // Θα σκάσει μύτη 0.8 δευτερόλεπτα αφού φορτώσει η σελίδα
+                }, 800); 
             } else {
-                // Αν έχει ήδη απαντήσει από παλιά, το εξαφανίζουμε εντελώς
                 noticeBox.style.display = "none";
             }
             
-            // Λειτουργία για να κλείνει με ωραίο animation
             function closeNotice() {
                 noticeBox.classList.remove("translate-y-0", "opacity-100");
                 noticeBox.classList.add("translate-y-32", "opacity-0", "pointer-events-none");
-                
-                // Περιμένουμε να τελειώσει το animation (700ms) και μετά το κρύβουμε
-                setTimeout(function() {
-                    noticeBox.style.display = "none";
-                }, 700); 
+                setTimeout(function() { noticeBox.style.display = "none"; }, 700); 
             }
 
-            // Όταν πατάει ΑΠΟΔΟΧΗ
             if (acceptBtn) {
                 acceptBtn.addEventListener("click", function() {
                     localStorage.setItem("userConsented", "yes");
@@ -209,7 +213,6 @@
                 });
             }
 
-            // Όταν πατάει ΑΠΟΡΡΙΨΗ
             if (declineBtn) {
                 declineBtn.addEventListener("click", function() {
                     localStorage.setItem("userConsented", "no");
@@ -217,10 +220,21 @@
                 });
             }
         });
+        
+        // Mobile Menu Scripts
+        const menuBtn = document.getElementById('menu-btn');
+        const closeBtn = document.getElementById('close-menu-btn');
+        const overlay = document.getElementById('menu-overlay');
+        const sideMenu = document.getElementById('side-menu');
+        
+        function openMenu() { sideMenu.classList.remove('-translate-x-full'); overlay.classList.remove('hidden'); }
+        function closeMenu() { sideMenu.classList.add('-translate-x-full'); overlay.classList.add('hidden'); }
+        
+        menuBtn?.addEventListener('click', openMenu);
+        closeBtn?.addEventListener('click', closeMenu);
+        overlay?.addEventListener('click', closeMenu);
     </script>
-
     <script src="sound.js"></script>
     <script src="global.js"></script>
-
 </body>
 </html>

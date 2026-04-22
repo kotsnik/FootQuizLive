@@ -13,7 +13,7 @@
       "name": "Γεωγραφία",
       "logo": "🌍",
       "questions": [
-        { "level": 1, "points": 2, "type": "standard", "questionText": "Ποια είναι η ομάδα που αγωνίζεται στην πρώτη κατηγορία ευρωπαϊκού πρωταθλήματος (top 5 league), αλλά η έδρα της βρίσκεται γεωγραφικά στην Αφρική;", "correctAnswer": "Las Palmas" },    
+        { "level": 1, "points": 2, "type": "standard", "questionText": "Ποιανής Ισπανικής ομάδας η έδρα της βρίσκεται γεωγραφικά στην Αφρική;", "correctAnswer": "Las Palmas" },    
         { "level": 2, "points": 3, "type": "standard", "questionText": "Ποιά είναι η 'βορειότερη' ομάδα που αγωνίζεται στην Serie A;", "correctAnswer": "Ουντινέζε" }
      ]
     },

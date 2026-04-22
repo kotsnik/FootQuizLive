@@ -3,38 +3,72 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <link rel="icon" type="image/png" href="global-images/logo.png"> 
-        <meta name="google-adsense-account" content="ca-pub-7405954812447460">
-        <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7405954812447460"
-     crossorigin="anonymous"></script>
+    <link rel="icon" type="image/png" href="global-images/logo.png"> 
+    <meta name="google-adsense-account" content="ca-pub-7405954812447460">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7405954812447460" crossorigin="anonymous"></script>
 
     <title>FootQuiz Blog - Ιστορίες Ποδοσφαίρου & Trivia</title>
     <script src="https://cdn.tailwindcss.com"></script>
    
     <style>
         body {
-            background-color: #0f172a; /* Σκοτεινό μπλε/μαύρο */
-            background-image: url('global-images/background_dark.png'); /* Βάλε εδώ το όνομα της εικόνας του γηπέδου σου */
-            background-size: cover;
-            background-position: center;
+            background-color: #050B14;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(0, 255, 135, 0.05), transparent 30%),
+                radial-gradient(circle at 90% 80%, rgba(0, 163, 255, 0.05), transparent 30%);
             background-attachment: fixed;
             color: #f8fafc;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-family: 'DM Sans', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         }
         .glass-panel {
-            background: rgba(15, 23, 42, 0.85);
-            backdrop-filter: blur(12px);
-            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(13, 27, 42, 0.65);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
         }
-        h2 { color: #10b981; margin-top: 2rem; margin-bottom: 1rem; }
+        .article-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.3s ease;
+        }
+        .article-card:hover {
+            background: rgba(255, 255, 255, 0.04);
+            border-color: rgba(0, 232, 122, 0.3);
+        }
+        h2 { color: #00ff87; margin-top: 1.5rem; margin-bottom: 0.5rem; }
         p { line-height: 1.8; margin-bottom: 1.5rem; font-size: 1.1rem; color: #cbd5e1; }
+        .tag-badge {
+            background: rgba(0, 232, 122, 0.1);
+            color: #00ff87;
+            border: 1px solid rgba(0, 232, 122, 0.2);
+            padding: 0.2rem 0.6rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        /* Εφέ για τις εικόνες του άρθρου */
+        .article-img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 1rem;
+            margin-bottom: 1.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+        }
+        @media (min-width: 768px) {
+            .article-img { height: 400px; }
+        }
     </style>
 </head>
 <body class="min-h-screen flex flex-col">
 
     <header class="glass-panel py-4 px-6 flex justify-between items-center border-b border-emerald-500/30">
         <h1 class="text-2xl font-black text-white uppercase tracking-widest ml-14"><span class="text-emerald-400">Foot</span>Quiz Blog</h1>
-        <a href="index.html" class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-2 px-4 rounded transition">Επιστροφή στο Παιχνίδι</a>
+        <a href="index.html" class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-2 px-4 rounded transition shadow-lg shadow-emerald-500/20">Επιστροφή στο Παιχνίδι</a>
     </header>
 
      <button id="menu-btn" class="fixed top-4 left-4 z-[100] p-2.5 bg-slate-800/80 backdrop-blur-md rounded-xl border border-slate-700/50 text-emerald-400 hover:bg-slate-700 hover:text-white transition-all shadow-lg cursor-pointer">
@@ -55,64 +89,102 @@
             </button>
         </div>
         <nav class="flex flex-col p-4 gap-2 mt-2">
-            <a href="index.html" class="flex items-center gap-4 text-emerald-400 bg-slate-800/50 p-3.5 rounded-xl font-bold uppercase tracking-wider transition-all border border-emerald-500/20">
+            <a href="index.html" class="flex items-center gap-4 text-gray-300 hover:text-white hover:bg-slate-800 p-3.5 rounded-xl font-bold uppercase tracking-wider transition-all">
                 <span class="text-2xl">🏠</span> Main Menu
             </a>
             <a href="couch-play/index.html" class="flex items-center gap-4 text-gray-300 hover:text-white hover:bg-slate-800 p-3.5 rounded-xl font-bold uppercase tracking-wider transition-all">
                 <span class="text-2xl">🛋️</span> Couch Play
             </a>
-            <a href="coming-soon.html" class="flex items-center gap-4 text-gray-300 hover:text-white hover:bg-slate-800 p-3.5 rounded-xl font-bold uppercase tracking-wider transition-all">
-                <span class="text-2xl">🌍</span> Multiplayer
-            </a>
-            <a href="how-to-play.html" class="flex items-center gap-4 text-gray-300 hover:text-white hover:bg-slate-800 p-3.5 rounded-xl font-bold uppercase tracking-wider transition-all">
-                <span class="text-2xl">📖</span> How to Play
-            </a>
-            <a href="about.html" class="flex items-center gap-4 text-gray-300 hover:text-white hover:bg-slate-800 p-3.5 rounded-xl font-bold uppercase tracking-wider transition-all">
-                 <span class="text-2xl">📝</span> About Us
-            </a>
-            <a href="blog.html" class="flex items-center gap-4 text-gray-300 hover:text-white hover:bg-slate-800 p-3.5 rounded-xl font-bold uppercase tracking-wider transition-all">
+            <a href="blog.html" class="flex items-center gap-4 text-emerald-400 bg-slate-800/50 p-3.5 rounded-xl font-bold uppercase tracking-wider transition-all border border-emerald-500/20">
                  <span class="text-2xl">⚽</span> Blog
             </a>
             <a href="faq.html" class="flex items-center gap-4 text-gray-300 hover:text-white hover:bg-slate-800 p-3.5 rounded-xl font-bold uppercase tracking-wider transition-all">
                  <span class="text-2xl">❓</span> FAQ
-            </a>
-            <a href="privacy.html" class="flex items-center gap-4 text-gray-300 hover:text-white hover:bg-slate-800 p-3.5 rounded-xl font-bold uppercase tracking-wider transition-all mt-4 border border-slate-700/50">
-                <span class="text-xl">🔒</span> Privacy
             </a>
         </nav>
     </div>
 
     <main class="flex-grow container mx-auto px-4 py-10 max-w-4xl">
         
-        <div class="glass-panel p-8 md:p-12 rounded-2xl shadow-2xl">
+        <div class="glass-panel p-8 md:p-12 rounded-3xl shadow-2xl">
             
-            <h1 class="text-4xl md:text-5xl font-black mb-8 text-white border-b border-gray-700 pb-4">Ιστορίες Ποδοσφαίρου: Από τα Αλώνια στα Σαλόνια</h1>
-            <p class="text-xl text-emerald-400 font-bold mb-10">Καλώς ήρθατε στο blog του FootQuiz! Εδώ δεν παίζουμε μόνο trivia, αλλά μαθαίνουμε και την ιστορία του βασιλιά των σπορ. Διαβάστε μερικές από τις πιο επικές στιγμές που σημάδεψαν το παγκόσμιο ποδόσφαιρο.</p>
+            <h1 class="text-4xl md:text-5xl font-black mb-4 text-white">Ιστορίες Ποδοσφαίρου: Από τα Αλώνια στα Σαλόνια</h1>
+            <p class="text-xl text-emerald-400 font-bold mb-10 pb-6 border-b border-slate-700/50">Καλώς ήρθατε στο blog του FootQuiz! Εδώ δεν παίζουμε μόνο trivia, αλλά μαθαίνουμε και την ιστορία του βασιλιά των σπορ. Διαβάστε μερικές από τις πιο επικές στιγμές που σημάδεψαν το παγκόσμιο ποδόσφαιρο.</p>
 
-            <article class="mb-16">
-                <h2 class="text-3xl font-bold">1. Το Θαύμα της Κωνσταντινούπολης (Champions League 2005)</h2>
-                <p>Στις 25 Μαΐου 2005, το Στάδιο Ατατούρκ της Κωνσταντινούπολης φιλοξένησε ίσως τον πιο συγκλονιστικό τελικό στην ιστορία του UEFA Champions League. Αντιμέτωπες τέθηκαν δύο τεράστιες δυνάμεις του ευρωπαϊκού ποδοσφαίρου: Η Μίλαν του Κάρλο Αντσελότι και η Λίβερπουλ του Ράφα Μπενίτεθ.</p>
-                <p>Το πρώτο ημίχρονο ήταν ένας εφιάλτης για τους Άγγλους. Πριν καν συμπληρωθεί το πρώτο λεπτό, ο Πάολο Μαλντίνι άνοιξε το σκορ, γράφοντας ιστορία ως ο γηραιότερος σκόρερ σε τελικό της διοργάνωσης. Στη συνέχεια, ο Ερνάν Κρέσπο χτύπησε δύο φορές, στέλνοντας τις δύο ομάδες στα αποδυτήρια με το σκορ στο 3-0. Οι οπαδοί της Μίλαν πανηγύριζαν ήδη, ενώ αυτοί της Λίβερπουλ έμοιαζαν αποσβολωμένοι, τραγουδώντας το "You'll Never Walk Alone" μέσα στην απόγνωσή τους.</p>
-                <p>Και τότε, συνέβη το αδιανόητο. Μέσα σε έξι μαγικά λεπτά του δευτέρου ημιχρόνου (από το 54' έως το 60'), η Λίβερπουλ ισοφάρισε. Ο Στίβεν Τζέραρντ με μια επιβλητική κεφαλιά έδωσε το σύνθημα της αντεπίθεσης, ο Βλαντιμίρ Σμίτσερ με μακρινό σουτ έκανε το 3-2, και ο Τσάμπι Αλόνσο, παίρνοντας το ριμπάουντ από το δικό του χαμένο πέναλτι, ισοφάρισε σε 3-3. Το γήπεδο είχε πάρει φωτιά.</p>
-                <p>Ο αγώνας οδηγήθηκε στην παράταση, όπου ο Γέρζι Ντούντεκ, ο τερματοφύλακας της Λίβερπουλ, έκανε μια διπλή, εξωπραγματική απόκρουση σε εξ επαφής σουτ του Αντρέι Σεβτσένκο. Στη διαδικασία των πέναλτι, η ψυχολογία ήταν ξεκάθαρα με τους Άγγλους. Τα "σπαγγέτι πόδια" του Ντούντεκ μπέρδεψαν τους Ιταλούς και όταν ο Σεβτσένκο αστόχησε στο καθοριστικό πέναλτι, η Λίβερπουλ στέφθηκε Πρωταθλήτρια Ευρώπης, ολοκληρώνοντας το μεγαλύτερο comeback όλων των εποχών.</p>
+          <article class="article-card p-6 md:p-8 rounded-2xl mb-10">
+    <div class="flex gap-2 mb-4">
+        <span class="tag-badge">Champions League</span>
+        <span class="tag-badge">Iconic Matches</span>
+    </div>
+    <h2 class="text-3xl font-bold">1. Το Θαύμα της Κωνσταντινούπολης (2005)</h2>
+    <div class="text-sm text-gray-400 mb-6 font-bold tracking-wide">✍️ Συντακτική Ομάδα FootQuiz | 📅 12 Μαΐου 2026</div>
+    
+    <img src="https://res.cloudinary.com/dg3b99cgq/image/upload/q_auto/f_auto/v1776854282/steven_gerrard_liverpool_fc_2005__hgf5f0.webp" alt="Ο Στίβεν Τζέραρντ πανηγυρίζει με το τρόπαιο του Champions League το 2005" class="article-img">
+    
+    <p>Στις 25 Μαΐου 2005, το Στάδιο Ατατούρκ της Κωνσταντινούπολης φιλοξένησε ίσως τον πιο συγκλονιστικό τελικό στην ιστορία του UEFA Champions League. Αντιμέτωπες τέθηκαν δύο τεράστιες δυνάμεις του ευρωπαϊκού ποδοσφαίρου: Η Μίλαν του Κάρλο Αντσελότι και η Λίβερπουλ του Ράφα Μπενίτεθ.</p>
+    <p>Το πρώτο ημίχρονο ήταν ένας εφιάλτης για τους Άγγλους. Πριν καν συμπληρωθεί το πρώτο λεπτό, ο Πάολο Μαλντίνι άνοιξε το σκορ, γράφοντας ιστορία ως ο γηραιότερος σκόρερ σε τελικό της διοργάνωσης. Στη συνέχεια, ο Ερνάν Κρέσπο χτύπησε δύο φορές, στέλνοντας τις δύο ομάδες στα αποδυτήρια με το σκορ στο 3-0. Οι οπαδοί της Μίλαν πανηγύριζαν ήδη, ενώ αυτοί της Λίβερπουλ έμοιαζαν αποσβολωμένοι, τραγουδώντας το "You'll Never Walk Alone" μέσα στην απόγνωσή τους.</p>
+    <p>Και τότε, συνέβη το αδιανόητο. Μέσα σε έξι μαγικά λεπτά του δευτέρου ημιχρόνου (από το 54' έως το 60'), η Λίβερπουλ ισοφάρισε. Ο Στίβεν Τζέραρντ με μια επιβλητική κεφαλιά έδωσε το σύνθημα της αντεπίθεσης, ο Βλαντιμίρ Σμίτσερ με μακρινό σουτ έκανε το 3-2, και ο Τσάμπι Αλόνσο, παίρνοντας το ριμπάουντ από το δικό του χαμένο πέναλτι, ισοφάρισε σε 3-3.</p>
+    <p>Ο αγώνας οδηγήθηκε στην παράταση, όπου ο Γέρζι Ντούντεκ, ο τερματοφύλακας της Λίβερπουλ, έκανε μια διπλή, εξωπραγματική απόκρουση σε εξ επαφής σουτ του Αντρέι Σεβτσένκο. Στη διαδικασία των πέναλτι, τα "σπαγγέτι πόδια" του Ντούντεκ μπέρδεψαν τους Ιταλούς, και η Λίβερπουλ στέφθηκε Πρωταθλήτρια Ευρώπης, ολοκληρώνοντας το μεγαλύτερο comeback όλων των εποχών.</p>
+</article>
+
+            <article class="article-card p-6 md:p-8 rounded-2xl mb-10">
+                <div class="flex gap-2 mb-4">
+                    <span class="tag-badge">World Cup</span>
+                    <span class="tag-badge">History</span>
+                </div>
+                <h2 class="text-3xl font-bold">2. Το "Μαρακανάζο": Η Μεγαλύτερη Τραγωδία της Βραζιλίας (1950)</h2>
+                <div class="text-sm text-gray-400 mb-6 font-bold tracking-wide">✍️ Συντακτική Ομάδα FootQuiz | 📅 08 Μαΐου 2026</div>
+                
+                <img src="https://res.cloudinary.com/dg3b99cgq/image/upload/q_auto/f_auto/v1776854727/maracana_w4gjlt.jpg" class="article-img">
+                
+                <p>Το Παγκόσμιο Κύπελλο του 1950 φιλοξενήθηκε στη Βραζιλία και ήταν η τέλεια ευκαιρία για τη "Σελεσάο" να κατακτήσει το πρώτο της τρόπαιο, μέσα στο νεόκτιστο, τεράστιο στάδιο Μαρακανά. Το σύστημα διεξαγωγής ήταν διαφορετικό τότε. Δεν υπήρχε κλασικός τελικός, αλλά ένας όμιλος 4 ομάδων. Ωστόσο, το τελευταίο ματς απέναντι στην Ουρουγουάη λειτουργούσε ως τελικός. Η Βραζιλία χρειαζόταν απλά μια ισοπαλία.</p>
+                <p>Πάνω από 199.854 θεατές (αριθμός ρεκόρ) κατέκλυσαν το γήπεδο. Στο 47ο λεπτό, ο Φριάσα έκανε το 1-0 για τη Βραζιλία. Το γήπεδο σειόταν. Όμως, η Ουρουγουάη δεν τα παράτησε. Ο Χουάν Αλμπέρτο Σκιαφίνο ισοφάρισε στο 66'. Η Βραζιλία ήταν ακόμα πρωταθλήτρια με αυτό το σκορ.</p>
+                <p>Στο 79ο λεπτό, ο Αλσίντες Γκίτζια βρήκε χώρο από τα δεξιά και σούταρε. Η μπάλα πέρασε κάτω από το σώμα του τερματοφύλακα Μπαρμπόσα και κατέληξε στα δίχτυα. 2-1 για την Ουρουγουάη. Η σιγή που έπεσε στο Μαρακανά περιγράφεται ως ο πιο εκκωφαντικός θόρυβος στην ιστορία. Η ήττα αυτή άλλαξε για πάντα τη νοοτροπία του βραζιλιάνικου ποδοσφαίρου, οδηγώντας τους μάλιστα να αλλάξουν τα χρώματα της φανέλας τους στα σημερινά κίτρινα και μπλε.</p>
             </article>
 
-            <article class="mb-16">
-                <h2 class="text-3xl font-bold">2. Το "Μαρακανάζο": Η Μεγαλύτερη Τραγωδία της Βραζιλίας (Μουντιάλ 1950)</h2>
-                <p>Για να καταλάβει κανείς το μέγεθος του "Μαρακανάζο", πρέπει να κατανοήσει τη θέση του ποδοσφαίρου στην κουλτούρα της Βραζιλίας. Το Παγκόσμιο Κύπελλο του 1950 φιλοξενήθηκε στη Βραζιλία και ήταν η τέλεια ευκαιρία για τη "Σελεσάο" να κατακτήσει το πρώτο της τρόπαιο, μέσα στο νεόκτιστο, τεράστιο στάδιο Μαρακανά του Ρίο ντε Τζανέιρο.</p>
-                <p>Το σύστημα διεξαγωγής ήταν διαφορετικό τότε. Δεν υπήρχε κλασικός τελικός, αλλά ένας όμιλος 4 ομάδων. Ωστόσο, το τελευταίο ματς του ομίλου ανάμεσα στη Βραζιλία και την Ουρουγουάη λειτουργούσε ουσιαστικά ως τελικός. Η Βραζιλία χρειαζόταν απλά μια ισοπαλία για να πάρει το τρόπαιο. Η Ουρουγουάη ήθελε μόνο νίκη.</p>
-                <p>Πάνω από 199.854 θεατές (αριθμός ρεκόρ που δεν θα καταρριφθεί ποτέ) κατέκλυσαν το Μαρακανά, έτοιμοι για στέψη. Οι εφημερίδες της εποχής είχαν ήδη τυπώσει πρωτοσέλιδα που έγραφαν "Οι Παγκόσμιοι Πρωταθλητές", ενώ χρυσά μετάλλια με τα ονόματα των Βραζιλιάνων παικτών είχαν ήδη κατασκευαστεί.</p>
-                <p>Στο 47ο λεπτό, ο Φριάσα έκανε το 1-0 για τη Βραζιλία. Το γήπεδο σειόταν. Όμως, η Ουρουγουάη δεν τα παράτησε. Ο θρυλικός Χουάν Αλμπέρτο Σκιαφίνο ισοφάρισε στο 66'. Η Βραζιλία ήταν ακόμα πρωταθλήτρια με αυτό το σκορ. Αλλά στο 79ο λεπτό, ο Αλσίντες Γκίτζια βρήκε χώρο από τα δεξιά και σούταρε. Η μπάλα πέρασε κάτω από το σώμα του τερματοφύλακα Μπαρμπόσα και κατέληξε στα δίχτυα. 2-1 για την Ουρουγουάη.</p>
-                <p>Η σιγή που έπεσε στο Μαρακανά περιγράφεται συχνά ως ο πιο εκκωφαντικός θόρυβος στην ιστορία του αθλητισμού. Η Ουρουγουάη κατέκτησε το Παγκόσμιο Κύπελλο και η Βραζιλία βυθίστηκε σε εθνικό πένθος. Ο τερματοφύλακας Μπαρμπόσα έγινε το εξιλαστήριο θύμα, κουβαλώντας το στίγμα της ήττας μέχρι το τέλος της ζωής του. Ήταν μια ήττα που άλλαξε για πάντα τη νοοτροπία του βραζιλιάνικου ποδοσφαίρου, οδηγώντας τους μάλιστα να αλλάξουν τα χρώματα της φανέλας τους από λευκά στα σημερινά κίτρινα και μπλε.</p>
-            </article>
-
-            <article>
+            <article class="article-card p-6 md:p-8 rounded-2xl mb-10">
+                <div class="flex gap-2 mb-4">
+                    <span class="tag-badge">Euro</span>
+                    <span class="tag-badge">Legends</span>
+                </div>
                 <h2 class="text-3xl font-bold">3. Η Κατάκτηση του Euro 2004: Το Ελληνικό Πειρατικό</h2>
-                <p>Όταν μιλάμε για εκπλήξεις στο ποδόσφαιρο, τίποτα δεν μπορεί να συγκριθεί με αυτό που πέτυχε η Εθνική Ελλάδος το 2004 στην Πορτογαλία. Πριν την έναρξη του τουρνουά, τα γραφεία στοιχημάτων έδιναν την Ελλάδα ως το απόλυτο αουτσάιντερ, με αποδόσεις 150-1 για την κατάκτηση του τροπαίου. Κανείς δεν πίστευε ότι μια ομάδα χωρίς καμία προηγούμενη νίκη σε τελική φάση μεγάλης διοργάνωσης θα μπορούσε να κάνει την υπέρβαση.</p>
-                <p>Υπό την καθοδήγηση του Γερμανού τεχνικού Ότο Ρεχάγκελ, η Ελλάδα έχτισε μια ομάδα-φρούριο. Η άμυνα ήταν αδιαπέραστη, βασισμένη σε ένα σύστημα αυστηρού man-to-man μαρκαρίσματος, κάτι που θεωρούνταν ξεπερασμένο εκείνη την εποχή. Η επίθεση στηριζόταν στις στημένες φάσεις και σε ταχύτατες αντεπιθέσεις. Οι παίκτες έπαιζαν με τρομερό πάθος και απόλυτη πειθαρχία.</p>
-                <p>Η πορεία ξεκίνησε με μια νίκη-σοκ απέναντι στη διοργανώτρια Πορτογαλία (2-1) στην πρεμιέρα. Ακολούθησε η ισοπαλία με την Ισπανία (1-1) και η ήττα από τη Ρωσία (2-1), η οποία όμως ήταν αρκετή για να δώσει την πρόκριση στην ισοβαθμία, χάρη στο γκολ του Ζήση Βρύζα.</p>
-                <p>Στα νοκ-άουτ, η Ελλάδα έγραψε ιστορία. Στα προημιτελικά, αντιμετώπισε την κάτοχο του τίτλου Γαλλία των Ζιντάν και Ανρί. Μια αριστουργηματική ασίστ του Θοδωρή Ζαγοράκη και μια κεφαλιά του Άγγελου Χαριστέα χάρισαν τη νίκη με 1-0. Στα ημιτελικά, η Τσεχία, ίσως η καλύτερη ομάδα του τουρνουά μέχρι εκείνο το σημείο, υποκλίθηκε στο "ασημένιο γκολ" του Τραϊανού Δέλλα στην παράταση (1-0).</p>
-                <p>Ο τελικός της 4ης Ιουλίου στο Ντα Λουζ της Λισαβόνας έφερε την Ελλάδα ξανά αντιμέτωπη με την Πορτογαλία του Λουίς Φίγκο και του νεαρού τότε Κριστιάνο Ρονάλντο. Το σκηνικό επαναλήφθηκε. Στο 57ο λεπτό, κόρνερ του Άγγελου Μπασινά, κεφαλιά του Χαριστέα και 1-0. Η άμυνα κράτησε μέχρι το τέλος και ο αρχηγός Θοδωρής Ζαγοράκης σήκωσε το τρόπαιο στον ουρανό της Λισαβόνας. Ήταν ένας θρίαμβος της ομαδικότητας απέναντι στο ατομικό ταλέντο, ένα μάθημα τακτικής προσήλωσης που διδάσκεται ακόμα και σήμερα σε όλο τον κόσμο.</p>
+                <div class="text-sm text-gray-400 mb-6 font-bold tracking-wide">✍️ Συντακτική Ομάδα FootQuiz | 📅 03 Μαΐου 2026</div>
+                
+    <img src="https://res.cloudinary.com/dg3b99cgq/image/upload/q_auto/f_auto/v1776854466/greece_celebrate_with_the_henri_delaunay_trophy_after_defeating_portugal_in_the_uefa_euro_2004_final_zsjszs.webp" class="article-img">
+                
+                <p>Πριν την έναρξη του τουρνουά, τα γραφεία στοιχημάτων έδιναν την Ελλάδα ως το απόλυτο αουτσάιντερ, με αποδόσεις 150-1. Κανείς δεν πίστευε ότι μια ομάδα χωρίς καμία προηγούμενη νίκη σε τελική φάση μεγάλης διοργάνωσης θα μπορούσε να κάνει την υπέρβαση. Υπό την καθοδήγηση του Ότο Ρεχάγκελ, η Ελλάδα έχτισε μια ομάδα-φρούριο.</p>
+                <p>Στα νοκ-άουτ, η Ελλάδα έγραψε ιστορία αποκλείοντας την κάτοχο του τίτλου Γαλλία των Ζιντάν και Ανρί, και την τρομερή Τσεχία με το "ασημένιο γκολ" του Τραϊανού Δέλλα. Ο τελικός της 4ης Ιουλίου έφερε την Ελλάδα ξανά αντιμέτωπη με την διοργανώτρια Πορτογαλία.</p>
+                <p>Στο 57ο λεπτό, κόρνερ του Άγγελου Μπασινά, κεφαλιά του Χαριστέα και 1-0. Η άμυνα κράτησε μέχρι το τέλος και ο αρχηγός Θοδωρής Ζαγοράκης σήκωσε το τρόπαιο στον ουρανό της Λισαβόνας. Ήταν ένας θρίαμβος της ομαδικότητας απέναντι στο ατομικό ταλέντο.</p>
+            </article>
+
+            <article class="article-card p-6 md:p-8 rounded-2xl mb-10">
+                <div class="flex gap-2 mb-4">
+                    <span class="tag-badge">Premier League</span>
+                    <span class="tag-badge">Underdogs</span>
+                </div>
+                <h2 class="text-3xl font-bold">4. Το Παραμύθι της Λέστερ: Όταν το 5000-1 Έγινε Πραγματικότητα (2016)</h2>
+                <div class="text-sm text-gray-400 mb-6 font-bold tracking-wide">✍️ Συντακτική Ομάδα FootQuiz | 📅 28 Απριλίου 2026</div>
+                
+                <img src="https://res.cloudinary.com/dg3b99cgq/image/upload/q_auto/f_auto/v1776854603/uncropped-leicester-city-v-everton-premier-league-5ccab7054c5ba4dd15000001_fr3pyh.webp" class="article-img">
+                
+                <p>Αν το Euro 2004 ήταν το μεγαλύτερο θαύμα σε επίπεδο εθνικών ομάδων, η κατάκτηση της Premier League από τη Λέστερ το 2016 είναι αναμφίβολα το μεγαλύτερο θαύμα σε συλλογικό επίπεδο. Στην αρχή της σεζόν, οι στοιχηματικές έδιναν απόδοση 5000-1 για να πάρουν οι "Αλεπούδες" το πρωτάθλημα. Ήταν πιο πιθανό να βρεθεί το τέρας του Λοχ Νες, σύμφωνα με τους bookmakers.</p>
+                <p>Η ομάδα του Κλαούντιο Ρανιέρι, ο οποίος είχε θεωρηθεί "τελειωμένος" μετά το πέρασμά του από την Εθνική Ελλάδος, έπαιξε διαστημικό ποδόσφαιρο αντεπιθέσεων. Ο Ν'Γκολό Καντέ έκοβε τα πάντα στο κέντρο, ο Ριάντ Μαχρέζ μοίραζε μαγεία και ο Τζέιμι Βάρντι, ένας παίκτης που λίγα χρόνια πριν έπαιζε σε ερασιτεχνικά πρωταθλήματα και δούλευε σε εργοστάσιο, σκόραρε ασταμάτητα, σπάζοντας το ρεκόρ του Φαν Νίστελροϊ με γκολ σε 11 συνεχόμενα ματς.</p>
+                <p>Κόντρα στα δισεκατομμύρια των Μάντσεστερ Σίτι, Γιουνάιτεντ και Τσέλσι, μια ομάδα χτισμένη με ψίχουλα απέδειξε ότι ο ρομαντισμός στο σύγχρονο ποδόσφαιρο δεν έχει πεθάνει.</p>
+            </article>
+
+            <article class="article-card p-6 md:p-8 rounded-2xl mb-4">
+                <div class="flex gap-2 mb-4">
+                    <span class="tag-badge">World Cup</span>
+                    <span class="tag-badge">GOATs</span>
+                </div>
+                <h2 class="text-3xl font-bold">5. Το "Χέρι του Θεού" και το Γκολ του Αιώνα (1986)</h2>
+                <div class="text-sm text-gray-400 mb-6 font-bold tracking-wide">✍️ Συντακτική Ομάδα FootQuiz | 📅 20 Απριλίου 2026</div>
+                
+                <img src="https://res.cloudinary.com/dg3b99cgq/image/upload/q_auto/f_auto/v1776854665/h0610206_d3blqe.jpg" class="article-img">
+                
+                <p>Στις 22 Ιουνίου 1986, στο στάδιο Αζτέκα του Μεξικού, γράφτηκε ίσως η πιο μυθική σελίδα στην ιστορία του αθλήματος. Προημιτελικός Παγκοσμίου Κυπέλλου: Αργεντινή εναντίον Αγγλίας. Ένα ματς με τεράστια πολιτική ένταση λόγω του πολέμου στα Φώκλαντ. Εκείνο το απόγευμα, ο Ντιέγκο Αρμάντο Μαραντόνα έδειξε τις δύο όψεις της ιδιοφυΐας του μέσα σε μόλις 4 λεπτά.</p>
+                <p>Στο 51ο λεπτό, σε μια διεκδίκηση της μπάλας στον αέρα με τον κατά πολύ ψηλότερο Άγγλο τερματοφύλακα Πίτερ Σίλτον, ο Ντιέγκο σήκωσε το αριστερό του χέρι και έστειλε την μπάλα στα δίχτυα. Ο διαιτητής δεν το είδε, το γκολ μέτρησε, και ο ίδιος ο Μαραντόνα δήλωσε μετά το τέλος του αγώνα ότι μπήκε «λίγο με το κεφάλι του Μαραντόνα και λίγο με το Χέρι του Θεού».</p>
+                <p>Τέσσερα λεπτά αργότερα, στο 55', πήρε την μπάλα πίσω από το κέντρο του γηπέδου. Ξεκίνησε μια ξέφρενη κούρσα, περνώντας όποιον Άγγλο βρήκε μπροστά του (Μπίρντσλι, Ριντ, Μπούτσερ, Φένγουικ) συμπεριλαμβανομένου και του τερματοφύλακα Σίλτον, πλασάροντας για το 2-0. Το συγκεκριμένο γκολ ψηφίστηκε από τη FIFA ως το «Γκολ του Αιώνα». Μέσα σε 240 δευτερόλεπτα, ο Ντιέγκο έγινε και ο μεγαλύτερος "απατεώνας" και ο απόλυτος θεός του ποδοσφαίρου.</p>
             </article>
 
         </div>
@@ -125,17 +197,26 @@
             <a href="about.html" class="hover:text-emerald-400 transition-colors">About Us</a>
             <span>|</span>
             <a href="blog.html" class="hover:text-emerald-400 transition-colors">Blog</a>
-        <span class="hidden md:inline">|</span>
-            <a href="privacy.html" class="hover:text-emerald-400 transition-colors">Privacy Policy</a>
             <span>|</span>
             <a href="faq.html" class="hover:text-emerald-400 transition-colors">FAQ</a>
         </div>
         <p class="mt-2 text-gray-500">&copy; 2026 FootQuiz. All rights reserved.</p>
-        <p class="mt-1 text-[10px] text-gray-600 max-w-2xl mx-auto px-4">All logos and brands are property of their respective owners and are used for identification purposes only.</p>
     </footer>
 
     <script src="sound.js"></script>
     <script src="global.js"></script>
-
+    <script>
+        const menuBtn = document.getElementById('menu-btn');
+        const closeBtn = document.getElementById('close-menu-btn');
+        const overlay = document.getElementById('menu-overlay');
+        const sideMenu = document.getElementById('side-menu');
+        
+        function openMenu() { sideMenu.classList.remove('-translate-x-full'); overlay.classList.remove('hidden'); }
+        function closeMenu() { sideMenu.classList.add('-translate-x-full'); overlay.classList.add('hidden'); }
+        
+        menuBtn?.addEventListener('click', openMenu);
+        closeBtn?.addEventListener('click', closeMenu);
+        overlay?.addEventListener('click', closeMenu);
+    </script>
 </body>
 </html>

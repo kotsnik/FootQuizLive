@@ -4,19 +4,41 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Πώς να Παίξετε - FootQuiz</title>
-        <link rel="icon" type="image/png" href="global-images/logo.png"> 
+    <link rel="icon" type="image/png" href="global-images/logo.png"> 
     <meta name="google-adsense-account" content="ca-pub-7405954812447460">
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7405954812447460"
-     crossorigin="anonymous"></script>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7405954812447460" crossorigin="anonymous"></script>
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
-    <style>
-        body { font-family: 'Poppins', sans-serif; }
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
     
+    <style>
+        body {
+            background-color: #050B14;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(0, 255, 135, 0.05), transparent 30%),
+                radial-gradient(circle at 90% 80%, rgba(0, 163, 255, 0.05), transparent 30%);
+            background-attachment: fixed;
+            color: #f8fafc;
+            font-family: 'DM Sans', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .glass-panel {
+            background: rgba(13, 27, 42, 0.65);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
+        }
+        .step-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.3s ease;
+        }
+        .step-card:hover {
+            background: rgba(255, 255, 255, 0.04);
+            border-color: rgba(0, 232, 122, 0.3);
+        }
     </style>
-
 </head>
-<body class="bg-slate-900 text-white leading-relaxed">
+<body class="min-h-screen flex flex-col leading-relaxed">
     <button id="menu-btn" class="fixed top-4 left-4 z-[100] p-2.5 bg-slate-800/80 backdrop-blur-md rounded-xl border border-slate-700/50 text-emerald-400 hover:bg-slate-700 hover:text-white transition-all shadow-lg cursor-pointer">
         <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 6h16M4 12h16M4 18h16"></path>
@@ -62,92 +84,79 @@
         </nav>
     </div>
 
-    <div class="max-w-3xl mx-auto px-6 py-12">
-        <div class="text-center mb-10">
-            <h1 class="text-4xl font-extrabold text-emerald-400 mb-4 tracking-tight">Πώς να Παίξετε το FootQuiz</h1>
-            <p class="text-gray-400 italic">Ο απόλυτος οδηγός για τους λάτρεις των ποδοσφαιρικών γνώσεων.</p>
+    <main class="flex-grow container mx-auto px-4 py-12 max-w-4xl">
+        <div class="glass-panel p-8 md:p-12 rounded-3xl shadow-2xl">
+            <div class="text-center mb-12 border-b border-slate-700/50 pb-8">
+                <h1 class="text-4xl md:text-5xl font-black text-white mb-4 tracking-tight">Πώς να Παίξετε το <span class="text-emerald-400">FootQuiz</span></h1>
+                <p class="text-xl text-gray-400">Ο απόλυτος οδηγός κανόνων για τους λάτρεις των ποδοσφαιρικών γνώσεων. Διαβάστε προσεκτικά πριν την πρώτη σας σέντρα!</p>
+            </div>
+
+            <section class="mb-12">
+                <h2 class="text-3xl font-bold mb-6 text-emerald-400 border-l-4 border-emerald-400 pl-4">1. Τοπικό Παιχνίδι (Couch Play)</h2>
+                <p class="text-gray-300 mb-6 text-lg">
+                    Το Couch Play είναι η ιδανική επιλογή για να παίξετε με την παρέα σας στον ίδιο χώρο, χρησιμοποιώντας μία μόνο συσκευή (κινητό, tablet ή PC). Χωριστείτε σε δύο ομάδες (ή παίξτε ένας εναντίον ενός) και ετοιμαστείτε για ντέρμπι γνώσεων.
+                </p>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="step-card p-6 rounded-2xl">
+                        <span class="text-3xl mb-3 block">⏳</span>
+                        <strong class="text-white text-xl block mb-2">Χωρίς Πίεση Χρόνου</strong>
+                        <p class="text-gray-400">Οι δύο ομάδες παίζουν εναλλάξ. Δεν υπάρχει χρονόμετρο που να σας αγχώνει, οπότε μπορείτε να σκεφτείτε και να συζητήσετε την απάντηση με τους συμπαίκτες σας πριν την επιλέξετε.</p>
+                    </div>
+                    
+                    <div class="step-card p-6 rounded-2xl">
+                        <span class="text-3xl mb-3 block">🔥</span>
+                        <strong class="text-white text-xl block mb-2">Βοήθεια x2 (Joker)</strong>
+                        <p class="text-gray-400">Κάθε ομάδα έχει δικαίωμα να χρησιμοποιήσει το κουμπί "x2" <strong>μόνο μία φορά</strong> σε όλο το παιχνίδι. Αν απαντήσετε σωστά, παίρνετε διπλάσιους πόντους. Αν κάνετε λάθος, δεν παίρνετε τίποτα!</p>
+                    </div>
+
+                    <div class="step-card p-6 rounded-2xl">
+                        <span class="text-3xl mb-3 block">🚫</span>
+                        <strong class="text-white text-xl block mb-2">Μοναδικές Ερωτήσεις</strong>
+                        <p class="text-gray-400">Ο πίνακας περιέχει πολλές διαφορετικές ερωτήσεις. Όταν μια ερώτηση επιλεχθεί και απαντηθεί (σωστά ή λάθος), "καίγεται" και δεν μπορεί να ξαναχρησιμοποιηθεί στο ίδιο ματς.</p>
+                    </div>
+
+                    <div class="step-card p-6 rounded-2xl">
+                        <span class="text-3xl mb-3 block">🥅</span>
+                        <strong class="text-red-400 text-xl block mb-2">Πέναλτι (Ξαφνικός Θάνατος)</strong>
+                        <p class="text-gray-400">Αν το παιχνίδι λήξει ισόπαλο, πάμε στη ρωσική ρουλέτα των πέναλτι! Ερωτήσεις "ξαφνικού θανάτου" (True/False). Αν η μία ομάδα βρει τη σωστή απάντηση και η άλλη αστοχήσει, το ματς τελειώνει!</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="mb-12">
+                <h2 class="text-3xl font-bold mb-6 text-emerald-400 border-l-4 border-emerald-400 pl-4">2. Είδη Ερωτήσεων & Βαθμολογία</h2>
+                <p class="text-gray-300 mb-6 text-lg">Στο ταμπλό θα βρείτε διαφορετικές κατηγορίες προκλήσεων. Όσο πιο δύσκολη η πρόκληση, τόσο μεγαλύτερη η ανταμοιβή σε πόντους.</p>
+                
+                <ul class="space-y-4">
+                    <li class="bg-slate-800/40 p-5 rounded-xl border border-slate-700/50">
+                        <strong class="text-white text-lg">📝 Πολλαπλής Επιλογής (1-2 Πόντοι):</strong> Η κλασική δοκιμασία. Διαβάστε την ερώτηση και επιλέξτε τη σωστή απάντηση ανάμεσα σε 4 διαφορετικές επιλογές.
+                    </li>
+                    <li class="bg-slate-800/40 p-5 rounded-xl border border-slate-700/50">
+                        <strong class="text-white text-lg">🏅 Το "Top 5" (1 έως 3 Πόντοι):</strong> Πρέπει να πληκτρολογήσετε 5 ονόματα ή ομάδες (π.χ. "Βρείτε τους 5 κορυφαίους σκόρερ"). Εάν βρείτε τις 4 από τις 5 σωστές απαντήσεις, κερδίζετε 1 πόντο (ως "παρηγοριά"). Εάν βρείτε και τις 5, κερδίζετε το απόλυτο των 3 πόντων!
+                    </li>
+                    <li class="bg-slate-800/40 p-5 rounded-xl border border-slate-700/50 text-yellow-100">
+                        <strong class="text-yellow-400 text-lg">🏆 The 3-Peat Mode (3 Πόντοι):</strong> Η απόλυτη πρόκληση γνώσεων. Πρέπει να συνδέσετε 3 στοιχεία και να βρείτε ποιος παίκτης/προπονητής κρύβεται από πίσω, πληκτρολογώντας το όνομά του. Δεν υπάρχουν επιλογές, μόνο το πληκτρολόγιο!
+                    </li>
+                </ul>
+            </section>
+
+            <section class="mb-8 p-8 rounded-2xl border border-blue-500/30 bg-blue-900/10 relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-32 h-32 bg-blue-500/10 rounded-full blur-3xl"></div>
+                <h2 class="text-3xl font-bold mb-4 text-blue-400">3. Online Multiplayer (Προσεχώς)</h2>
+                <span class="inline-block px-3 py-1 bg-blue-500/20 text-blue-400 text-xs font-black uppercase tracking-widest rounded-full mb-4 border border-blue-500/30">Υπο Κατασκευη</span>
+                <p class="text-gray-300 text-lg">
+                    Πολύ σύντομα, το FootQuiz περνάει στη νέα εποχή. Θα μπορείτε να δημιουργείτε ιδιωτικά <strong>Lobbies</strong> και να προσκαλείτε τους φίλους σας δίνοντάς τους έναν μοναδικό Κωδικό Δωματίου. Ο Host θα ελέγχει τη ροή του παιχνιδιού και όλοι οι παίκτες θα απαντούν ταυτόχρονα από τις οθόνες των κινητών τους σε πραγματικό χρόνο. Ετοιμαστείτε για το απόλυτο online τουρνουά!
+                </p>
+            </section>
+
+            <div class="text-center mt-12">
+                <a href="index.html" class="bg-emerald-500 hover:bg-emerald-400 text-black font-black py-4 px-10 rounded-full transition-all transform hover:scale-105 inline-block shadow-[0_0_20px_rgba(16,185,129,0.3)] tracking-wider text-lg">
+                    ΠΑΙΞΕ ΤΩΡΑ
+                </a>
+            </div>
         </div>
-
-        <section class="mb-8">
-            <h2 class="text-2xl font-bold mb-3 border-b border-emerald-500/30 pb-2">Τι είναι το FootQuiz;</h2>
-            <p class="text-gray-300">
-                Το FootQuiz είναι μια διαδραστική πλατφόρμα ποδοσφαιρικών ερωτήσεων (football trivia) που σχεδιάστηκε για να τεστάρει τις γνώσεις των φιλάθλων σε κάθε επίπεδο.
-            </p>
-        </section>
-
-        <section class="mb-8 bg-slate-800/50 p-6 md:p-8 rounded-xl border border-emerald-500/30 shadow-lg">
-            <h2 class="text-2xl font-black mb-6 text-emerald-400 uppercase tracking-wide border-b border-slate-700 pb-2">1. Couch Play (Τοπικό Παιχνίδι)</h2>
-            <p class="text-gray-300 mb-6 font-semibold">
-                Η ιδανική επιλογή για να παίξετε με την παρέα σας στον ίδιο χώρο. Εμπνευσμένο απο το QuizBall του Αιμίλιου. Διαβάστε προσεκτικά τους κανόνες:
-            </p>
-            
-            <ul class="space-y-5 text-gray-300">
-                <li class="flex items-start gap-4">
-                    <span class="text-2xl">⚽</span>
-                    <div>
-                        <strong class="text-white block mb-1">Χωρίς Πίεση Χρόνου</strong>
-                        Οι δύο παίκτες/ομάδες παίζουν εναλλάξ χωρίς να τους πιέζει ο χρόνος.
-                    </div>
-                </li>
-                <li class="flex items-start gap-4">
-                    <span class="text-2xl">📊</span>
-                    <div>
-                        <strong class="text-white block mb-1">Βαθμολογία</strong>
-                        Υπάρχουν διάφορες κατηγορίες ερωτήσεων που δίνουν από 1 έως 3 πόντους ανάλογα με τη δυσκολία τους.
-                    </div>
-                </li>
-                <li class="flex items-start gap-4">
-                    <span class="text-2xl">🚫</span>
-                    <div>
-                        <strong class="text-white block mb-1">Μοναδικές Ερωτήσεις</strong>
-                        Όταν μια ερώτηση επιλεχθεί, δεν μπορεί να ξαναχρησιμοποιηθεί κατά τη διάρκεια του ματς.
-                    </div>
-                </li>
-                <li class="flex items-start gap-4">
-                    <span class="text-2xl">🔥</span>
-                    <div>
-                        <strong class="text-white block mb-1">Βοήθεια x2</strong>
-                        Μπορεί να χρησιμοποιηθεί μόνο μία φορά από κάθε παίκτη, πατώντας το κουμπί x2 πριν διαλέξει ερώτηση. Αν απαντήσει σωστά, παίρνει διπλάσιους πόντους!
-                    </div>
-                </li>
-                <li class="flex items-start gap-4">
-                    <span class="text-2xl">🔝</span>
-                    <div>
-                        <strong class="text-white block mb-1">Top 5</strong>
-                        Εάν στο Top 5 βρείτε τις 4 από τις 5 σωστές απαντήσεις, θα πάρετε σίγουρα 1 πόντο. Εάν βρείτε και τις 5, θα πάρετε και τους 3 πόντους.
-                    </div>
-                </li>
-                <li class="flex items-start gap-4">
-                    <span class="text-2xl">🏁</span>
-                    <div>
-                        <strong class="text-white block mb-1">Λήξη Παιχνιδιού</strong>
-                        Το παιχνίδι τελειώνει όταν απαντηθούν όλες οι ερωτήσεις. Νικητής είναι αυτός με τους περισσότερους πόντους.
-                    </div>
-                </li>
-                <li class="flex items-start gap-4 bg-red-900/20 p-4 rounded-lg border border-red-500/20 mt-2">
-                    <span class="text-2xl">🥅</span>
-                    <div>
-                        <strong class="text-red-400 block mb-1">Πέναλτι (Ξαφνικός Θάνατος)</strong>
-                        Σε περίπτωση ισοπαλίας, πάμε σε ερωτήσεις "ξαφνικού θανάτου" (50/50). Αν ο ένας βρει την ερώτηση και ο άλλος τη χάσει, το παιχνίδι τελειώνει!
-                    </div>
-                </li>
-            </ul>
-        </section>
-
-        <section class="mb-8 bg-slate-800/50 p-6 rounded-xl border border-gray-700">
-            <h2 class="text-2xl font-bold mb-3 text-emerald-300">2. Multiplayer Survival Mode</h2>
-            <p class="text-gray-400 mb-4 text-sm font-bold uppercase tracking-widest text-emerald-500">Coming Soon</p>
-            <p class="text-gray-300 mb-4">
-                Ανταγωνιστείτε παίκτες σε πραγματικό χρόνο. Πολύ σύντομα θα προστεθεί το νέο mode όπου θα δημιουργείτε Lobbies και θα προσπαθείτε να κρατήσετε τις ζωές σας (❤️) ανέπαφες απέναντι στους φίλους σας!
-            </p>
-        </section>
-
-        <div class="text-center mt-12 mb-8">
-            <a href="index.html" class="bg-emerald-500 hover:bg-emerald-600 text-white font-bold py-3 px-8 rounded-full transition-all transform hover:scale-105 inline-block shadow-[0_0_15px_rgba(16,185,129,0.4)]">
-                ΕΠΙΣΤΡΟΦΗ ΣΤΟ ΠΑΙΧΝΙΔΙ
-            </a>
-        </div>
-    </div>
+    </main>
 
   <footer class="w-full mt-auto pb-6 text-center text-gray-400 text-xs z-10 bg-gradient-to-t from-slate-900 to-transparent pt-10">
         <div class="flex justify-center gap-4 mb-2 font-bold uppercase tracking-wider">
@@ -156,7 +165,7 @@
             <a href="about.html" class="hover:text-emerald-400 transition-colors">About Us</a>
             <span>|</span>
             <a href="blog.html" class="hover:text-emerald-400 transition-colors">Blog</a>
-        <span class="hidden md:inline">|</span>
+            <span class="hidden md:inline">|</span>
             <a href="privacy.html" class="hover:text-emerald-400 transition-colors">Privacy Policy</a>
             <span>|</span>
             <a href="faq.html" class="hover:text-emerald-400 transition-colors">FAQ</a>
@@ -185,30 +194,21 @@
             var acceptBtn = document.getElementById("accept-btn");
             var declineBtn = document.getElementById("decline-btn");
             
-            // Αν ο χρήστης ΔΕΝ έχει απαντήσει, το εμφανίζουμε με animation
             if (!localStorage.getItem("userConsented")) {
                 setTimeout(function() {
-                    // Αφαιρούμε το "κατέβασμα" και τη διαφάνεια για να ανέβει πάνω!
                     noticeBox.classList.remove("translate-y-32", "opacity-0", "pointer-events-none");
                     noticeBox.classList.add("translate-y-0", "opacity-100");
-                }, 800); // Θα σκάσει μύτη 0.8 δευτερόλεπτα αφού φορτώσει η σελίδα
+                }, 800); 
             } else {
-                // Αν έχει ήδη απαντήσει από παλιά, το εξαφανίζουμε εντελώς
                 noticeBox.style.display = "none";
             }
             
-            // Λειτουργία για να κλείνει με ωραίο animation
             function closeNotice() {
                 noticeBox.classList.remove("translate-y-0", "opacity-100");
                 noticeBox.classList.add("translate-y-32", "opacity-0", "pointer-events-none");
-                
-                // Περιμένουμε να τελειώσει το animation (700ms) και μετά το κρύβουμε
-                setTimeout(function() {
-                    noticeBox.style.display = "none";
-                }, 700); 
+                setTimeout(function() { noticeBox.style.display = "none"; }, 700); 
             }
 
-            // Όταν πατάει ΑΠΟΔΟΧΗ
             if (acceptBtn) {
                 acceptBtn.addEventListener("click", function() {
                     localStorage.setItem("userConsented", "yes");
@@ -216,7 +216,6 @@
                 });
             }
 
-            // Όταν πατάει ΑΠΟΡΡΙΨΗ
             if (declineBtn) {
                 declineBtn.addEventListener("click", function() {
                     localStorage.setItem("userConsented", "no");
@@ -224,8 +223,20 @@
                 });
             }
         });
+        
+        // Mobile Menu Scripts
+        const menuBtn = document.getElementById('menu-btn');
+        const closeBtn = document.getElementById('close-menu-btn');
+        const overlay = document.getElementById('menu-overlay');
+        const sideMenu = document.getElementById('side-menu');
+        
+        function openMenu() { sideMenu.classList.remove('-translate-x-full'); overlay.classList.remove('hidden'); }
+        function closeMenu() { sideMenu.classList.add('-translate-x-full'); overlay.classList.add('hidden'); }
+        
+        menuBtn?.addEventListener('click', openMenu);
+        closeBtn?.addEventListener('click', closeMenu);
+        overlay?.addEventListener('click', closeMenu);
     </script>
     <script src="global.js"></script>
-
 </body>
 </html>
