@@ -33,7 +33,7 @@
       "logo": "🏆",
       "questions": [
         { "level": 1, "points": 3, "type": "three_peat", "questionText": "Βρες 3 παίκτες που εχούν κατακτήσει την Premier League, την La liga ΚΑΙ την Serie A.", "correctAnswers": [["Cristiano Ronaldo","Ronaldo","Cristiano","cr7"], ["Danilo", "dannilo", "danillo"], ["Brahim Díaz", "Brahim Diaz","Brahim","Diaz"]] },
-        { "level": 2, "points": 3, "type": "three_peat", "questionText": "Βρες 3 παίκτες που εχούν κατακτήσει τo Μουντιάλ και το Champions League/Κύπελλο Πρωταθλητριών την ΙΔΙΑ σεζόν.", "correctAnswers": [["Raphael Varane","Varane","Varan"], ["Roberto Carlos","Carlos","Roberto"], ["Christian Karembeu","Karembeu"],["Uli Hoeness","Hoeness"],["Gerd Muller","Muller"],["Franz Beckenbauer","Beckenbauer"],["Hans-Georg Schwarzenbeck","Schwarzenbeck"],["Paul Breitner","Breitner"],["Sepp Maier","Maier"]] }
+        { "level": 2, "points": 3, "type": "three_peat", "questionText": "Βρες 3 παίκτες που εχούν κατακτήσει τo Μουντιάλ και το Champions League/Κύπελλο Πρωταθλητριών την ΙΔΙΑ σεζόν.", "correctAnswers": [["Raphael Varane","Varane","Varan"], ["Roberto Carlos","Carlos","Roberto"], ["Christian Karembeu","Karembeu"],["Uli Hoeness","Hoeness"],["Gerd Muller","Muller"],["Franz Beckenbauer","Beckenbauer"],["Julián Álvarez","Julian Alvarez","Alvarez"],["Sami Khedira","Khedira"],["Hans-Georg Schwarzenbeck","Schwarzenbeck"],["Paul Breitner","Breitner"],["Sepp Maier","Maier"]] }
 
       ]
     },
