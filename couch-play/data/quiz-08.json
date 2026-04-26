@@ -5,7 +5,7 @@
       "name": "Ιστορία",
       "logo": "📖",
       "questions": [
-        { "level": 1, "points": 2, "type": "standard", "questionText": "Ποιός είναι ο παίκτης με τις περσσότερες κατακτήσεις Europa League;", "correctAnswer": "José Antonio Reyes (5)" },
+        { "level": 1, "points": 2, "type": "standard", "questionText": "Ποιός είναι ο παίκτης με τις περισσότερες κατακτήσεις Europa League;", "correctAnswer": "José Antonio Reyes (5)" },
         { "level": 2, "points": 3, "type": "standard", "questionText": "Ποιός παίκτης έχει πετύχει τα περισσότερα γκολ στην παρθενική του σεζόν στο Champions League; (1992-2026)", "correctAnswer": "Sébastien Haller (11 Goals 21/22)" }
       ]
     },
@@ -13,7 +13,7 @@
       "name": "Γεωγραφία",
       "logo": "🌍",
       "questions": [
-        { "level": 1, "points": 2, "type": "standard", "questionText": "Ποιανής Ισπανικής ομάδας η έδρα της βρίσκεται γεωγραφικά στην Αφρική;", "correctAnswer": "Las Palmas" },    
+        { "level": 1, "points": 2, "type": "standard", "questionText": "Βρες μια απο τις δυο Ισπανικές ομάδες των οποίων η έδρα της βρίσκεται γεωγραφικά στην Αφρική;", "correctAnswer": "Las Palmas, Ceuta FC" },    
         { "level": 2, "points": 3, "type": "standard", "questionText": "Ποιά είναι η 'βορειότερη' ομάδα που αγωνίζεται στην Serie A;", "correctAnswer": "Ουντινέζε" }
      ]
     },
