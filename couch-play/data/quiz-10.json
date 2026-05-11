@@ -1,0 +1,382 @@
+{
+  "quizTitle": "⚽Quiz #10", 
+  "categories": [
+    {
+      "name": "Ιστορία",
+      "logo": "📖",
+      "questions": [
+        { "level": 1, "points": 2, "type": "standard", "questionText": "Ποια ομάδα κατέκτησε το πρώτο Champions League της σύγχρονης μορφής (1992/93);", "correctAnswer": "Marseille" },
+        { "level": 2, "points": 3, "type": "standard", "questionText": "Ποιος ήταν ο πρώτος νικητής της Χρυσής Μπάλας;", "correctAnswer": "Stanley Matthews" }
+      ]
+    },
+     {
+      "name": "Γεωγραφία",
+      "logo": "🌍",
+      "questions": [
+        { "level": 1, "points": 2, "type": "standard", "questionText": "Σε ποια χώρα βρίσκεται το γήπεδο 'Parken';", "correctAnswer": "Δανία" },    
+        { "level": 2, "points": 3, "type": "standard", "questionText": "Σε ποια χώρα αγωνίζεται η ομάδα BATE Borisov;", "correctAnswer": "Λευκορωσία" }
+     ]
+    },
+    
+  
+    {
+      "name": "Top 5",
+      "logo": "🔝",
+      "questions": [
+        { "level": 1, "points": 3, "type": "top_5", "questionText": "Ποιες είναι οι 5 ομάδες με τα περισσότερα πρωταθλήματα Ιταλίας;", "correctAnswers": [["Juventus (36)", "Juventus","Juve"], ["Inter Milan (21)", "Inter Milan","Inter"], ["AC Milan (19)","AC Milan","Milan"],["Genoa (9)", "Genoa","Gennoa"], ["Torino, Bologna, Pro Vercelli (7)", "Torino","Bologna","Pro Vercelli","Vercelli","bolonia","torrino"]] },
+        { "level": 2, "points": 3, "type": "top_5", "questionText": "Ποιες είναι οι 5 ομάδες με τα περισσότερα πρωταθλήματα Γαλλίας;", "correctAnswers": [["Paris Saint-Germain (13)","Paris Saint-Germain","Paris Saint Germain","Pari","Paris","PSG"], ["AS Saint-Étienne (10)","Saint-Etienne","Saint Etienne","Saint Etiene","Saint Etiene"], ["Olympique Marseille (9)","Olympique Marseille","Marseille","Marseile"], ["AS Monaco (8)","AS Monaco","Monaco"], ["FC Nantes (8)","Nantes","Nante"]] }
+      ]
+    },
+    {
+      "name": "Career Path",
+      "logo": "🛫",
+      "questions": [
+        { "level": 1, "points": 2, "type": "standard","questionText": "Σε ποιόν παίκτη ανήκει αυτό το βιογραφικό;", "image":"https://res.cloudinary.com/dg3b99cgq/image/upload/q_auto/f_auto/v1778081693/4a115fb9-9ea2-4784-b315-43aa64a00d3c.png" ,"correctAnswer": "Burak Yılmaz" },
+        { "level": 2, "points": 2, "type": "standard", "questionText": "Σε ποιόν παίκτη ανήκει αυτό το βιογραφικό;","image":"https://res.cloudinary.com/dg3b99cgq/image/upload/q_auto/f_auto/v1778081721/129f194a-a9d5-4e72-997a-180c11018221.png" ,"correctAnswer": "Borja Mayoral"}
+      ]
+    },
+    
+     {
+      "name": "Guess The Logo",
+      "logo": "🛑",
+      "questions": [  
+        { "level": 1, "points": 2, "type": "standard","questionText": "Σε ποιά ομάδα ανήκει αυτό το Logo;", "image":"https://res.cloudinary.com/dg3b99cgq/image/upload/q_auto/f_auto/v1778082330/IF_Elfsborg_logo.svg_x1ffx3_gejpy0.png" ,"correctAnswer": "IF Elfsborg" ,"answerImage": "https://res.cloudinary.com/dg3b99cgq/image/upload/q_auto/f_auto/v1778082000/IF_Elfsborg_logo.svg_x1ffx3.png"},
+        { "level": 2, "points": 2, "type": "standard", "questionText": "Σε ποιά ομάδα ανήκει αυτό το Logo;","image":"https://res.cloudinary.com/dg3b99cgq/image/upload/q_auto/f_auto/v1778082334/Logo_Jagielloni_Bia%C5%82ystok_i3fnmb_ewnwjx.png" ,"correctAnswer": "Jagiellonia Bialystok", "answerImage": "https://res.cloudinary.com/dg3b99cgq/image/upload/q_auto/f_auto/v1778082011/Logo_Jagielloni_Bia%C5%82ystok_i3fnmb.png"}
+      ]
+    },  
+    {
+    "name": "Club Link",
+      "logo": "🔗",
+      "questions": [
+        { "level": 1, "points": 2, "type": "club_combo", "questionText": "<span style='color: #750E00 ; font-weight: bold;'>West Ham</span> - <span style='color: #001096; font-weight: bold;'>Paris Saint-Germain</span> <br> Βρές έναν παίκτη που αγωνίστηκε και στις δύο παραπάνω ομάδες.", "correctAnswer": "Carlos Soler, Alphonse Areola, Édouard Cissé, Thilo Kehrer, κ.α"},
+        { "level": 2, "points": 2, "type": "club_combo", "questionText": "<span style='color: #DB0000; font-weight: bold;'>AC Milan</span> - <span style='color: #FFE6E6; font-weight: bold;'>Sevilla FC</span> <br> Βρές έναν παίκτη που αγωνίστηκε και στις δύο παραπάνω ομάδες." ,"correctAnswer": "Simon Kjær, Lucas Ocampos, Suso, Carlos Bacca, André Silva, κ.α"}
+
+      ]
+    },
+    {
+      "name": "3-Peat",
+      "logo": "🏆",
+      "questions": [
+        { "level": 1, "points": 1, "type": "three_peat", "questionText": "Βρες 3 ομάδες που εχούν κατακτήσει ΠΑΝΩ απο 5 Champions League/Κύπελλα πρωταθλητριών. (ως το 2026)", "correctAnswers": [["Real Madrid","Real","Madrid"], ["AC Milan", "Milan"], ["Liverpool FC", "Liverpool"],["Bayern Munich","Bayern","bayer"]] },
+        { "level": 2, "points": 1, "type": "three_peat", "questionText": "Βρες τις 3 εθνικές ομάδες που έχουν κατακτήσει ΠΑΝΩ απο 3 Μουντιάλ. (ως και το 2022)", "correctAnswers": [["Brazil","βραζιλια"], ["Germany","Γερμανια"], ["Italy","ιταλια"]] }
+
+      ]
+    },
+
+  {
+      "name": "Multiple Choice",
+      "logo": "🔢",
+      "questions": [
+        { "level": 1, "points": 1, "type": "multiple_choice", "questionText": "Σε ποιά πόλη θα γίνει ο τελικός του Europa League φέτος (2026);", "options": ["Βουδαπέστη", "Λειψία", "Κωνσταντινούπολη", "Όσλο"], "correctIndex": 2 },
+        { "level": 2, "points": 1, "type": "multiple_choice", "questionText": "Ποιά σεζόν πήγε τελευταία φόρα η Άρσεναλ στον τελικό του Champions League; (πριν την φετινή)", "options": ["2005/06", "2006/07", "2007/08", "2008/09"], "correctIndex": 0 }
+      ]
+    }
+    
+    
+  ],
+  "penalties": [
+
+    { 
+      "questionText": "Ποίον πούλησε πιο ακριβά η Ρεάλ Μαδρίτης;", 
+      "options": ["Achraf Hakimi", "Raphaël Varane"], 
+      "correctIndex": 0 
+    },
+     { 
+      "questionText": "Η δεύτερη υπηκοότητα του Marco Asensio είναι η Ολλανδία.", 
+      "options": ["ΣΩΣΤΟ", "ΛΑΘΟΣ"],
+      "correctIndex": 0
+    },
+     { 
+      "questionText": "Ο Neymar έχει περισσότερες ασίστ στην καριέρα του απο τον Cristiano Ronaldo", 
+      "options": ["ΣΩΣΤΟ", "ΛΑΘΟΣ"], 
+      "correctIndex": 1 
+    },
+     { 
+      "questionText": "Ποιός έχει περρισότερα γκόλ στην Premier League;", 
+      "options": ["Steven Gerrard", "Dwight Yorke"], 
+      "correctIndex": 1 
+    },
+    { 
+    "questionText": "Ποια μεταγραφή κόστισε περισσότερα χρήματα;", 
+    "options": ["Enzo Fernández (στην Τσέλσι)", "Jude Bellingham (στη Ρεάλ Μαδρίτης)"], 
+    "correctIndex": 1 
+  },
+   { 
+    "questionText": "Ποιά απο τις παρακάτω ομάδες έχει περισσότερα Europa Leagues/UEFA Cups", 
+    "options": [" Real Madrid", "Man United"], 
+    "correctIndex": 0 
+  },
+  { 
+    "questionText": "Ποιος έχει σημειώσει περισσότερα γκολ στην ιστορία της Premier League;", 
+    "options": ["Sadio Mané", "Didier Drogba"], 
+    "correctIndex": 0 
+  },
+  { 
+    "questionText": "Ποιος έχει τις περισσότερες ασίστ στην ιστορία του Champions League;", 
+    "options": ["Ryan Giggs", "Cristiano Ronaldo"], 
+    "correctIndex": 1 
+  },
+  { 
+    "questionText": "Πόσα πρωταθλήματα έχει ο Ολυμπιακός;", 
+    "options": ["38", "48"], 
+    "correctIndex": 1 
+  },
+
+    
+    { 
+    "questionText": "Ποιος από τους δύο έχει δεχτεί περισσότερες κόκκινες κάρτες στην Premier League;", 
+    "options": ["Patrick Vieira", "Roy Keane"], 
+    "correctIndex": 0 
+  },
+  
+  { 
+    "questionText": "Ποιά ομάδα έχει περισσότερα πρωταθλήματα;", 
+    "options": ["ARIS", "PAOK"], 
+    "correctIndex": 1 
+  },
+  
+
+    { 
+    "questionText": "Ποια ομάδα έχει τις περισσότερες κατακτήσεις FA CUP;", 
+    "options": ["Manchester United", "Liverpool"], 
+    "correctIndex": 0 
+  },
+{ 
+    "questionText": "Ποια ομάδα έχει τις περισσότερες κατακτήσεις UEFA Super Cup;", 
+    "options": ["Liverpool", "Barcelona"], 
+    "correctIndex": 1 
+  },
+{ 
+    "questionText": "Ποιος παίχτης έχει περισσότερες assists στο UEFA Champions League;", 
+    "options": ["Kevin De Bruyne", "Vinicius Jr"], 
+    "correctIndex": 1 
+  },
+{ 
+    "questionText": "Ποιος παίχτης έχει τα περισσότερα γκόλ στο UEFA Europa League;", 
+    "options": ["Henrik Larsson", "Rademel Falcao"], 
+    "correctIndex": 0 
+  },
+{ 
+    "questionText": "Ποια ομάδα έχει περισσότερες κατακτήσεις Ligue 1;", 
+    "options": ["AS Monaco", "Olympique Marseille"], 
+    "correctIndex": 1
+  },
+
+  { 
+      "questionText": "Ποιός έχει παραπάνω goal στο Champions League;", 
+      "options": ["Lamine Yamal", "Ferran Torres"], 
+      "correctIndex": 1 
+    },
+    { 
+      "questionText": "Η Μπαρτσελόνα έχει 28 Πρωταθλήματα Ισπανίας", 
+      "options": ["ΣΩΣΤΟ", "ΛΑΘΟΣ"], 
+      "correctIndex": 0 
+    },
+     { 
+      "questionText": "Ποιος είναι μεγαλύτερος σε ηλικία;", 
+      "options": ["Γιούργκεν Κλοπ", "Ζοσέ Μουρίνιο"], 
+      "correctIndex": 1 
+    },
+   
+    
+    
+    { 
+      "questionText": "Τι ποσό έδωσε η Άρσεναλ για να αποκτήσει τον Martín Zubimendi", 
+      "options": ["70m € ", "75m € "], 
+      "correctIndex": 0 
+    },
+     { 
+      "questionText": "Ο Lamine Yamal είναι ο 2ος νεότερος που έχει αγωνιστεί στην LaLiga;", 
+      "options": ["ΝΑΙ", "ΟΧΙ"],
+      "correctIndex": 1
+     },
+    { 
+      "questionText": "Ο Sergio Ramos έχει κατακτήσει 3 Champions League", 
+      "options": ["ΣΩΣΤΟ", "ΛΑΘΟΣ"], 
+      "correctIndex": 1 
+    },
+    {
+    "questionText": "Ποιος είναι ο νεότερος σκόρερ στην ιστορία του Champions League;",
+    "options": ["Lamine Yamal", "Ansu Fati"],
+    "correctIndex": 1
+  },
+    { 
+    "questionText": "Ποιός απο τους παρακάτω έχει περισσότερες συμμετοχές ως συμπαίκτης του Thomas Muller;", 
+    "options": ["Lahm", "Kimmich"], 
+    "correctIndex": 1 
+  },
+  { 
+    "questionText": "Ποιός απο τους παρακάτω έχει περισσότερες συμμετοχές ως συμπαίκτης του Luka Modric;", 
+    "options": ["Toni Kroos", "Karim Benzema"], 
+    "correctIndex": 1 
+  },
+  { 
+    "questionText": "Ποια είναι η μοναδική τούρκικη ομάδα που έχει κατακτήσει το Κύπελλο ΟΥΕΦΑ/Europa League;", 
+    "options": ["Galatasaray ", "Fenerbahce"], 
+    "correctIndex": 0 
+  },
+  { 
+    "questionText": "Ποια ομάδα έχει τις περισσότερες κατακτήσεις Community Shield;", 
+    "options": ["Arsenal", "Man United"], 
+    "correctIndex": 1 
+  },
+  
+  { 
+      "questionText": "Ποιά μεταγραφή ήταν πιο ακριβή;", 
+      "options": ["Darwin Núñez->Liverpool", "Martín Zubimendi->Arsenal"], 
+      "correctIndex": 0 
+    },
+
+    
+ 
+  {
+    "questionText": "Ποια Εθνική ομάδα έχει χάσει τους περισσότερους τελικούς Μουντιάλ;",
+    "options": ["Netherlands", "Germany"],
+    "correctIndex": 1
+  },
+  
+ { 
+    "questionText": "Η Λάρισα (ΑΕΛ) έχει 2 πρωταθλήματα Ελλάδος", 
+    "options": ["ΣΩΣΤΟ", "ΛΑΘΟΣ"], 
+    "correctIndex": 1 
+  },
+  
+ { 
+    "questionText": "Ποιός εκτέλεσε το κόρνερ στο γκόλ της Εθνικής στον τελικό του Euro 2004;", 
+    "options": ["Basinas", "Giannakopoulos"], 
+    "correctIndex": 0 
+  },
+  
+ { 
+    "questionText": "Ποιός έχει περισσότερες συμμετοχές με την φανέλα της Εθνικής Ελλάδος;", 
+    "options": ["Katsouranis", "Torosidis"], 
+    "correctIndex": 0 
+  },
+
+ { 
+    "questionText": "Ποιά ομάδα έχει περισσότερα πρωταθλήματα Αγγλίας;", 
+    "options": ["Chelsea", "Arsenal"], 
+    "correctIndex": 1 
+  },
+   { 
+    "questionText": "Ποιος είναι ο πρώτος σκόρερ στην ιστορία της Serie A;", 
+    "options": ["Silvio Piola", "Francesco Totti"], 
+    "correctIndex": 0 
+  },
+  
+  
+  {
+    "questionText": "Ποιος προπονητής έχει κοουτσάρει τα περισσότερα ματς στην ιστορία του Champions League;",
+    "options": ["Carlo Ancelotti", "Sir Alex Ferguson"],
+    "correctIndex": 0
+  },
+ 
+   
+    { 
+    "questionText": "Ποια είναι η ακριβότερη πώληση στην ιστορία του Άγιαξ;", 
+    "options": ["Antony", "Frenkie de Jong"], 
+    "correctIndex": 0 
+  },
+  { 
+    "questionText": "Ποια Εθνική ομάδα έχει τις περισσότερες κατακτήσεις Copa America (μέχρι το 2026);", 
+    "options": ["Uruguay", "Argentina"], 
+    "correctIndex": 1 
+  },
+  { 
+    "questionText": "Ποιος τερματοφύλακας έχει τα περισσότερα Clean Sheets (μηδέν παθητικό) στην ιστορία της Premier League;", 
+    "options": ["Petr Cech", "David James"], 
+    "correctIndex": 0 
+  },
+  { 
+    "questionText": "Ποια ομάδα έχει χάσει τους περισσότερους τελικούς Champions League στην ιστορία;", 
+    "options": ["Juventus", "Bayern Munich"], 
+    "correctIndex": 0 
+  },
+ 
+   { 
+    "questionText": "Ποιος απο τους 2 προπονητές έχει κατακτήσει περισσότερες φορές το Champions League;", 
+    "options": [" Sir Alex Ferguson", "Bob Paisley"], 
+    "correctIndex": 1 
+  },
+    { 
+      "questionText": "Ποιός έχει περρισότερα γκόλ στην Premier League;", 
+      "options": ["Robin van Persie", "Michael Owen"], 
+      "correctIndex": 1 
+    },
+    { 
+      "questionText": "Ποιός έχει περρισότερες ασίστ στην Premier League;", 
+      "options": ["Steven Gerrard", "David Silva"], 
+      "correctIndex": 1 
+    },
+    { 
+      "questionText": "Ποιός έχει περρισότερες συμμετοχές στην Premier League;", 
+      "options": ["James Milner", "Ryan Giggs"], 
+      "correctIndex": 0 
+    },
+       
+  {
+    "questionText": "Ποιανού παίκτη η μεταγραφή έσπασε πρώτη το φράγμα των 100 εκατομμυρίων ευρώ στην ιστορία του ποδοσφαίρου;",
+    "options": ["Cristiano Ronaldo", "Gareth Bale"],
+    "correctIndex": 1
+  },
+     
+    { 
+      "questionText": "Ποιός έχει περισσότερες συμμετοχές με την φανέλα της Εθνικής Ελλάδος;", 
+      "options": ["Άγγελος Χαριστέας", "Αντώνης Νικοπολίδης"], 
+      "correctIndex": 1 
+    },
+     { 
+    "questionText": "Ποιός είχε περισσότερα γκόλ στο Champions League την περσινή σεζον (24/25);", 
+    "options": ["Antoine Griezmann", "Vaggelis Pavlidis"], 
+    "correctIndex": 1 
+  },
+   { 
+    "questionText": "Ποιά ομάδα έχει περισσότερα πρωταθλήματα Γερμανίας;", 
+    "options": ["Borussia Dortmund", "FC Nuremberg"], 
+    "correctIndex": 1 
+  },
+   
+     { 
+      "questionText": "Ποιός έχει περρισότερες συμμετοχές στο Champions League;", 
+      "options": ["Robert Lewandowski", "Karim Benzema"], 
+      "correctIndex": 1 
+    },
+    
+    { 
+      "questionText": "Ποιά μεταγραφή του Neymar ήταν πιο ακριβή;", 
+      "options": ["Σάντος->Μπαρτσελόνα", "PSG->Αλ Χιλάλ"], 
+      "correctIndex": 1 
+    },
+    { 
+      "questionText": "Ποιός έχει περρισότερα γκόλ στο Champions League;", 
+      "options": ["Kylian Mbappé", "Raul"], 
+      "correctIndex": 1 
+    },
+
+     
+    { 
+      "questionText": "Ποιά είναι η δεύτερη υπηκοότητα του Jeremie Frimpong;", 
+      "options": ["Σουρινάμ", "Γκάνα"], 
+      "correctIndex": 1 
+    },  { 
+      "questionText": "Πόσα Uefa Super Cup έχει η Ρεάλ Μαδρίτης;", 
+      "options": ["6", "8"], 
+      "correctIndex": 0 
+    },
+     { 
+      "questionText": "Ποιός έχει παραπάνω goal με την φανέλα της Ρεάλ Μαδρίτης;", 
+      "options": [	"Vinicius Junior", "Gonzalo Higuaín"], 
+      "correctIndex": 1 
+    },
+    { 
+      "questionText": "Ποίος έχει παραπάνω εμφανίσεις με την φάνελα της Ρεάλ Μαδρίτης", 
+      "options": ["Roberto Carlos", "Marcelo"], 
+      "correctIndex": 1 
+    },
+    {
+    "questionText": "Ποιος από τους δύο έχει δεχτεί περισσότερες κόκκινες κάρτες στην καριέρα του;",
+    "options": ["Sergio Ramos", "Pepe"],
+    "correctIndex": 0
+  }
+  ]
+}

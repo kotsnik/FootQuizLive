@@ -222,17 +222,7 @@
         });
         
         // Mobile Menu Scripts
-        const menuBtn = document.getElementById('menu-btn');
-        const closeBtn = document.getElementById('close-menu-btn');
-        const overlay = document.getElementById('menu-overlay');
-        const sideMenu = document.getElementById('side-menu');
         
-        function openMenu() { sideMenu.classList.remove('-translate-x-full'); overlay.classList.remove('hidden'); }
-        function closeMenu() { sideMenu.classList.add('-translate-x-full'); overlay.classList.add('hidden'); }
-        
-        menuBtn?.addEventListener('click', openMenu);
-        closeBtn?.addEventListener('click', closeMenu);
-        overlay?.addEventListener('click', closeMenu);
     </script>
     <script src="sound.js"></script>
     <script src="global.js"></script>

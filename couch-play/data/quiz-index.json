@@ -1,4 +1,7 @@
 [   
+    {"file":"data/europa-conf.json", "title":"⚽Europa/Conference Special","theme":"orange"},    
+    {"file":"data/quiz-10.json", "title":"⚽Quiz #10"},    
+    {"file":"data/mini-quiz-01.json", "title":"⏱️Mini Quiz #1"},
     {"file":"data/quiz-09.json", "title":"⚽Quiz #9"},
     {"file":"data/quiz-08.json", "title":"⚽Quiz #8"},
     {"file":"data/quiz-07.json", "title":"⚽Quiz #7"},

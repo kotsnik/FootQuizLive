@@ -28,15 +28,7 @@
         
       ]
     },
-    {
-      "name": "Career Path",
-      "logo": "🛫",
-      "questions": [
-        { "level": 1, "points": 2, "type": "standard","questionText": "Σε ποιόν παίκτη ανήκει αυτό το βιογραφικό;", "image":"https://res.cloudinary.com/dg3b99cgq/image/upload/q_auto/f_auto/v1776265285/coentrao_ch1osu.png" ,"correctAnswer": "Fábio Coentrão" },
-        { "level": 2, "points": 2, "type": "standard", "questionText": "Σε ποιόν παίκτη ανήκει αυτό το βιογραφικό;","image":"https://res.cloudinary.com/dg3b99cgq/image/upload/q_auto/f_auto/v1776264956/rise_p1d5b3.png" ,"correctAnswer": "John Arne Riise"}
-      ]
-    },
- 
+   
      {
     "name": "Club Link",
       "logo": "🔗",
