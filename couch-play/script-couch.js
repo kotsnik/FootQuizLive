@@ -95,15 +95,19 @@ async function initGame() {
     document.getElementById('penalty-board').classList.add('hidden');
 
     try {
-        const response = await fetch(selectedQuizFile + '?v=' + new Date().getTime());                
-        if (!response.ok) throw new Error("File not found");
+        // ANTI-CHEAT URL: Ζητάμε τα δεδομένα από τη βάση
+        const response = await fetch('http://localhost:5000/api/quiz/' + selectedQuizFile); 
+                       
+        if (!response.ok) throw new Error("Δεν βρέθηκε το επεισόδιο στη βάση");
+        
         quizData = await response.json();
         document.getElementById('quiz-main-title').innerText = quizData.quizTitle;
         buildTable(); 
         updateTurnUI(); 
         goToPage('page-game');
     } catch (error) { 
-        alert(`Σφάλμα φόρτωσης ${selectedQuizFile}`); 
+        console.error(error);
+        alert(`Σφάλμα φόρτωσης επεισοδίου από το server!`); 
         goToPage('page-select'); 
     }
 }
@@ -139,10 +143,31 @@ function buildTable() {
     });
 }
 
-function openQ(btn, catName, lvl) {
+// 🔒 Η ΝΕΑ ΣΥΝΑΡΤΗΣΗ ΓΙΑ ΤΟ ANTI-CHEAT (Τραβάει τις απαντήσεις κρυφά στο κλικ)
+async function openQ(btn, catName, lvl) {
     clickedButton = btn; 
     currentQuestion = quizData.categories.find(c => c.name === catName).questions.find(q => q.level === lvl);
     
+    try {
+        const response = await fetch('http://localhost:5000/api/quiz/validate', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ questionId: currentQuestion.id, playerAnswer: "INIT" })
+        });
+        const data = await response.json();
+        
+        // "Κουμπώνουμε" τις απαντήσεις πάνω στην ερώτηση ΜΟΝΟ τώρα που άνοιξε!
+        currentQuestion.correctAnswers = data.correctAnswers || [];
+        currentQuestion.correctAnswer = currentQuestion.correctAnswers[0] || "";
+        currentQuestion.answerImage = data.answerImage;
+        
+        if (currentQuestion.type === 'multiple_choice' && currentQuestion.options) {
+            currentQuestion.correctIndex = currentQuestion.options.findIndex(opt => opt === currentQuestion.correctAnswer);
+        }
+    } catch (e) {
+        console.error("Σφάλμα Anti-Cheat:", e);
+    }
+
     document.getElementById('modal-category').innerText = `${catName} - ${currentQuestion.points} ΠΟΝΤΟΙ`;
     document.getElementById('modal-question-text').innerHTML = currentQuestion.questionText;
     document.getElementById('modal-cancel-btn').classList.remove('hidden'); 
@@ -191,15 +216,14 @@ function openQ(btn, catName, lvl) {
         document.getElementById('clubcombo-warning-modal').classList.replace('hidden', 'flex');            
     }
     else if (currentQuestion.type === 'three_peat') { 
-    resetThreePeat(); 
-    document.getElementById('type-three-peat').classList.replace('hidden', 'flex'); 
+        resetThreePeat(); 
+        document.getElementById('type-three-peat').classList.replace('hidden', 'flex'); 
     }
     else { 
         document.getElementById('answer-input').value = ""; 
         document.getElementById('correct-answer-text').innerText = currentQuestion.correctAnswer; 
         document.getElementById('type-standard').classList.replace('hidden', 'flex'); 
     }
-    
     
     document.getElementById('question-modal').classList.replace('hidden', 'flex');
 }
@@ -291,7 +315,11 @@ function guessTop5() {
     
     let foundIndex = -1;
     for(let i=0; i<currentQuestion.correctAnswers.length; i++) { 
-        if(!top5Found[i] && currentQuestion.correctAnswers[i].some(ans => ans.toLowerCase() === guess)) { 
+        let isMatch = Array.isArray(currentQuestion.correctAnswers[i]) 
+            ? currentQuestion.correctAnswers[i].some(ans => ans.toLowerCase() === guess)
+            : currentQuestion.correctAnswers[i].toLowerCase() === guess;
+
+        if(!top5Found[i] && isMatch) { 
             foundIndex = i; 
             break; 
         } 
@@ -303,7 +331,8 @@ function guessTop5() {
         document.getElementById('top5-found-text').innerText = `Βρέθηκαν: ${top5CorrectCount}/5`;
         
         let slot = document.querySelector(`#slot-${foundIndex} span`); 
-        slot.innerText = currentQuestion.correctAnswers[foundIndex][0]; 
+        let displayName = Array.isArray(currentQuestion.correctAnswers[foundIndex]) ? currentQuestion.correctAnswers[foundIndex][0] : currentQuestion.correctAnswers[foundIndex];
+        slot.innerText = displayName; 
         slot.classList.remove('hidden', 'text-white', 'text-rose-400'); 
         slot.classList.add('text-emerald-400');
         
@@ -336,7 +365,8 @@ function endGameTop5() {
     for(let i=0; i<5; i++) { 
         if(!top5Found[i]) { 
             let slot = document.querySelector(`#slot-${i} span`); 
-            slot.innerText = currentQuestion.correctAnswers[i][0]; 
+            let displayName = Array.isArray(currentQuestion.correctAnswers[i]) ? currentQuestion.correctAnswers[i][0] : currentQuestion.correctAnswers[i];
+            slot.innerText = displayName; 
             slot.classList.remove('hidden', 'text-white', 'text-emerald-400'); 
             slot.classList.add('text-rose-400'); 
         } 
@@ -347,6 +377,13 @@ function takePenalty() {
     document.getElementById('modal-image-container').classList.replace('flex', 'hidden');
     document.getElementById('modal-image-container').classList.add('hidden'); 
     document.getElementById('modal-image').src = '';
+
+    if (!quizData.penalties || quizData.penalties.length === 0) {
+        quizData.penalties = [
+            { questionText: "Ποιος παίκτης έχει τα περισσότερα Μουντιάλ;", options: ["Πελέ", "Μαραντόνα"], correctIndex: 0 },
+            { questionText: "Ποια ομάδα έχει τα περισσότερα πρωταθλήματα Αγγλίας;", options: ["Μάντσεστερ Γ.", "Λίβερπουλ"], correctIndex: 0 }
+        ];
+    }
 
     currentQuestion = quizData.penalties[penaltyIndex % quizData.penalties.length];
     document.getElementById('modal-cancel-btn').classList.add('hidden'); 
@@ -383,7 +420,7 @@ function endTurn() {
         players[currentTurn].x2Used = true;
         isX2Active = false;
     }
-
+    document.getElementById('btn-x2').classList.remove('btn-x2-active');
     document.getElementById('question-modal').classList.replace('flex', 'hidden');
     
     if (!isPenaltyMode) {
@@ -420,12 +457,10 @@ function showWinner(name, finalScoreText) {
     
     goToPage('page-winner');
 
-    // Το χρονόμετρο για το Pop-up δωρεάς!
     setTimeout(() => {
         const modal = document.getElementById('donate-modal');
         const modalContent = document.getElementById('donate-modal-content');
         
-        // Το δίχτυ ασφαλείας μας! Αν υπάρχει το HTML, το ανοίγει. Αν όχι, δεν κρασάρει!
         if (modal && modalContent) {
             modal.classList.replace('hidden', 'flex');
             setTimeout(() => {
@@ -523,18 +558,17 @@ function closeDonateModal() {
         }, 300);
     }
 }
+
 function resetThreePeat() {
     tpFoundCount = 0;
     tpFoundList = [];
     document.getElementById('tp-input').value = "";
     document.getElementById('tp-input-area').classList.remove('hidden');
     document.getElementById('tp-continue-btn').classList.add('hidden');
-    document.getElementById('tp-game-over').classList.replace('flex', 'hidden'); // Κρύβουμε το Game Over
+    document.getElementById('tp-game-over').classList.replace('flex', 'hidden'); 
 
     document.getElementById('threepeat-warning-modal').classList.remove('hidden');
     document.getElementById('modal-question-text').innerHTML = currentQuestion.questionText; 
-
-
 
     for(let i=0; i<3; i++) {
         let slot = document.getElementById(`tp-slot-${i}`);
@@ -543,23 +577,21 @@ function resetThreePeat() {
         slot.classList.replace('border-yellow-400', 'border-emerald-500');
     }
 }
+
 function guessThreePeat() {
     let guess = document.getElementById('tp-input').value.trim().toLowerCase();
     document.getElementById('tp-input').value = "";
     if (guess === "") return;
 
-    // (Αφαιρέσαμε το κρύψιμο του κουμπιού από εδώ)
-
     let matchedArray = currentQuestion.correctAnswers.find(arr => 
-        arr.some(variation => variation.toLowerCase() === guess)
+        Array.isArray(arr) ? arr.some(v => v.toLowerCase() === guess) : arr.toLowerCase() === guess
     );
 
     if (matchedArray) {
-        let primaryName = matchedArray[0]; 
+        let primaryName = Array.isArray(matchedArray) ? matchedArray[0] : matchedArray; 
         let isAlreadyFound = tpFoundList.includes(primaryName);
 
         if (!isAlreadyFound) {
-            // --- ΣΩΣΤΗ ΑΠΑΝΤΗΣΗ ---
             tpFoundList.push(primaryName);
             
             let slot = document.getElementById(`tp-slot-${tpFoundCount}`);
@@ -573,9 +605,7 @@ function guessThreePeat() {
             if (localStorage.getItem("footQuiz_muted") !== "true") sfxCorrect.play().catch(e=>console.log(e));
 
             if (tpFoundCount === 3) {
-                // ΝΕΟ: Εδώ κρύβουμε το "Άκυρο" (Εφόσον βρήκε και τα 3, τελείωσε η ερώτηση)
                 document.getElementById('modal-cancel-btn').classList.add('hidden');
-                
                 updateScore(currentQuestion.points);
                 document.getElementById('tp-input-area').classList.add('hidden');
                 document.getElementById('tp-continue-btn').classList.remove('hidden');
@@ -593,13 +623,11 @@ function triggerThreePeatError() {
     sfxWrong.currentTime = 0;
     if (localStorage.getItem("footQuiz_muted") !== "true") sfxWrong.play().catch(e=>console.log(e));
     
-    // ΝΕΟ: Εδώ κρύβουμε το "Άκυρο" (Έκανε λάθος, άρα τελείωσε η ερώτηση και πρέπει να πατήσει υποχρεωτικά 'Τέλος Γύρου')
     document.getElementById('modal-cancel-btn').classList.add('hidden');
-    
     document.getElementById('tp-input-area').classList.add('hidden');
     
     let missedAnswers = currentQuestion.correctAnswers
-        .map(arr => arr[0]) 
+        .map(arr => Array.isArray(arr) ? arr[0] : arr) 
         .filter(primaryName => !tpFoundList.includes(primaryName)); 
     
     let missedHtml = missedAnswers.map(ans => `<span class="bg-gray-800 text-rose-400 px-3 py-1 rounded border border-rose-500/50 font-bold">${ans}</span>`).join('');
@@ -610,6 +638,5 @@ function triggerThreePeatError() {
 
 window.closeThreePeatWarning = function() {
     document.getElementById('threepeat-warning-modal').classList.add('hidden');
-    // Κάνει αυτόματα κλικ μέσα στο κουτάκι για να γράψει κατευθείαν
     document.getElementById('tp-input').focus(); 
-};
+};  

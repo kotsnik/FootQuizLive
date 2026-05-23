@@ -1,22 +1,8 @@
-[   
-    {"file":"data/quiz-11.json", "title":"⚽Quiz #11"},    
-    {"file":"data/europa-conf.json", "title":"⚽Europa/Conference Special","theme":"orange"},    
-    {"file":"data/quiz-10.json", "title":"⚽Quiz #10"},    
-    {"file":"data/mini-quiz-01.json", "title":"⏱️Mini Quiz #1"},
-    {"file":"data/quiz-09.json", "title":"⚽Quiz #9"},
-    {"file":"data/quiz-08.json", "title":"⚽Quiz #8"},
-    {"file":"data/quiz-07.json", "title":"⚽Quiz #7"},
-    {"file":"data/logo-quiz1.json", "title":"🛑Logo Quiz #1"},
-    {"file":"data/quiz-06.json", "title":"⚽Quiz #6"},
-    {"file": "data/sl-quiz.json", "title":"🔵Greek Football Quiz⚪", "theme":"blue","logo":"images/themed-quiz-logos/greece.png"},
-    {"file":"data/quiz-05.json", "title":"⚽Quiz #5"},
-    {"file":"data/quiz-04.json", "title":"⚽Quiz #4"},
-    {"file": "data/real-quiz.json", "title":"⚪Real Madrid Special⚪", "theme":"white","logo":"images/themed-quiz-logos/real-logo.webp"},
-    {"file":"data/quiz-03.json", "title":"⚽Quiz #3"},
-    {"file": "data/barca-quiz.json", "title":"🔵Barcelona FC Special🔴", "theme":"red","logo":"images/themed-quiz-logos/Barcelona-Logo.png"},
-    {"file": "data/premierquiz.json", "title":"Premier League Quiz", "theme":"blue","logo":"images/themed-quiz-logos/pl-logo.png"},
-    {"file":"data/quiz-02.json", "title":"⚽Quiz #2"},
-    {"file": "data/quiz-02-lfc.json", "title": "🔴Liverpool FC Special🔴", "theme":"red","logo":"images/themed-quiz-logos/lfc-logo.png"},
-    { "file": "data/test1.json", "title": "⚽Quiz #1: Ντεμπούτο"}
- 
+[
+  {
+    "file": "vol-1",
+    "title": "COUCH PLAY VOL. 1",
+    "theme": "gold",
+    "logo": ""
+  }
 ]
