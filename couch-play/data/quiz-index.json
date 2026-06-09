@@ -1,4 +1,5 @@
 [   
+    {"file": "data/quiz-wc.json", "title":"🏆World Cup Quiz #1", "theme":"blue"},   
     {"file":"data/quiz-12.json", "title":"⚽Quiz #12"},    
     {"file":"data/quiz-11.json", "title":"⚽Quiz #11"},    
     {"file":"data/europa-conf.json", "title":"⚽Europa/Conference Special","theme":"orange"},    
