@@ -790,14 +790,27 @@ app.delete('/api/admin/dictionary/delete/:id', authenticateAdmin, async (req, re
         res.status(500).json({ error: "Σφάλμα κατά τη διαγραφή." });
     }
 });
-// 1. Δίνει πρόσβαση σε όλα τα αρχεία του κεντρικού φακέλου (css, js κλπ)
+// ==========================================
+// STATIC FILES & SPA ROUTING
+// ==========================================
+
+// 1. Σερβίρουμε τα στατικά αρχεία από τον root φάκελο (όπου είναι το index.html και το style.css)
+// Το __dirname είναι το /backend, οπότε το '..' πάει στον φάκελο που είναι και το admin.html
 app.use(express.static(path.join(__dirname, '..')));
 
-// 2. Καρφωτό route για το Admin Panel!
+// 2. Αν ο χρήστης ζητήσει το admin.html, στείλ' το
 app.get('/admin.html', (req, res) => {
     res.sendFile(path.join(__dirname, '../admin.html'));
 });
-// Εκκίνηση Server (ΠΡΕΠΕΙ ΠΑΝΤΑ ΝΑ ΕΙΝΑΙ ΤΕΡΜΑ ΚΑΤΩ)
+
+// 3. (Προαιρετικό) Αν είναι SPA (Single Page Application) και θέλεις το site να μην "σκάει" με refresh:
+// Αντεγράφησε αυτή τη γραμμή στο τέλος, πριν το app.listen, 
+// ώστε κάθε άγνωστο route να πηγαίνει στο index.html
+app.get('*', (req, res) => {
+    res.sendFile(path.join(__dirname, '../index.html'));
+});
+
+// Εκκίνηση Server
 app.listen(PORT, () => {
-  console.log(`🚀 Server running on http://localhost:${PORT}`);
+  console.log(`🚀 Server running on port ${PORT}`);
 });
