@@ -1,4 +1,5 @@
 const express = require('express');
+const path = require('path');
 const cors = require('cors');
 const { PrismaClient } = require('./generated/prisma');
 const jwt = require('jsonwebtoken');
@@ -789,8 +790,13 @@ app.delete('/api/admin/dictionary/delete/:id', authenticateAdmin, async (req, re
         res.status(500).json({ error: "Σφάλμα κατά τη διαγραφή." });
     }
 });
+// 1. Δίνει πρόσβαση σε όλα τα αρχεία του κεντρικού φακέλου (css, js κλπ)
+app.use(express.static(path.join(__dirname, '..')));
 
-
+// 2. Καρφωτό route για το Admin Panel!
+app.get('/admin.html', (req, res) => {
+    res.sendFile(path.join(__dirname, '../admin.html'));
+});
 // Εκκίνηση Server (ΠΡΕΠΕΙ ΠΑΝΤΑ ΝΑ ΕΙΝΑΙ ΤΕΡΜΑ ΚΑΤΩ)
 app.listen(PORT, () => {
   console.log(`🚀 Server running on http://localhost:${PORT}`);

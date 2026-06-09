@@ -1,7 +1,7 @@
 // ==========================================
 // 🔐 AUTH HELPERS
 // ==========================================
-const API = 'http://localhost:5000';
+const API = '';
 const getToken  = () => localStorage.getItem('adminToken');
 const getRole   = () => localStorage.getItem('adminRole');
 const getAdminUsername = () => localStorage.getItem('adminUsername');
@@ -795,7 +795,7 @@ function setupSingleAdminAutocomplete(index) {
         clearTimeout(adminAutocompleteTimeout);
         adminAutocompleteTimeout = setTimeout(async () => {
             try {
-                const response = await fetch(`http://localhost:5000/api/dictionary/search?q=${val}&type=${typeSelect}`);
+                const response = await fetch(`${API}/api/dictionary/search?q=${val}&type=${typeSelect}`);
                 const suggestions = await response.json();
                 
                 closeAdminAllLists();
@@ -1058,7 +1058,7 @@ async function searchDictionaryCMS() {
     clearTimeout(cmsSearchTimeout);
     cmsSearchTimeout = setTimeout(async () => {
         try {
-            const res = await fetch(`http://localhost:5000/api/dictionary/search?q=${input}&type=all`);
+            const res = await fetch(`${API}/api/dictionary/search?q=${input}&type=all`);
             const data = await res.json();
             
             resultsContainer.innerHTML = "";
