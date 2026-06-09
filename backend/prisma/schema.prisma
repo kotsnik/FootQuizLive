@@ -8,12 +8,27 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
-model FootballEntity {
-  id   Int    @id @default(autoincrement())
-  name String
-  type String // 'player', 'team', 'stadium', 'manager', 'year', 'country'
+// 🔥 Ο ΝΕΟΣ ΠΙΝΑΚΑΣ ΓΙΑ ΤΑ ΚΟΥΙΖ (ΤΙΤΛΟΙ, ΧΡΩΜΑΤΑ ΚΑΙ ΕΙΚΟΝΙΔΙΑ)
+model Quiz {
+  id          Int      @id @default(autoincrement())
+  slug        String   @unique
+  title       String?
+  category    String   @default("classic") // 'classic', 'thematic', 'mini', 'logo'
+  color       String   @default("emerald") // 'emerald', 'blue', 'purple', 'amber', 'rose', 'white'
+  icon        String?                      // Emoji (π.χ. 🇬🇷) ή URL λογοτύπου
+  releaseDate  String?
+  isPublished Boolean  @default(false)     // Draft ή Published
+  createdAt   DateTime @default(now())
+}
 
-  @@index([name]) // Για αστραπιαία suggestions στο input καθώς πληκτρολογεί ο χρήστης
+model FootballEntity {
+  id          Int      @id @default(autoincrement())
+  name        String
+  type        String   // 'player', 'team', κλπ.
+  aliases     String[] 
+  position    String?  // 🔥 Προσθήκη για τη θέση (π.χ. ST, CM)
+  birthDate   String?  // 🔥 Προσθήκη για την ημερομηνία γέννησης
+  isPopular   Boolean  @default(false) // ⭐ Εμφανίζεται πρώτο στην αναζήτηση
 }
 
 model Question {
@@ -29,6 +44,8 @@ model Question {
   // ΑΠΑΝΤΗΣΕΙΣ (Καλύπτει IDs Λεξικού, Top 5 λίστες και Pools για 3-peat streak)
   correctAnswers     Int[]    // Για IDs από το FootballEntity (π.χ. [14] ή [1,2,3,4,5] ή λίστα με 10 έγκυρα IDs για το 3-peat)
   customAnswers      String[] // Για απαντήσεις κειμένου που δεν είναι στο λεξικό (π.χ. σκορ ["2-1"], ή ["Higher"])
+  alternativeAnswers String[] // Εναλλακτικές αποδεκτές απαντήσεις (δεν εμφανίζονται στην αποκάλυψη)
+  answerExtras       String[] // Προαιρετικό συνοδευτικό κείμενο ανά απάντηση (π.χ. "91 goals") — εμφανίζεται ΜΟΝΟ στην αποκάλυψη
   
   // ΕΠΙΛΟΓΕΣ ΚΑΙ HINTS
   options            String[] // Για κουμπιά σε Multiple Choice, 50-50, Higher/Lower (π.χ. ["2-1", "3-1", "1-1"])
@@ -42,4 +59,20 @@ model Question {
   quizSlug      String?  // π.χ. "quiz-vol-1"
   boardCategory String?  // π.χ. "ΙΣΤΟΡΙΑ"
   points        Int?     // 1, 2 ή 3
+}
+
+model Penalty {
+  id           Int      @id @default(autoincrement())
+  questionText String
+  optionA      String
+  optionB      String
+  correctIndex Int      // 0 σημαίνει ότι το σωστό είναι το optionA, 1 σημαίνει το optionB
+}
+// AUTH: Χρήστες Admin Panel
+model AdminUser {
+  id        String   @id @default(uuid())
+  username  String   @unique
+  password  String
+  role      String   @default("EDITOR") // 'SUPERADMIN' | 'EDITOR'
+  createdAt DateTime @default(now())
 }

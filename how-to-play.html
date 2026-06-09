@@ -4,228 +4,740 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Πώς να Παίξετε - FootQuiz</title>
-    <link rel="icon" type="image/png" href="global-images/logo.png"> 
+    <link rel="icon" type="image/png" href="global-images/logo.png">
     <meta name="google-adsense-account" content="ca-pub-7405954812447460">
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7405954812447460" crossorigin="anonymous"></script>
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
-    
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
     <style>
+        /* ══════════════════════════════════════════
+           GLOBAL DESIGN SYSTEM
+        ══════════════════════════════════════════ */
+        :root {
+            --navy-950: #0a1931;
+            --navy-900: #0c1e38;
+            --navy-800: #0f2444;
+            --navy-700: #132d54;
+            --navy-600: #183665;
+            --emerald:  #10b981;
+            --gold:     #f59e0b;
+        }
+
+        *, *::before, *::after { box-sizing: border-box; }
+
         body {
-            background-color: #050B14;
-            background-image: 
-                radial-gradient(circle at 10% 20%, rgba(0, 255, 135, 0.05), transparent 30%),
-                radial-gradient(circle at 90% 80%, rgba(0, 163, 255, 0.05), transparent 30%);
-            background-attachment: fixed;
-            color: #f8fafc;
-            font-family: 'DM Sans', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-family: 'DM Sans', sans-serif;
+            background-color: var(--navy-950);
+            background-image: none !important;
+            color: #fff;
+            overflow-x: hidden;
         }
-        .glass-panel {
-            background: rgba(13, 27, 42, 0.65);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
+
+        /* Grid texture */
+        body::before {
+            content: '';
+            position: fixed; inset: 0;
+            background-image:
+                linear-gradient(rgba(16,185,129,.035) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(16,185,129,.035) 1px, transparent 1px);
+            background-size: 48px 48px;
+            pointer-events: none; z-index: 0;
         }
+
+        .font-display { font-family: 'Bebas Neue', sans-serif; }
+
+        /* ── BLOBS ── */
+        .blob {
+            position: fixed; border-radius: 50%;
+            filter: blur(130px); pointer-events: none; z-index: 0;
+        }
+        .blob-1 {
+            width: 580px; height: 580px;
+            background: radial-gradient(circle, rgba(16,185,129,.10) 0%, transparent 70%);
+            top: -150px; left: -150px;
+        }
+        .blob-2 {
+            width: 500px; height: 500px;
+            background: radial-gradient(circle, rgba(245,158,11,.07) 0%, transparent 70%);
+            bottom: -100px; right: -100px;
+        }
+        .blob-3 {
+            width: 380px; height: 380px;
+            background: radial-gradient(circle, rgba(59,130,246,.06) 0%, transparent 70%);
+            top: 40%; left: 55%;
+        }
+
+        /* ══════════════════════════════════════════
+           SIDE MENU
+        ══════════════════════════════════════════ */
+        #side-menu {
+            background: linear-gradient(180deg, #070f1f 0%, #0a1931 100%);
+            border-right: 1px solid rgba(16,185,129,.12);
+        }
+
+        /* ══════════════════════════════════════════
+           HAMBURGER
+        ══════════════════════════════════════════ */
+        #menu-btn {
+            background: rgba(10,25,49,.85) !important;
+            border: 1px solid rgba(255,255,255,.09) !important;
+            backdrop-filter: blur(12px) !important;
+            border-radius: 0.875rem !important;
+            color: rgba(16,185,129,.8) !important;
+            transition: all .25s ease !important;
+        }
+        #menu-btn:hover { border-color: rgba(16,185,129,.35) !important; color: #fff !important; }
+
+        /* ══════════════════════════════════════════
+           PAGE EYEBROW
+        ══════════════════════════════════════════ */
+        .page-eyebrow {
+            display: inline-flex; align-items: center; gap: 0.5rem;
+            font-size: 0.65rem; font-weight: 700;
+            text-transform: uppercase; letter-spacing: .35em;
+            color: var(--emerald);
+        }
+        .page-eyebrow::before, .page-eyebrow::after {
+            content: ''; display: block; width: 2rem; height: 1px;
+            background: rgba(16,185,129,.35);
+        }
+
+        /* ══════════════════════════════════════════
+           SECTION DIVIDER
+        ══════════════════════════════════════════ */
+        .section-divider {
+            display: flex; align-items: center; gap: 1rem;
+            margin: 3rem 0 1.75rem;
+        }
+        .section-divider .line {
+            flex: 1; height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,.08), transparent);
+        }
+        .section-divider span {
+            font-size: 0.6rem; font-weight: 700;
+            text-transform: uppercase; letter-spacing: .3em;
+            color: rgba(255,255,255,.22); white-space: nowrap;
+        }
+
+        /* ══════════════════════════════════════════
+           VERTICAL TIMELINE — COUCH PLAY STEPS
+        ══════════════════════════════════════════ */
+        .timeline {
+            position: relative;
+            padding-left: 3rem;
+        }
+        @media (min-width: 640px) { .timeline { padding-left: 4rem; } }
+
+        /* The continuous vertical line */
+        .timeline::before {
+            content: '';
+            position: absolute;
+            top: 1.5rem; bottom: 1.5rem;
+            left: calc(1.125rem - 1px); /* centres on the step bubble */
+            width: 2px;
+            background: linear-gradient(
+                to bottom,
+                transparent,
+                rgba(16,185,129,.25) 10%,
+                rgba(16,185,129,.25) 90%,
+                transparent
+            );
+        }
+        @media (min-width: 640px) {
+            .timeline::before { left: calc(1.5rem - 1px); }
+        }
+
+        /* ── Individual step ── */
+        .timeline-step {
+            position: relative;
+            margin-bottom: 1.25rem;
+        }
+        .timeline-step:last-child { margin-bottom: 0; }
+
+        /* Numbered bubble positioned on the line */
+        .step-bubble {
+            position: absolute;
+            left: -3rem;
+            top: 1.4rem;
+            width: 2.25rem; height: 2.25rem;
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1rem;
+            color: #fff;
+            background: linear-gradient(135deg, rgba(16,185,129,.3), rgba(16,185,129,.1));
+            border: 2px solid rgba(16,185,129,.45);
+            box-shadow: 0 0 16px rgba(16,185,129,.15);
+            z-index: 2;
+            flex-shrink: 0;
+        }
+        @media (min-width: 640px) {
+            .step-bubble { left: -4rem; width: 3rem; height: 3rem; font-size: 1.25rem; }
+        }
+
+        /* Step card body */
         .step-card {
-            background: rgba(255, 255, 255, 0.02);
-            border: 1px solid rgba(255, 255, 255, 0.05);
-            transition: all 0.3s ease;
+            background: rgba(12,30,56,.65);
+            border: 1px solid rgba(255,255,255,.07);
+            border-radius: 1.125rem;
+            backdrop-filter: blur(14px);
+            padding: 1.4rem 1.5rem;
+            transition: border-color .3s ease, transform .3s ease, box-shadow .3s ease;
         }
+        @media (min-width: 640px) { .step-card { padding: 1.6rem 1.75rem; } }
         .step-card:hover {
-            background: rgba(255, 255, 255, 0.04);
-            border-color: rgba(0, 232, 122, 0.3);
+            border-color: rgba(16,185,129,.2);
+            transform: translateX(4px);
+            box-shadow: 0 8px 32px rgba(0,0,0,.25);
         }
+
+        .step-icon {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+        .step-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.35rem;
+            letter-spacing: .04em;
+            line-height: 1;
+            color: #fff;
+            margin-bottom: 0.5rem;
+        }
+        @media (min-width: 640px) { .step-title { font-size: 1.6rem; } }
+        .step-body {
+            color: rgba(175,195,215,.7);
+            font-size: 0.875rem;
+            line-height: 1.75;
+        }
+        @media (min-width: 640px) { .step-body { font-size: 0.9375rem; } }
+
+        /* ══════════════════════════════════════════
+           QUESTION TYPES GRID
+        ══════════════════════════════════════════ */
+        .qtype-card {
+            background: rgba(12,30,56,.65);
+            border: 1px solid rgba(255,255,255,.07);
+            border-radius: 1.125rem;
+            backdrop-filter: blur(14px);
+            padding: 1.5rem;
+            transition: border-color .3s ease, transform .3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .qtype-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 3px;
+            border-radius: 1.125rem 1.125rem 0 0;
+        }
+        .qtype-card:hover { transform: translateY(-3px); }
+
+        .qt-emerald::before { background: linear-gradient(90deg,var(--emerald),transparent); }
+        .qt-emerald:hover   { border-color: rgba(16,185,129,.25); box-shadow: 0 8px 28px rgba(0,0,0,.25); }
+
+        .qt-gold::before { background: linear-gradient(90deg,var(--gold),transparent); }
+        .qt-gold:hover   { border-color: rgba(245,158,11,.25); box-shadow: 0 8px 28px rgba(0,0,0,.25); }
+
+        .qt-blue::before { background: linear-gradient(90deg,#3b82f6,transparent); }
+        .qt-blue:hover   { border-color: rgba(59,130,246,.25); box-shadow: 0 8px 28px rgba(0,0,0,.25); }
+
+        .qt-purple::before { background: linear-gradient(90deg,#8b5cf6,transparent); }
+        .qt-purple:hover   { border-color: rgba(139,92,246,.25); box-shadow: 0 8px 28px rgba(0,0,0,.25); }
+
+        .qt-rose::before { background: linear-gradient(90deg,#f43f5e,transparent); }
+        .qt-rose:hover   { border-color: rgba(244,63,94,.25); box-shadow: 0 8px 28px rgba(0,0,0,.25); }
+
+        .qt-cyan::before { background: linear-gradient(90deg,#06b6d4,transparent); }
+        .qt-cyan:hover   { border-color: rgba(6,182,212,.25); box-shadow: 0 8px 28px rgba(0,0,0,.25); }
+
+        .qt-icon {
+            width: 2.75rem; height: 2.75rem;
+            border-radius: 0.75rem;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.25rem;
+            margin-bottom: 0.875rem;
+        }
+
+        .qt-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.2rem;
+            letter-spacing: .04em;
+            line-height: 1;
+            margin-bottom: 0.4rem;
+        }
+        .qt-points {
+            font-size: 0.65rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: .12em;
+            margin-bottom: 0.6rem;
+            display: block;
+        }
+        .qt-body {
+            color: rgba(175,195,215,.65);
+            font-size: 0.8125rem;
+            line-height: 1.7;
+        }
+
+        /* ══════════════════════════════════════════
+           MULTIPLAYER COMING SOON CARD
+        ══════════════════════════════════════════ */
+        .coming-soon-card {
+            background: rgba(59,130,246,.04);
+            border: 1px solid rgba(59,130,246,.15);
+            border-radius: 1.25rem;
+            backdrop-filter: blur(14px);
+            padding: 2rem 1.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+        @media (min-width: 640px) { .coming-soon-card { padding: 2.5rem 2rem; } }
+        .coming-soon-card::before {
+            content: '';
+            position: absolute;
+            top: -60px; right: -60px;
+            width: 180px; height: 180px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(59,130,246,.08), transparent 70%);
+        }
+
+        /* ══════════════════════════════════════════
+           CTA BUTTON
+        ══════════════════════════════════════════ */
+        .cta-btn {
+            display: inline-flex; align-items: center; gap: 0.6rem;
+            padding: 1rem 2.25rem;
+            border-radius: 0.875rem;
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.25rem;
+            letter-spacing: .08em;
+            color: #000;
+            background: linear-gradient(135deg, var(--emerald), #059669);
+            box-shadow: 0 8px 28px rgba(16,185,129,.35);
+            transition: filter .25s ease, transform .25s ease, box-shadow .25s ease;
+            text-decoration: none;
+        }
+        .cta-btn:hover {
+            filter: brightness(1.1);
+            transform: translateY(-3px);
+            box-shadow: 0 12px 40px rgba(16,185,129,.5);
+        }
+
+        /* ══════════════════════════════════════════
+           MUTE / COOKIE / SCROLL-TOP
+        ══════════════════════════════════════════ */
+        #globalMuteBtn {
+            background: rgba(10,25,49,.85) !important;
+            border: 1px solid rgba(255,255,255,.09) !important;
+            backdrop-filter: blur(12px) !important;
+            border-radius: 0.875rem !important;
+            width: 2.75rem !important; height: 2.75rem !important;
+            transition: all .3s ease !important;
+        }
+        #globalMuteBtn:hover {
+            border-color: rgba(16,185,129,.35) !important;
+            box-shadow: 0 0 16px rgba(16,185,129,.18) !important;
+        }
+
+        #site-notice {
+            background: rgba(10,25,49,.97) !important;
+            border: 1px solid rgba(255,255,255,.09) !important;
+            border-radius: 1.25rem !important;
+        }
+
+        /* ══════════════════════════════════════════
+           ENTRANCE ANIMATIONS
+        ══════════════════════════════════════════ */
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(22px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+        .anim-1 { animation: fadeUp .6s ease both; }
+        .anim-2 { animation: fadeUp .6s .08s ease both; }
+
+        .timeline-step:nth-child(1) { animation: fadeUp .5s .15s ease both; }
+        .timeline-step:nth-child(2) { animation: fadeUp .5s .22s ease both; }
+        .timeline-step:nth-child(3) { animation: fadeUp .5s .29s ease both; }
+        .timeline-step:nth-child(4) { animation: fadeUp .5s .36s ease both; }
+        .timeline-step:nth-child(5) { animation: fadeUp .5s .43s ease both; }
+
+        .qtype-card:nth-child(1) { animation: fadeUp .5s .18s ease both; }
+        .qtype-card:nth-child(2) { animation: fadeUp .5s .26s ease both; }
+        .qtype-card:nth-child(3) { animation: fadeUp .5s .34s ease both; }
+        .qtype-card:nth-child(4) { animation: fadeUp .5s .42s ease both; }
+        .qtype-card:nth-child(5) { animation: fadeUp .5s .50s ease both; }
+        .qtype-card:nth-child(6) { animation: fadeUp .5s .58s ease both; }
+
+        /* ══════════════════════════════════════════
+           SCROLLBAR
+        ══════════════════════════════════════════ */
+        ::-webkit-scrollbar { width: 5px; }
+        ::-webkit-scrollbar-track { background: var(--navy-900); }
+        ::-webkit-scrollbar-thumb { background: rgba(16,185,129,.25); border-radius: 3px; }
     </style>
 </head>
-<body class="min-h-screen flex flex-col leading-relaxed">
-    <button id="menu-btn" class="fixed top-4 left-4 z-[100] p-2.5 bg-slate-800/80 backdrop-blur-md rounded-xl border border-slate-700/50 text-emerald-400 hover:bg-slate-700 hover:text-white transition-all shadow-lg cursor-pointer">
-        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 6h16M4 12h16M4 18h16"></path>
+
+<body class="min-h-screen flex flex-col relative overflow-x-hidden">
+
+    <!-- ── AMBIENT BACKGROUND ── -->
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+
+    <!-- ════════════════════════════════════════════
+         HAMBURGER  (ID preserved)
+    ════════════════════════════════════════════ -->
+    <button id="menu-btn" class="fixed top-4 left-4 z-[100] p-2.5 cursor-pointer shadow-lg">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 6h16M4 12h16M4 18h16"/>
         </svg>
     </button>
 
-    <div id="menu-overlay" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-[90] hidden transition-opacity cursor-pointer"></div>
+    <!-- ── OVERLAY ── -->
+    <div id="menu-overlay" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-[90] hidden transition-opacity cursor-pointer"></div>
 
-    <div id="side-menu" class="fixed inset-y-0 left-0 w-72 bg-slate-900 border-r border-emerald-500/30 z-[101] transform -translate-x-full transition-transform duration-300 ease-in-out shadow-2xl flex flex-col text-left">
-        <div class="flex items-center justify-between p-5 border-b border-slate-800">
-            <span class="text-xl font-black text-white tracking-widest uppercase">Foot<span class="text-emerald-400">Quiz</span></span>
-            <button id="close-menu-btn" class="text-gray-400 hover:text-emerald-400 transition-colors p-1 cursor-pointer">
-                <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"></path>
+    <!-- ════════════════════════════════════════════
+         SIDE MENU  (IDs & links preserved)
+    ════════════════════════════════════════════ -->
+    <div id="side-menu" class="fixed inset-y-0 left-0 w-72 z-[101] transform -translate-x-full transition-transform duration-300 ease-in-out shadow-2xl flex flex-col text-left">
+        <div class="flex items-center justify-between px-6 py-5" style="border-bottom:1px solid rgba(16,185,129,.1);">
+            <span class="font-display text-2xl tracking-widest text-white">FOOT<span style="color:var(--emerald)">QUIZ</span></span>
+            <button id="close-menu-btn" class="text-gray-500 hover:text-emerald-400 transition-colors p-1 cursor-pointer">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"/>
                 </svg>
             </button>
         </div>
-        <nav class="flex flex-col p-4 gap-2 mt-2">
-            <a href="index.html" class="flex items-center gap-4 text-emerald-400 bg-slate-800/50 p-3.5 rounded-xl font-bold uppercase tracking-wider transition-all border border-emerald-500/20">
-                <span class="text-2xl">🏠</span> Main Menu
-            </a>
-            <a href="couch-play/index.html" class="flex items-center gap-4 text-gray-300 hover:text-white hover:bg-slate-800 p-3.5 rounded-xl font-bold uppercase tracking-wider transition-all">
-                <span class="text-2xl">🛋️</span> Couch Play
-            </a>
-            <a href="coming-soon.html" class="flex items-center gap-4 text-gray-300 hover:text-white hover:bg-slate-800 p-3.5 rounded-xl font-bold uppercase tracking-wider transition-all">
-                <span class="text-2xl">🌍</span> Multiplayer
-            </a>
-            <a href="how-to-play.html" class="flex items-center gap-4 text-gray-300 hover:text-white hover:bg-slate-800 p-3.5 rounded-xl font-bold uppercase tracking-wider transition-all">
-                <span class="text-2xl">📖</span> How to Play
-            </a>
-            <a href="about.html" class="flex items-center gap-4 text-gray-300 hover:text-white hover:bg-slate-800 p-3.5 rounded-xl font-bold uppercase tracking-wider transition-all">
-                 <span class="text-2xl">📝</span> About Us
-            </a>
-            <a href="blog.html" class="flex items-center gap-4 text-gray-300 hover:text-white hover:bg-slate-800 p-3.5 rounded-xl font-bold uppercase tracking-wider transition-all">
-                 <span class="text-2xl">⚽</span> Blog
-            </a>
-            <a href="faq.html" class="flex items-center gap-4 text-gray-300 hover:text-white hover:bg-slate-800 p-3.5 rounded-xl font-bold uppercase tracking-wider transition-all">
-                 <span class="text-2xl">❓</span> FAQ
-            </a>
-            <a href="privacy.html" class="flex items-center gap-4 text-gray-300 hover:text-white hover:bg-slate-800 p-3.5 rounded-xl font-bold uppercase tracking-wider transition-all mt-4 border border-slate-700/50">
-                <span class="text-xl">🔒</span> Privacy
-            </a>
+        <nav class="flex flex-col p-4 gap-1 mt-3 flex-1">
+            <a href="index.html"           class="flex items-center gap-3 px-4 py-3 rounded-xl font-semibold text-sm uppercase tracking-wider text-gray-400 hover:text-white hover:bg-white/5 transition-all"><span>🏠</span> Main Menu</a>
+            <a href="couch-play/index.html" class="flex items-center gap-3 px-4 py-3 rounded-xl font-semibold text-sm uppercase tracking-wider text-gray-400 hover:text-white hover:bg-white/5 transition-all"><span>🛋️</span> Couch Play</a>
+            <a href="coming-soon.html"     class="flex items-center gap-3 px-4 py-3 rounded-xl font-semibold text-sm uppercase tracking-wider text-gray-400 hover:text-white hover:bg-white/5 transition-all"><span>🌍</span> Multiplayer</a>
+            <a href="how-to-play.html"     class="flex items-center gap-3 px-4 py-3 rounded-xl font-semibold text-sm uppercase tracking-wider transition-all" style="background:rgba(16,185,129,.08);color:var(--emerald);border:1px solid rgba(16,185,129,.15);"><span>📖</span> How to Play</a>
+            <a href="about.html"           class="flex items-center gap-3 px-4 py-3 rounded-xl font-semibold text-sm uppercase tracking-wider text-gray-400 hover:text-white hover:bg-white/5 transition-all"><span>📝</span> About Us</a>
+            <a href="blog.html"            class="flex items-center gap-3 px-4 py-3 rounded-xl font-semibold text-sm uppercase tracking-wider text-gray-400 hover:text-white hover:bg-white/5 transition-all"><span>⚽</span> Blog</a>
+            <a href="faq.html"             class="flex items-center gap-3 px-4 py-3 rounded-xl font-semibold text-sm uppercase tracking-wider text-gray-400 hover:text-white hover:bg-white/5 transition-all"><span>❓</span> FAQ</a>
+            <div class="mt-auto pt-4" style="border-top:1px solid rgba(255,255,255,.05);">
+                <a href="privacy.html"     class="flex items-center gap-3 px-4 py-3 rounded-xl font-semibold text-sm uppercase tracking-wider text-gray-500 hover:text-gray-300 hover:bg-white/5 transition-all"><span>🔒</span> Privacy Policy</a>
+            </div>
         </nav>
     </div>
 
-    <main class="flex-grow container mx-auto px-4 py-12 max-w-4xl">
-        <div class="glass-panel p-8 md:p-12 rounded-3xl shadow-2xl">
-            <div class="text-center mb-12 border-b border-slate-700/50 pb-8">
-                <h1 class="text-4xl md:text-5xl font-black text-white mb-4 tracking-tight">Πώς να Παίξετε το <span class="text-emerald-400">FootQuiz</span></h1>
-                <p class="text-xl text-gray-400">Ο απόλυτος οδηγός κανόνων για τους λάτρεις των ποδοσφαιρικών γνώσεων. Διαβάστε προσεκτικά πριν την πρώτη σας σέντρα!</p>
+    <!-- ════════════════════════════════════════════
+         MAIN CONTENT
+    ════════════════════════════════════════════ -->
+    <main class="relative z-10 w-full max-w-4xl mx-auto px-4 sm:px-6 pt-24 pb-44 flex-1">
+
+        <!-- ── PAGE HEADER ── -->
+        <header class="text-center mb-14 sm:mb-18 anim-1">
+            <div class="page-eyebrow mb-4 justify-center">Οδηγός Παιχνιδιού</div>
+            <h1 class="font-display text-5xl sm:text-6xl md:text-7xl lg:text-8xl text-white leading-none mb-4" style="letter-spacing:.02em;">
+                ΠΩΣ ΝΑ<br><span style="color:var(--emerald);">ΠΑΙΞΕΤΕ</span>
+            </h1>
+            <p class="text-gray-500 text-sm sm:text-base font-medium max-w-sm mx-auto leading-relaxed anim-2">
+                Ο απόλυτος οδηγός για να ξεκινήσετε το πρώτο σας ματς γνώσεων. Διαβάστε πριν την πρώτη σέντρα!
+            </p>
+        </header>
+
+        <!-- ════════════════════════════════════════
+             SECTION 1 — COUCH PLAY TIMELINE
+        ════════════════════════════════════════ -->
+        <div class="section-divider anim-2">
+            <div class="line"></div>
+            <span>🛋️ &nbsp; Couch Play — Βήμα Βήμα</span>
+            <div class="line"></div>
+        </div>
+
+        <div class="timeline">
+
+            <!-- Step 1 -->
+            <div class="timeline-step">
+                <div class="step-bubble">1</div>
+                <div class="step-card">
+                    <span class="step-icon">👥</span>
+                    <h3 class="step-title">Διαλέξτε Ομάδες & Quiz</h3>
+                    <p class="step-body">
+                        Χωριστείτε σε δύο ομάδες (ή παίξτε ένας εναντίον ενός). Στην αρχή, επιλέξτε το Quiz που θέλετε από το μενού — κάθε Quiz έχει διαφορετικό θέμα και δυσκολία. Μετά εισάγετε τα nicknames σας και το ματς αρχίζει!
+                    </p>
+                </div>
             </div>
 
-            <section class="mb-12">
-                <h2 class="text-3xl font-bold mb-6 text-emerald-400 border-l-4 border-emerald-400 pl-4">1. Τοπικό Παιχνίδι (Couch Play)</h2>
-                <p class="text-gray-300 mb-6 text-lg">
-                    Το Couch Play είναι η ιδανική επιλογή για να παίξετε με την παρέα σας στον ίδιο χώρο, χρησιμοποιώντας μία μόνο συσκευή (κινητό, tablet ή PC). Χωριστείτε σε δύο ομάδες (ή παίξτε ένας εναντίον ενός) και ετοιμαστείτε για ντέρμπι γνώσεων.
-                </p>
-                
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    <div class="step-card p-6 rounded-2xl">
-                        <span class="text-3xl mb-3 block">⏳</span>
-                        <strong class="text-white text-xl block mb-2">Χωρίς Πίεση Χρόνου</strong>
-                        <p class="text-gray-400">Οι δύο ομάδες παίζουν εναλλάξ. Δεν υπάρχει χρονόμετρο που να σας αγχώνει, οπότε μπορείτε να σκεφτείτε και να συζητήσετε την απάντηση με τους συμπαίκτες σας πριν την επιλέξετε.</p>
-                    </div>
-                    
-                    <div class="step-card p-6 rounded-2xl">
-                        <span class="text-3xl mb-3 block">🔥</span>
-                        <strong class="text-white text-xl block mb-2">Βοήθεια x2 (Joker)</strong>
-                        <p class="text-gray-400">Κάθε ομάδα έχει δικαίωμα να χρησιμοποιήσει το κουμπί "x2" <strong>μόνο μία φορά</strong> σε όλο το παιχνίδι. Αν απαντήσετε σωστά, παίρνετε διπλάσιους πόντους. Αν κάνετε λάθος, δεν παίρνετε τίποτα!</p>
-                    </div>
+            <!-- Step 2 -->
+            <div class="timeline-step">
+                <div class="step-bubble">2</div>
+                <div class="step-card">
+                    <span class="step-icon">📋</span>
+                    <h3 class="step-title">Επιλέξτε Ερώτηση από το Ταμπλό</h3>
+                    <p class="step-body">
+                        Παίζετε <strong class="text-white">εναλλάξ</strong>. Η ομάδα που έχει τη σειρά επιλέγει μια κατηγορία και έναν αριθμό πόντων (1, 2 ή 3). Όσο πιο ψηλά ο αριθμός, τόσο πιο δύσκολη η ερώτηση — και τόσο μεγαλύτερη η ανταμοιβή!
+                    </p>
+                </div>
+            </div>
 
-                    <div class="step-card p-6 rounded-2xl">
-                        <span class="text-3xl mb-3 block">🚫</span>
-                        <strong class="text-white text-xl block mb-2">Μοναδικές Ερωτήσεις</strong>
-                        <p class="text-gray-400">Ο πίνακας περιέχει πολλές διαφορετικές ερωτήσεις. Όταν μια ερώτηση επιλεχθεί και απαντηθεί (σωστά ή λάθος), "καίγεται" και δεν μπορεί να ξαναχρησιμοποιηθεί στο ίδιο ματς.</p>
-                    </div>
+            <!-- Step 3 -->
+            <div class="timeline-step">
+                <div class="step-bubble">3</div>
+                <div class="step-card">
+                    <span class="step-icon">⏳</span>
+                    <h3 class="step-title">Απαντήστε — Χωρίς Πίεση Χρόνου</h3>
+                    <p class="step-body">
+                        <strong class="text-white">Δεν υπάρχει χρονόμετρο.</strong> Έχετε όση ώρα χρειάζεστε για να σκεφτείτε και να συζητήσετε με την παρέα σας. Ανάλογα με τον τύπο ερώτησης, θα πληκτρολογήσετε την απάντηση ή θα επιλέξετε ανάμεσα σε επιλογές.
+                    </p>
+                </div>
+            </div>
 
-                    <div class="step-card p-6 rounded-2xl">
-                        <span class="text-3xl mb-3 block">🥅</span>
-                        <strong class="text-red-400 text-xl block mb-2">Πέναλτι (Ξαφνικός Θάνατος)</strong>
-                        <p class="text-gray-400">Αν το παιχνίδι λήξει ισόπαλο, πάμε στη ρωσική ρουλέτα των πέναλτι! Ερωτήσεις "ξαφνικού θανάτου" (True/False). Αν η μία ομάδα βρει τη σωστή απάντηση και η άλλη αστοχήσει, το ματς τελειώνει!</p>
+            <!-- Step 4 -->
+            <div class="timeline-step">
+                <div class="step-bubble">4</div>
+                <div class="step-card">
+                    <span class="step-icon">🔥</span>
+                    <h3 class="step-title">Χρησιμοποιήστε το x2 Στρατηγικά</h3>
+                    <p class="step-body">
+                        Κάθε ομάδα έχει <strong class="text-white">ΜΙΑ ΜΟΝΟ φορά</strong> την ευκαιρία να χρησιμοποιήσει το κουμπί <strong class="text-white">x2</strong>. Πατήστε το <em>πριν</em> επιλέξετε ερώτηση. Αν απαντήσετε σωστά → διπλάσιοι πόντοι! Χρησιμοποιήστε το με σύνεση.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Step 5 -->
+            <div class="timeline-step">
+                <div class="step-bubble">5</div>
+                <div class="step-card">
+                    <span class="step-icon">🏁</span>
+                    <h3 class="step-title">Τέλος & Πέναλτι</h3>
+                    <p class="step-body">
+                        Το παιχνίδι τελειώνει όταν απαντηθούν όλες οι ερωτήσεις του ταμπλό. Αν υπάρξει <strong class="text-white">ισοπαλία</strong>, μπαίνουμε σε <strong class="text-white">Πέναλτι Ξαφνικού Θανάτου</strong> — ερωτήσεις 50/50 εναλλάξ, μέχρι να βγει νικητής!
+                    </p>
+                </div>
+            </div>
+
+        </div><!-- /.timeline -->
+
+        <!-- ════════════════════════════════════════
+             SECTION 2 — QUESTION TYPES
+        ════════════════════════════════════════ -->
+        <div class="section-divider">
+            <div class="line"></div>
+            <span>📋 &nbsp; Είδη Ερωτήσεων</span>
+            <div class="line"></div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+
+            <!-- Multiple Choice -->
+            <div class="qtype-card qt-emerald">
+                <div class="qt-icon" style="background:rgba(16,185,129,.1);border:1px solid rgba(16,185,129,.2);">📝</div>
+                <h3 class="qt-title text-white">Πολλαπλής Επιλογής</h3>
+                <span class="qt-points" style="color:var(--emerald);">1 – 2 Πόντοι</span>
+                <p class="qt-body">Η κλασική δοκιμασία. Επιλέξτε τη σωστή απάντηση ανάμεσα σε 4 επιλογές. Ιδανική για ζέσταμα!</p>
+            </div>
+
+            <!-- Standard / Open answer -->
+            <div class="qtype-card qt-gold">
+                <div class="qt-icon" style="background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.2);">⌨️</div>
+                <h3 class="qt-title text-white">Ανοιχτή Απάντηση</h3>
+                <span class="qt-points" style="color:var(--gold);">1 – 3 Πόντοι</span>
+                <p class="qt-body">Πληκτρολογήστε ελεύθερα την απάντησή σας. Το σύστημα εμφανίζει τη σωστή και εσείς κρίνετε αν αξίζει πόντο — απαιτεί ειλικρίνεια!</p>
+            </div>
+
+            <!-- Top 5 -->
+            <div class="qtype-card qt-blue">
+                <div class="qt-icon" style="background:rgba(59,130,246,.1);border:1px solid rgba(59,130,246,.2);">🏅</div>
+                <h3 class="qt-title text-white">Top 5</h3>
+                <span class="qt-points" style="color:#60a5fa;">1 ή 3 Πόντοι</span>
+                <p class="qt-body">Βρείτε 5 σωστές απαντήσεις. 4/5 → 1 πόντος παρηγοριάς. Και τα 5/5 → 3 πόντοι πλήρης ανταμοιβή!</p>
+            </div>
+
+            <!-- 3-Peat -->
+            <div class="qtype-card qt-purple">
+                <div class="qt-icon" style="background:rgba(139,92,246,.1);border:1px solid rgba(139,92,246,.2);">🏆</div>
+                <h3 class="qt-title text-white">3-Peat Mode</h3>
+                <span class="qt-points" style="color:#a78bfa;">3 Πόντοι</span>
+                <p class="qt-body">Συνδέστε 3 κοινά στοιχεία και βρείτε ποιος κρύβεται πίσω τους. Καμία επιλογή — μόνο πληκτρολόγιο και γνώσεις!</p>
+            </div>
+
+            <!-- Higher / Lower -->
+            <div class="qtype-card qt-rose">
+                <div class="qt-icon" style="background:rgba(244,63,94,.1);border:1px solid rgba(244,63,94,.2);">📈</div>
+                <h3 class="qt-title text-white">Higher / Lower</h3>
+                <span class="qt-points" style="color:#fb7185;">1 – 2 Πόντοι</span>
+                <p class="qt-body">Σας δίνεται ένας αριθμός και πρέπει να μαντέψετε αν η σωστή τιμή είναι ψηλότερα ⬆️ ή χαμηλότερα ⬇️. Στατιστικά γνώσεων στο έπακρο!</p>
+            </div>
+
+            <!-- Who Am I -->
+            <div class="qtype-card qt-cyan">
+                <div class="qt-icon" style="background:rgba(6,182,212,.1);border:1px solid rgba(6,182,212,.2);">🕵️</div>
+                <h3 class="qt-title text-white">Who Am I?</h3>
+                <span class="qt-points" style="color:#22d3ee;">1 – 3 Πόντοι</span>
+                <p class="qt-body">Αποκαλύπτονται υπαινιγμοί ένας ένας. Όσο πιο νωρίς μαντέψετε τον παίκτη ή προπονητή, τόσο καλύτερα!</p>
+            </div>
+
+        </div>
+
+        <!-- ════════════════════════════════════════
+             SECTION 3 — MULTIPLAYER COMING SOON
+        ════════════════════════════════════════ -->
+        <div class="section-divider">
+            <div class="line"></div>
+            <span>🌍 &nbsp; Online Multiplayer</span>
+            <div class="line"></div>
+        </div>
+
+        <div class="coming-soon-card">
+            <div class="flex flex-col sm:flex-row sm:items-start gap-5">
+                <!-- Left: text -->
+                <div class="flex-1">
+                    <div class="flex items-center gap-3 mb-3">
+                        <span class="text-3xl">🌍</span>
+                        <div>
+                            <h2 class="font-display text-2xl sm:text-3xl text-white tracking-wide leading-none">ONLINE MULTIPLAYER</h2>
+                            <span class="inline-block mt-1 px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-widest" style="background:rgba(59,130,246,.15);border:1px solid rgba(59,130,246,.25);color:#60a5fa;">Υπό Κατασκευή</span>
+                        </div>
+                    </div>
+                    <p class="text-gray-400 text-sm sm:text-base leading-relaxed mb-5">
+                        Πολύ σύντομα το FootQuiz περνάει στη νέα εποχή. Δημιουργήστε ιδιωτικά <strong class="text-white">Lobbies</strong>, προσκαλέστε φίλους με μοναδικό κωδικό δωματίου και απαντήστε ταυτόχρονα από τις οθόνες των κινητών σας σε πραγματικό χρόνο. Ετοιμαστείτε για το απόλυτο online τουρνουά!
+                    </p>
+                    <!-- Feature pills -->
+                    <div class="flex flex-wrap gap-2">
+                        <span class="text-[11px] font-semibold px-3 py-1 rounded-full" style="background:rgba(59,130,246,.08);border:1px solid rgba(59,130,246,.15);color:rgba(147,197,253,.8);">🔗 Private Rooms</span>
+                        <span class="text-[11px] font-semibold px-3 py-1 rounded-full" style="background:rgba(59,130,246,.08);border:1px solid rgba(59,130,246,.15);color:rgba(147,197,253,.8);">⚡ Real-Time</span>
+                        <span class="text-[11px] font-semibold px-3 py-1 rounded-full" style="background:rgba(59,130,246,.08);border:1px solid rgba(59,130,246,.15);color:rgba(147,197,253,.8);">📱 Mobile First</span>
+                        <span class="text-[11px] font-semibold px-3 py-1 rounded-full" style="background:rgba(59,130,246,.08);border:1px solid rgba(59,130,246,.15);color:rgba(147,197,253,.8);">🏆 Leaderboards</span>
                     </div>
                 </div>
-            </section>
-
-            <section class="mb-12">
-                <h2 class="text-3xl font-bold mb-6 text-emerald-400 border-l-4 border-emerald-400 pl-4">2. Είδη Ερωτήσεων & Βαθμολογία</h2>
-                <p class="text-gray-300 mb-6 text-lg">Στο ταμπλό θα βρείτε διαφορετικές κατηγορίες προκλήσεων. Όσο πιο δύσκολη η πρόκληση, τόσο μεγαλύτερη η ανταμοιβή σε πόντους.</p>
-                
-                <ul class="space-y-4">
-                    <li class="bg-slate-800/40 p-5 rounded-xl border border-slate-700/50">
-                        <strong class="text-white text-lg">📝 Πολλαπλής Επιλογής (1-2 Πόντοι):</strong> Η κλασική δοκιμασία. Διαβάστε την ερώτηση και επιλέξτε τη σωστή απάντηση ανάμεσα σε 4 διαφορετικές επιλογές.
-                    </li>
-                    <li class="bg-slate-800/40 p-5 rounded-xl border border-slate-700/50">
-                        <strong class="text-white text-lg">🏅 Το "Top 5" (1 έως 3 Πόντοι):</strong> Πρέπει να πληκτρολογήσετε 5 ονόματα ή ομάδες (π.χ. "Βρείτε τους 5 κορυφαίους σκόρερ"). Εάν βρείτε τις 4 από τις 5 σωστές απαντήσεις, κερδίζετε 1 πόντο (ως "παρηγοριά"). Εάν βρείτε και τις 5, κερδίζετε το απόλυτο των 3 πόντων!
-                    </li>
-                    <li class="bg-slate-800/40 p-5 rounded-xl border border-slate-700/50 text-yellow-100">
-                        <strong class="text-yellow-400 text-lg">🏆 The 3-Peat Mode (3 Πόντοι):</strong> Η απόλυτη πρόκληση γνώσεων. Πρέπει να συνδέσετε 3 στοιχεία και να βρείτε ποιος παίκτης/προπονητής κρύβεται από πίσω, πληκτρολογώντας το όνομά του. Δεν υπάρχουν επιλογές, μόνο το πληκτρολόγιο!
-                    </li>
-                </ul>
-            </section>
-
-            <section class="mb-8 p-8 rounded-2xl border border-blue-500/30 bg-blue-900/10 relative overflow-hidden">
-                <div class="absolute top-0 right-0 w-32 h-32 bg-blue-500/10 rounded-full blur-3xl"></div>
-                <h2 class="text-3xl font-bold mb-4 text-blue-400">3. Online Multiplayer (Προσεχώς)</h2>
-                <span class="inline-block px-3 py-1 bg-blue-500/20 text-blue-400 text-xs font-black uppercase tracking-widest rounded-full mb-4 border border-blue-500/30">Υπο Κατασκευη</span>
-                <p class="text-gray-300 text-lg">
-                    Πολύ σύντομα, το FootQuiz περνάει στη νέα εποχή. Θα μπορείτε να δημιουργείτε ιδιωτικά <strong>Lobbies</strong> και να προσκαλείτε τους φίλους σας δίνοντάς τους έναν μοναδικό Κωδικό Δωματίου. Ο Host θα ελέγχει τη ροή του παιχνιδιού και όλοι οι παίκτες θα απαντούν ταυτόχρονα από τις οθόνες των κινητών τους σε πραγματικό χρόνο. Ετοιμαστείτε για το απόλυτο online τουρνουά!
-                </p>
-            </section>
-
-            <div class="text-center mt-12">
-                <a href="index.html" class="bg-emerald-500 hover:bg-emerald-400 text-black font-black py-4 px-10 rounded-full transition-all transform hover:scale-105 inline-block shadow-[0_0_20px_rgba(16,185,129,0.3)] tracking-wider text-lg">
-                    ΠΑΙΞΕ ΤΩΡΑ
-                </a>
+                <!-- Right: large emoji -->
+                <div class="text-6xl sm:text-7xl opacity-30 flex-shrink-0 self-center hidden sm:block">🔒</div>
             </div>
         </div>
+
+        <!-- ── CTA ── -->
+        <div class="text-center mt-14 sm:mt-16">
+            <p class="text-gray-600 text-xs uppercase tracking-widest mb-5 font-semibold">Τώρα ξέρεις τα πάντα. Ώρα για δράση.</p>
+            <a href="couch-play/index.html" class="cta-btn">
+                ⚽ ΠΑΙΞΕ ΤΩΡΑ
+            </a>
+        </div>
+
     </main>
 
-  <footer class="w-full mt-auto pb-6 text-center text-gray-400 text-xs z-10 bg-gradient-to-t from-slate-900 to-transparent pt-10">
-        <div class="flex justify-center gap-4 mb-2 font-bold uppercase tracking-wider">
-            <a href="how-to-play.html" class="hover:text-emerald-400 transition-colors">How to play</a>
-            <span>|</span>
-            <a href="about.html" class="hover:text-emerald-400 transition-colors">About Us</a>
-            <span>|</span>
-            <a href="blog.html" class="hover:text-emerald-400 transition-colors">Blog</a>
-            <span class="hidden md:inline">|</span>
-            <a href="privacy.html" class="hover:text-emerald-400 transition-colors">Privacy Policy</a>
-            <span>|</span>
-            <a href="faq.html" class="hover:text-emerald-400 transition-colors">FAQ</a>
+    <!-- ════════════════════════════════════════════
+         MUTE BUTTON
+    ════════════════════════════════════════════ -->
+    <button id="globalMuteBtn" class="fixed top-4 right-4 z-[100] flex items-center justify-center text-lg shadow-lg cursor-pointer">🔊</button>
+
+    <!-- ════════════════════════════════════════════
+         SCROLL TO TOP  (global element)
+    ════════════════════════════════════════════ -->
+    <button id="scrollToTopBtn" aria-label="Scroll to top"
+            class="fixed z-[98] flex flex-col items-center justify-center gap-0.5 cursor-pointer"
+            style="bottom:88px;right:16px;width:46px;height:52px;background:rgba(10,25,49,.88);border:1px solid rgba(16,185,129,.25);border-radius:14px;backdrop-filter:blur(12px);box-shadow:0 4px 20px rgba(0,0,0,.4);opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .35s ease,transform .35s ease,border-color .25s ease,box-shadow .25s ease;">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="18 15 12 9 6 15"/>
+        </svg>
+        <span style="font-size:15px;line-height:1;">⚽</span>
+    </button>
+
+    <!-- ════════════════════════════════════════════
+         FOOTER  (structure preserved)
+    ════════════════════════════════════════════ -->
+    <footer class="relative z-10 w-full text-center py-8 px-5 mt-auto"
+            style="border-top:1px solid rgba(255,255,255,.05);background:rgba(10,25,49,.7);">
+        <div class="flex flex-wrap justify-center gap-3 sm:gap-5 mb-4 text-xs font-semibold uppercase tracking-widest text-gray-600">
+            <a href="how-to-play.html" class="hover:text-emerald-400 transition-colors">How to Play</a>
+            <a href="about.html"       class="hover:text-emerald-400 transition-colors">About Us</a>
+            <a href="blog.html"        class="hover:text-emerald-400 transition-colors">Blog</a>
+            <a href="privacy.html"     class="hover:text-emerald-400 transition-colors">Privacy Policy</a>
+            <a href="faq.html"         class="hover:text-emerald-400 transition-colors">FAQ</a>
         </div>
-        <p class="mt-2 text-gray-500">&copy; 2026 FootQuiz. All rights reserved.</p>
-        <p class="mt-1 text-[10px] text-gray-600 max-w-2xl mx-auto px-4">All logos and brands are property of their respective owners and are used for identification purposes only.</p>
+        <p class="text-gray-700 text-xs">&copy; 2026 FootQuiz. All rights reserved.</p>
+        <p class="text-gray-800 text-[10px] mt-1 max-w-xl mx-auto">All logos and brands are property of their respective owners and are used for identification purposes only.</p>
     </footer>
 
-    <div id="site-notice" class="fixed bottom-6 left-1/2 w-[90%] max-w-3xl bg-slate-900/95 backdrop-blur-md border border-slate-700 p-4 md:p-5 rounded-2xl z-[9999] flex flex-col md:flex-row justify-between items-center gap-4 shadow-2xl transform -translate-x-1/2 translate-y-32 opacity-0 pointer-events-none transition-all duration-700 ease-out">
-        <div class="text-xs md:text-sm text-gray-300 text-center md:text-left leading-relaxed">
-            <p>Χρησιμοποιούμε cookies για να βελτιώσουμε την εμπειρία σας και να προβάλλουμε προσωποποιημένες διαφημίσεις. Διαβάστε την <a href="privacy.html" class="text-emerald-400 hover:underline font-bold transition-colors">Πολιτική Απορρήτου</a>.</p>
+    <!-- ════════════════════════════════════════════
+         COOKIE NOTICE  (IDs & logic preserved)
+    ════════════════════════════════════════════ -->
+    <div id="site-notice"
+         class="fixed left-1/2 w-[92%] max-w-3xl p-4 sm:p-5 rounded-2xl z-[9999] flex flex-col md:flex-row justify-between items-center gap-4 shadow-2xl transform -translate-x-1/2 translate-y-32 opacity-0 pointer-events-none transition-all duration-700 ease-out"
+         style="bottom:20px;backdrop-filter:blur(16px);">
+        <div class="text-xs sm:text-sm text-gray-400 text-center md:text-left leading-relaxed">
+            Χρησιμοποιούμε cookies για να βελτιώσουμε την εμπειρία σας και να προβάλλουμε προσωποποιημένες διαφημίσεις.
+            Διαβάστε την <a href="privacy.html" class="text-emerald-400 hover:underline font-semibold transition-colors">Πολιτική Απορρήτου</a>.
         </div>
-        <div class="flex items-center gap-3 w-full md:w-auto justify-center">
-            <button id="decline-btn" class="bg-slate-800 hover:bg-slate-700 border border-slate-600 text-gray-300 font-bold py-2.5 px-5 rounded-full text-xs uppercase tracking-wider transition-colors w-full md:w-auto cursor-pointer">
-                ΑΠΟΡΡΙΨΗ
-            </button>
-            <button id="accept-btn" class="bg-emerald-500 hover:bg-emerald-400 text-black font-black py-2.5 px-6 rounded-full text-xs uppercase tracking-wider shadow-lg transition-transform hover:scale-105 active:scale-95 w-full md:w-auto cursor-pointer">
-                ΑΠΟΔΟΧΗ
-            </button>
+        <div class="flex items-center gap-3 w-full md:w-auto justify-center flex-shrink-0">
+            <button id="decline-btn"
+                    class="px-5 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider text-gray-400 hover:text-white transition-colors cursor-pointer"
+                    style="border:1px solid rgba(255,255,255,.09);">ΑΠΟΡΡΙΨΗ</button>
+            <button id="accept-btn"
+                    class="px-6 py-2.5 rounded-xl text-xs font-black uppercase tracking-wider text-black cursor-pointer transition-transform hover:scale-105 active:scale-95"
+                    style="background:var(--emerald);box-shadow:0 0 20px rgba(16,185,129,.3);">ΑΠΟΔΟΧΗ</button>
         </div>
     </div>
 
+    <!-- ════════════════════════════════════════════
+         SCRIPTS  (all logic preserved)
+    ════════════════════════════════════════════ -->
     <script>
-        document.addEventListener("DOMContentLoaded", function() {
-            var noticeBox = document.getElementById("site-notice");
-            var acceptBtn = document.getElementById("accept-btn");
+        /* ── COOKIE NOTICE ── */
+        document.addEventListener("DOMContentLoaded", function () {
+            var noticeBox  = document.getElementById("site-notice");
+            var acceptBtn  = document.getElementById("accept-btn");
             var declineBtn = document.getElementById("decline-btn");
-            
+
             if (!localStorage.getItem("userConsented")) {
-                setTimeout(function() {
+                setTimeout(function () {
                     noticeBox.classList.remove("translate-y-32", "opacity-0", "pointer-events-none");
                     noticeBox.classList.add("translate-y-0", "opacity-100");
-                }, 800); 
+                }, 800);
             } else {
                 noticeBox.style.display = "none";
             }
-            
+
             function closeNotice() {
                 noticeBox.classList.remove("translate-y-0", "opacity-100");
                 noticeBox.classList.add("translate-y-32", "opacity-0", "pointer-events-none");
-                setTimeout(function() { noticeBox.style.display = "none"; }, 700); 
+                setTimeout(function () { noticeBox.style.display = "none"; }, 700);
             }
 
-            if (acceptBtn) {
-                acceptBtn.addEventListener("click", function() {
-                    localStorage.setItem("userConsented", "yes");
-                    closeNotice();
-                });
-            }
-
-            if (declineBtn) {
-                declineBtn.addEventListener("click", function() {
-                    localStorage.setItem("userConsented", "no");
-                    closeNotice();
-                });
-            }
+            if (acceptBtn)  acceptBtn.addEventListener("click",  function () { localStorage.setItem("userConsented", "yes"); closeNotice(); });
+            if (declineBtn) declineBtn.addEventListener("click", function () { localStorage.setItem("userConsented", "no");  closeNotice(); });
         });
-        
-        
+
+
+        /* ── SCROLL TO TOP ── */
+        (function () {
+            var btn = document.getElementById('scrollToTopBtn');
+            if (!btn) return;
+            window.addEventListener('scroll', function () {
+                if (window.scrollY > 280) {
+                    btn.style.opacity = '1';
+                    btn.style.transform = 'translateY(0)';
+                    btn.style.pointerEvents = 'auto';
+                } else {
+                    btn.style.opacity = '0';
+                    btn.style.transform = 'translateY(12px)';
+                    btn.style.pointerEvents = 'none';
+                }
+            }, { passive: true });
+            btn.addEventListener('mouseenter', function () {
+                btn.style.borderColor = 'rgba(16,185,129,.6)';
+                btn.style.boxShadow = '0 0 22px rgba(16,185,129,.2),0 4px 20px rgba(0,0,0,.4)';
+            });
+            btn.addEventListener('mouseleave', function () {
+                btn.style.borderColor = 'rgba(16,185,129,.25)';
+                btn.style.boxShadow = '0 4px 20px rgba(0,0,0,.4)';
+            });
+            btn.addEventListener('click', function () {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+        })();
     </script>
+
     <script src="global.js"></script>
+
 </body>
 </html>

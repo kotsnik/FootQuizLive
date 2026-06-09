@@ -6,6 +6,13 @@ let isX2Active = false;
 let tpFoundCount = 0;
 let tpFoundList = [];
 
+// 🔥 ΝΕΑ ΜΕΤΑΒΛΗΤΗ ΓΙΑ ΤΟ ANTI-REPEAT ΣΤΑ ΠΕΝΑΛΤΙ (Κρατάει τα IDs που έχουν παιχτεί στο session)
+let playedPenaltyIds = [];
+// 🔥 ΝΕΕΣ ΜΕΤΑΒΛΗΤΕΣ ΓΙΑ ΤΟ ΚΑΤΗΓΟΡΙΟΠΟΙΗΜΕΝΟ ΜΕΝΟΥ
+// Άλλαξέ το από 'let allQuizzes = [];' σε:
+window.allQuizzes = [];
+let selectedMenuCategory = 'classic'; // classic, thematic, mini, logo
+
 const sfxClick = new Audio('sounds/click.mp3');
 const sfxCorrect = new Audio('sounds/correct.MP3'); 
 const sfxWrong = new Audio('sounds/wrong.mp3');
@@ -15,46 +22,208 @@ const sfxWin = new Audio('sounds/win.mp3');
 sfxCorrect.volume = 0.6;
 sfxWrong.volume = 0.4;
 
-document.addEventListener("DOMContentLoaded", loadQuizMenu);
+// ─── ΑΡΧΙΚΟΠΟΙΗΣΗ ─────────────────────────────────────────────────────────
+document.addEventListener("DOMContentLoaded", async () => {
+    await loadQuizMenu();
 
+    const urlParams = new URLSearchParams(window.location.search);
+    const quizSlug = urlParams.get('quiz');
+    if (quizSlug) {
+        selectedQuizFile = quizSlug;
+        populateSEOLobby(quizSlug);
+        goToPage('page-names');
+    }
+});
+
+window.addEventListener('popstate', () => {
+    const urlParams = new URLSearchParams(window.location.search);
+    const slug = urlParams.get('quiz');
+    if (slug) {
+        selectedQuizFile = slug;
+        populateSEOLobby(slug);
+        goToPage('page-names');
+    } else {
+        goToPage('page-select');
+    }
+});
+
+// 🔥 ΑΝΑΒΑΘΜΙΣΜΕΝΟ: ΦΟΡΤΩΝΕΙ ΤΑ ΚΟΥΙΖ ΚΑΙ ΧΤΙΖΕΙ ΤΟ 2x2 GRID ΚΑΤΗΓΟΡΙΩΝ
+// 🔥 ΒΕΛΤΙΩΜΕΝΗ ΦΟΡΤΩΣΗ
 async function loadQuizMenu() {
-    if (!sessionStorage.getItem('hasSeenDiscord')) {
-        document.getElementById('discord-modal').classList.replace('hidden', 'flex');
-        sessionStorage.setItem('hasSeenDiscord', 'true');
-    }
-
+    console.log("Ξεκινάει το loadQuizMenu...");
     try {
-        const response = await fetch('data/quiz-index.json');
+        const response = await fetch('http://localhost:5000/api/admin/quizzes');
+        
+        if (!response.ok) {
+            console.error("Το fetch απέτυχε! Status:", response.status);
+            return;
+        }
+
         const quizList = await response.json();
-        const container = document.getElementById('menu-container');
-        container.innerHTML = ""; 
+        window.allQuizzes = quizList || []; 
+        
+        console.log("ΕΠΙΤΥΧΙΑ! Τα κουίζ φορτώθηκαν:", window.allQuizzes);
+        renderMenuUI(); // Αν το έχεις αυτό, κράτα το.
+        updateCategoryBadges(); // 🔥 "NEW" badge στην κατηγορία του πιο πρόσφατου quiz
 
-        const themes = {
-            "default": { border: "border-emerald-500 hover:border-yellow-400", text: "text-emerald-400", glow: "" },
-            "red":     { border: "border-red-600 hover:border-red-400", text: "text-red-500", glow: "bg-red-900/30 shadow-[0_0_15px_rgba(220,38,38,0.5)]" },
-            "orange":  { border: "border-orange-500 hover:border-orange-300", text: "text-orange-500", glow: "bg-orange-900/30 shadow-[0_0_15px_rgba(249,115,22,0.5)]" },
-            "blue":    { border: "border-blue-500 hover:border-blue-300", text: "text-blue-400", glow: "bg-blue-900/30 shadow-[0_0_15px_rgba(59,130,246,0.5)]" },
-            "gold":    { border: "border-yellow-500 hover:border-yellow-300", text: "text-yellow-400", glow: "bg-yellow-900/30 shadow-[0_0_15px_rgba(234,179,8,0.5)]" },
-            "white":   { border: "border-gray-300 hover:border-white", text: "text-white", glow: "bg-white/10 shadow-[0_0_15px_rgba(255,255,255,0.4)]" }
-        };
-
-        quizList.forEach(quiz => {
-            const activeTheme = themes[quiz.theme] || themes["default"];
-            const logoHtml = quiz.logo ? `<img src="${quiz.logo}" alt="Logo" class="w-14 h-14 object-contain mr-4 shrink-0">` : "";
-
-            container.innerHTML += `
-                <button onclick="selectQuiz('${quiz.file}')" class="flex justify-between items-center glass-panel border-2 ${activeTheme.border} ${activeTheme.glow} transition p-4 mb-4 w-full">
-                    <div class="flex items-center text-left flex-1 pr-4">
-                        ${logoHtml}
-                        <span class="text-xl font-bold text-white leading-tight">${quiz.title}</span>
-                    </div>
-                    <span class="${activeTheme.text} font-black shrink-0">PLAY →</span>
-                </button>
-            `;
-        });
     } catch (error) { 
-        console.error("Index not found", error); 
+        console.error("Σφάλμα σύνδεσης με server:", error); 
     }
+}
+
+// 🔥 "NEW" BADGE — βάζει το badge στο στατικό κουμπί της κατηγορίας του πιο πρόσφατου quiz (createdAt)
+function updateCategoryBadges() {
+    const cats = ['classic', 'thematic', 'mini', 'logo'];
+
+    // Βρες την κατηγορία του ΠΙΟ ΠΡΟΣΦΑΤΟΥ quiz
+    let newestCategory = null;
+    let newestTime = -1;
+    (window.allQuizzes || []).forEach(q => {
+        const t = q.createdAt ? new Date(q.createdAt).getTime() : 0;
+        if (t > newestTime) {
+            newestTime = t;
+            newestCategory = (q.category || 'classic').toString().toLowerCase().trim();
+        }
+    });
+
+    const newBadge = `<span class="absolute -top-2 -right-2 bg-rose-500 text-white text-[9px] font-black px-2 py-0.5 rounded-full shadow-lg uppercase tracking-wider animate-pulse">NEW</span>`;
+
+    // Καθάρισε όλα τα badges, βάλε μόνο στο σωστό
+    cats.forEach(cat => {
+        const el = document.getElementById('new-badge-' + cat);
+        if (el) el.innerHTML = (cat === newestCategory) ? newBadge : '';
+    });
+}
+
+function renderMenuUI() {
+    const container = document.getElementById('menu-container');
+    if (!container) return;
+
+    const inactiveBase = "glass-panel text-gray-400";
+    const baseClass = "p-4 rounded-xl text-center flex flex-col items-center justify-center gap-2 transition-all duration-300 relative";
+
+    // 🔥 Βρες την κατηγορία του ΠΙΟ ΠΡΟΣΦΑΤΟΥ quiz (με βάση το createdAt) → εκεί πάει το "NEW"
+    let newestCategory = null;
+    let newestTime = -1;
+    (window.allQuizzes || []).forEach(q => {
+        const t = q.createdAt ? new Date(q.createdAt).getTime() : 0;
+        if (t > newestTime) {
+            newestTime = t;
+            newestCategory = (q.category || 'classic').toString().toLowerCase().trim();
+        }
+    });
+
+    const newBadge = `<span class="absolute -top-2 -right-2 bg-rose-500 text-white text-[9px] font-black px-1.5 py-0.5 rounded-full shadow-lg uppercase tracking-wider animate-pulse">NEW</span>`;
+    const badgeFor = (cat) => (newestCategory === cat ? newBadge : '');
+
+    container.innerHTML = `
+        <div class="grid grid-cols-2 gap-3 mb-8 max-w-xl mx-auto">
+            <button onclick="selectMenuCategory('classic')" class="${baseClass} ${
+                selectedMenuCategory === 'classic' 
+                ? 'bg-emerald-500/20 !border-emerald-400 text-white font-bold !shadow-[0_0_20px_rgba(16,185,129,0.4)] scale-[1.02]' 
+                : `${inactiveBase} hover:!border-emerald-500 hover:text-white hover:!shadow-[0_0_25px_rgba(16,185,129,0.5)] hover:scale-[1.02]`
+            }">
+                ${badgeFor('classic')}
+                <span class="text-2xl">🏆</span>
+                <span class="text-xs font-black tracking-wider uppercase">CLASSIC QUIZ</span>
+            </button>
+
+            <button onclick="selectMenuCategory('thematic')" class="${baseClass} ${
+                selectedMenuCategory === 'thematic' 
+                ? 'bg-blue-500/20 !border-blue-400 text-white font-bold !shadow-[0_0_20px_rgba(59,130,246,0.4)] scale-[1.02]' 
+                : `${inactiveBase} hover:!border-blue-500 hover:text-white hover:!shadow-[0_0_25px_rgba(59,130,246,0.5)] hover:scale-[1.02]`
+            }">
+                ${badgeFor('thematic')}
+                <span class="text-2xl">🎨</span>
+                <span class="text-xs font-black tracking-wider uppercase">ΘΕΜΑΤΙΚΑ QUIZ</span>
+            </button>
+
+            <button onclick="selectMenuCategory('mini')" class="${baseClass} ${
+                selectedMenuCategory === 'mini' 
+                ? 'bg-purple-500/20 !border-purple-400 text-white font-bold !shadow-[0_0_20px_rgba(168,85,247,0.4)] scale-[1.02]' 
+                : `${inactiveBase} hover:!border-purple-500 hover:text-white hover:!shadow-[0_0_25px_rgba(168,85,247,0.5)] hover:scale-[1.02]`
+            }">
+                ${badgeFor('mini')}
+                <span class="text-2xl">⚡</span>
+                <span class="text-xs font-black tracking-wider uppercase">MINI QUIZ</span>
+            </button>
+
+            <button onclick="selectMenuCategory('logo')" class="${baseClass} ${
+                selectedMenuCategory === 'logo' 
+                ? 'bg-amber-500/20 !border-amber-400 text-white font-bold !shadow-[0_0_20px_rgba(245,158,11,0.4)] scale-[1.02]' 
+                : `${inactiveBase} hover:!border-amber-500 hover:text-white hover:!shadow-[0_0_25px_rgba(245,158,11,0.5)] hover:scale-[1.02]`
+            }">
+                ${badgeFor('logo')}
+                <span class="text-2xl">🖼️</span>
+                <span class="text-xs font-black tracking-wider uppercase">LOGO QUIZ</span>
+            </button>
+        </div>
+        
+        <div id="filtered-quizzes-list" class="space-y-4 max-w-xl mx-auto"></div>
+    `;
+
+    renderFilteredQuizzes();
+}
+
+
+
+function renderFilteredQuizzes() {
+    const listContainer = document.getElementById('filtered-quizzes-list');
+    if (!listContainer) return;
+
+    const filtered = allQuizzes.filter(q => {
+        const qCat = (q.category || q.boardCategory || 'classic').toString().toLowerCase().trim();
+        const sCat = selectedMenuCategory.toString().toLowerCase().trim();
+        return qCat === sCat;
+    });
+
+    if (filtered.length === 0) {
+        listContainer.innerHTML = `<p class='text-gray-500 text-xs text-center py-8 italic uppercase tracking-wider'>Δεν υπάρχουν επεισόδια (Category: ${selectedMenuCategory})</p>`;
+        return;
+    }
+
+   // 🔥 Όλα τα δυναμικά Hover Glows, μαζί με τα νέα χρώματα!
+    const colorThemes = {
+        emerald: { border: "!border-emerald-500/40 hover:!border-emerald-400", text: "text-emerald-400", glow: "!shadow-[0_0_10px_rgba(16,185,129,0.1)] hover:!shadow-[0_0_25px_rgba(16,185,129,0.6)]", bgIcon: "bg-emerald-500/10 border-emerald-500/20" },
+        blue:    { border: "!border-blue-500/40 hover:!border-blue-400",   text: "text-blue-400",   glow: "!shadow-[0_0_10px_rgba(59,130,246,0.1)] hover:!shadow-[0_0_25px_rgba(59,130,246,0.6)]",  bgIcon: "bg-blue-500/10 border-blue-500/20" },
+        cyan:    { border: "!border-cyan-500/40 hover:!border-cyan-400",   text: "text-cyan-400",   glow: "!shadow-[0_0_10px_rgba(6,182,212,0.1)] hover:!shadow-[0_0_25px_rgba(6,182,212,0.6)]",  bgIcon: "bg-cyan-500/10 border-cyan-500/20" },
+        purple:  { border: "!border-purple-500/40 hover:!border-purple-400", text: "text-purple-400", glow: "!shadow-[0_0_10px_rgba(168,85,247,0.1)] hover:!shadow-[0_0_25px_rgba(168,85,247,0.6)]", bgIcon: "bg-purple-500/10 border-purple-500/20" },
+        indigo:  { border: "!border-indigo-500/40 hover:!border-indigo-400", text: "text-indigo-400", glow: "!shadow-[0_0_10px_rgba(99,102,241,0.1)] hover:!shadow-[0_0_25px_rgba(99,102,241,0.6)]", bgIcon: "bg-indigo-500/10 border-indigo-500/20" },
+        amber:   { border: "!border-amber-500/40 hover:!border-amber-400",  text: "text-amber-400",  glow: "!shadow-[0_0_10px_rgba(245,158,11,0.1)] hover:!shadow-[0_0_25px_rgba(245,158,11,0.6)]",  bgIcon: "bg-amber-500/10 border-amber-500/20" },
+        orange:  { border: "!border-orange-500/40 hover:!border-orange-400", text: "text-orange-400", glow: "!shadow-[0_0_10px_rgba(249,115,22,0.1)] hover:!shadow-[0_0_25px_rgba(249,115,22,0.6)]", bgIcon: "bg-orange-500/10 border-orange-500/20" },
+        red:     { border: "!border-red-500/40 hover:!border-red-400",      text: "text-red-400",    glow: "!shadow-[0_0_10px_rgba(239,68,68,0.1)] hover:!shadow-[0_0_25px_rgba(239,68,68,0.6)]",   bgIcon: "bg-red-500/10 border-red-500/20" },
+        rose:    { border: "!border-rose-500/40 hover:!border-rose-400",    text: "text-rose-400",   glow: "!shadow-[0_0_10px_rgba(244,63,94,0.1)] hover:!shadow-[0_0_25px_rgba(244,63,94,0.6)]",   bgIcon: "bg-rose-500/10 border-rose-500/20" },
+        slate:   { border: "!border-slate-500/40 hover:!border-slate-400",  text: "text-slate-400",  glow: "!shadow-[0_0_10px_rgba(148,163,184,0.1)] hover:!shadow-[0_0_25px_rgba(148,163,184,0.6)]", bgIcon: "bg-slate-500/10 border-slate-500/20" },
+        white:   { border: "!border-white/20 hover:!border-white/60",       text: "text-white",      glow: "!shadow-[0_0_10px_rgba(255,255,255,0.05)] hover:!shadow-[0_0_25px_rgba(255,255,255,0.3)]", bgIcon: "bg-white/5 border-white/10" }
+    };
+
+    let html = "";
+    filtered.forEach(quiz => {
+        const displayTitle = quiz.title || quiz.slug.replace(/-/g, ' ').toUpperCase();
+        const theme = colorThemes[quiz.color] || colorThemes.emerald;
+        
+        let iconHtml = `<span class="text-2xl drop-shadow-md">🏆</span>`;
+        if (quiz.icon) {
+            if (quiz.icon.startsWith('http')) iconHtml = `<img src="${quiz.icon}" class="w-8 h-8 object-contain rounded-lg" alt="logo">`;
+            else iconHtml = `<span class="text-2xl drop-shadow-md">${quiz.icon}</span>`;
+        }
+
+        html += `
+            <button onclick="selectQuiz('${quiz.slug}')" class="flex justify-between items-center glass-panel ${theme.border} ${theme.glow} transition-all duration-300 p-4 w-full transform hover:scale-[1.02]">
+                <div class="flex items-center text-left flex-1 pr-4">
+                    <div class="w-12 h-12 rounded-xl ${theme.bgIcon} flex items-center justify-center mr-4 shrink-0 shadow-inner">
+                        ${iconHtml}
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="text-xl font-bold text-white leading-tight">${displayTitle}</span>
+                        <span class="text-[11px] text-gray-400 mt-1 font-bold uppercase tracking-widest">${quiz.releaseDate || 'ΝΕΟ QUIZ'}</span>
+                    </div>
+                </div>
+                <span class="${theme.text} font-black shrink-0 text-sm tracking-wider transition-transform duration-300 group-hover:translate-x-1">PLAY →</span>
+            </button>
+        `;
+    });
+    listContainer.innerHTML = html;
 }
 
 function goToPage(pageId) {
@@ -72,82 +241,153 @@ function goToPage(pageId) {
     }
 }
 
-function selectQuiz(fileName) { 
-    selectedQuizFile = fileName; 
-    goToPage('page-names'); 
+// ─── SEO LOBBY ─────────────────────────────────────────────────────────────
+function populateSEOLobby(slug) {
+    const quiz = (window.allQuizzes || []).find(q => q.slug === slug);
+    const title = quiz?.title || slug.replace(/-/g, ' ').toUpperCase();
+    const category = quiz?.category || 'classic';
+    const categoryLabels = {
+        classic:  'Classic Football Quiz',
+        thematic: 'Θεματικό Football Quiz',
+        mini:     'Mini Football Quiz',
+        logo:     'Logo Football Quiz'
+    };
+    const titleEl = document.getElementById('lobby-quiz-title');
+    const descEl  = document.getElementById('seo-description');
+    if (titleEl) titleEl.innerText = title;
+    if (descEl) descEl.innerText =
+        `Καλώς ήρθατε στο "${title}" — ένα ${categoryLabels[category] || 'Football Quiz'} ` +
+        `για δύο παίκτες. Αντιμετωπίστε ο ένας τον άλλον σε ερωτήσεις ποδοσφαίρου: ` +
+        `ιστορία, στατιστικά, παίκτες, ομάδες και πολλά ακόμα. ` +
+        `Ο παίκτης με τους περισσότερους πόντους στο τέλος κερδίζει. Καλή επιτυχία!`;
+    document.title = `${title} | FootQuiz Couch Play`;
 }
 
+// ─── ΕΠΙΛΟΓΗ ΚΟΥΙΖ ─────────────────────────────────────────────────────────
+function selectQuiz(slug) {
+    selectedQuizFile = slug;
+    history.pushState({ quiz: slug }, '', `?quiz=${slug}`);
+    populateSEOLobby(slug);
+    goToPage('page-names');
+}
+
+// Καλείται από το κουμπί "START MATCH" στο page-names (χωρίς arguments)
 async function initGame() {
+    if (!selectedQuizFile) {
+        alert("Παρακαλώ επίλεξε πρώτα ένα κουίζ!");
+        goToPage('page-quiz-list');
+        return;
+    }
+
+    history.pushState({}, '', window.location.pathname);
+    window.addEventListener('beforeunload', handleBeforeUnload);
+
     players.p1.name = document.getElementById('p1-input').value.trim() || "P1";
     players.p2.name = document.getElementById('p2-input').value.trim() || "P2";
     document.getElementById('board-p1-name').innerText = players.p1.name;
     document.getElementById('board-p2-name').innerText = players.p2.name;
-    players.p1.score = 0; players.p2.score = 0; 
-    document.getElementById('score-1').innerText = "0"; 
+    players.p1.score = 0; players.p2.score = 0;
+    document.getElementById('score-1').innerText = "0";
     document.getElementById('score-2').innerText = "0";
-    
+
     currentTurn = 'p1'; answeredQuestions = 0; isPenaltyMode = false; penaltyIndex = 0;
     players.p1.x2Used = false;
     players.p2.x2Used = false;
     isX2Active = false;
-    document.getElementById('regular-board').classList.remove('hidden'); 
-    document.getElementById('penalty-board').classList.remove('flex'); 
+    playedPenaltyIds = [];
+
+    document.getElementById('regular-board').classList.remove('hidden');
+    document.getElementById('penalty-board').classList.remove('flex');
     document.getElementById('penalty-board').classList.add('hidden');
 
     try {
-        // ANTI-CHEAT URL: Ζητάμε τα δεδομένα από τη βάση
-        const response = await fetch('http://localhost:5000/api/quiz/' + selectedQuizFile); 
-                       
-        if (!response.ok) throw new Error("Δεν βρέθηκε το επεισόδιο στη βάση");
-        
+        const response = await fetch(`http://localhost:5000/api/quiz/${selectedQuizFile}`);
+        if (!response.ok) throw new Error(`Server returned ${response.status}`);
         quizData = await response.json();
         document.getElementById('quiz-main-title').innerText = quizData.quizTitle;
-        buildTable(); 
-        updateTurnUI(); 
         goToPage('page-game');
-    } catch (error) { 
-        console.error(error);
-        alert(`Σφάλμα φόρτωσης επεισοδίου από το server!`); 
-        goToPage('page-select'); 
+        buildTable();
+        updateTurnUI();
+    } catch (error) {
+        console.error("Σφάλμα φόρτωσης κουίζ:", error);
+        alert("Σφάλμα φόρτωσης επεισοδίου από τον server!");
+        goToPage('page-quiz-list');
     }
 }
-
-function confirmExitGame() { 
-    if (confirm("Είσαι σίγουρος;")) goToPage('page-select'); 
-}
+// confirmExitGame, closeExitModal και executeExit ορίζονται στο index.html (inline script)
 
 function buildTable() {
     const tbody = document.getElementById('quiz-table-body'); 
     tbody.innerHTML = ""; 
     totalQuestions = 0; 
+    
     quizData.categories.forEach(cat => {
-        const categoryLogo = cat.logo ? cat.logo : '⚽';
-        let row = `<tr class="border-b border-emerald-500/30">
-            <td class="p-3 md:p-6 text-left flex items-center gap-4 text-white uppercase">
-                <div class="flex-shrink-0 w-10 h-10 bg-emerald-500/10 rounded-xl flex items-center justify-center border border-emerald-500/20 shadow-inner">
-                    <span class="text-2xl drop-shadow-md">${categoryLogo}</span>
-                </div>
-                <span class="font-black tracking-wider">${cat.name}</span>
-            </td>`;
-        for (let i = 1; i <= 3; i++) {
-            let q = cat.questions.find(qu => qu.level === i);
-            if (q) { 
-                totalQuestions++; 
-                row += `<td class="p-2 md:p-4"><button class="btn-points" onclick="openQ(this, '${cat.name}', ${i})">${q.points}</button></td>`; 
-            } else { 
-                row += `<td class="p-2 md:p-4"></td>`; 
-            }
+        totalQuestions += cat.questions.length; 
+
+        const chars = Array.from(cat.name.trim());
+        let categoryIcon = '⚽';
+        let displayName = cat.name.trim();
+
+        if (chars.length > 0 && !/^[A-Za-zΑ-Ωα-ω0-9]/.test(chars[0])) {
+            categoryIcon = chars[0]; 
+            displayName = chars.slice(1).join('').trim(); 
         }
-        row += `</tr>`; 
+
+        let buttonsHtml = cat.questions.map(q => `
+            <button class="btn-points shrink-0" onclick="openQ(this, '${cat.name.replace(/'/g, "\\'")}', ${q.level})">
+                ${q.points}
+            </button>
+        `).join('');
+
+        // 🔥 Η ΝΕΑ ΛΟΓΙΚΗ (ΤΕΛΕΙΑ ΓΙΑ 2, 3 ΚΑΙ ΟΛΑ ΤΑ ΚΙΝΗΤΑ)
+        let buttonsContainerClass = "";
+        const qCount = cat.questions.length;
+
+        if (qCount === 2) {
+            // Ακριβώς 2: Ομοιόμορφα απλωμένα
+            buttonsContainerClass = "flex flex-wrap items-center justify-around w-full sm:w-[90%]";
+        } else if (qCount === 3) {
+            // Ακριβώς 3: Μεγαλύτερο κενό για να φτάνει πιο δεξιά (sm:gap-16, lg:gap-24) 
+            // Στο κινητό (gap-3.5) ίσα που χωράνε, κι αν είναι πολύ μικρό το κινητό κάνει wrap με ασφάλεια!
+            buttonsContainerClass = "flex flex-wrap items-center justify-start gap-3.5 sm:gap-16 lg:gap-24";
+        } else {
+            // 1, 4, 5+: Μαζεμένα κανονικά
+            buttonsContainerClass = "flex flex-wrap items-center justify-start gap-2.5 sm:gap-10 lg:gap-16";
+        }
+
+      let row = `
+        <tr class="border-b border-emerald-500/20 hover:bg-white/5 transition-colors duration-200">
+            <td class="py-3 sm:py-5 pr-2 sm:pr-4 w-[45%] sm:w-[40%] align-middle pl-2 sm:pl-4">
+                <div class="flex items-center gap-2 sm:gap-4 md:gap-5">
+                    <div class="w-10 h-10 sm:w-12 sm:h-12 md:w-14 md:h-14 bg-emerald-500/10 rounded-xl flex items-center justify-center border border-emerald-500/20 shrink-0 shadow-sm">
+                        <span class="text-xl sm:text-2xl md:text-3xl drop-shadow-md">${categoryIcon}</span>
+                    </div>
+                    <span class="font-black text-white text-xs sm:text-base md:text-lg lg:text-xl uppercase tracking-wider leading-tight drop-shadow-sm">${displayName}</span>
+                </div>
+            </td>
+            <td class="py-3 sm:py-5 pl-2 sm:pl-10 w-[55%] sm:w-[60%] align-middle">
+                <div class="${buttonsContainerClass}">
+                    ${buttonsHtml}
+                </div>
+            </td>
+        </tr>`;
+        
         tbody.innerHTML += row;
     });
 }
 
-// 🔒 Η ΝΕΑ ΣΥΝΑΡΤΗΣΗ ΓΙΑ ΤΟ ANTI-CHEAT (Τραβάει τις απαντήσεις κρυφά στο κλικ)
 async function openQ(btn, catName, lvl) {
     clickedButton = btn; 
     currentQuestion = quizData.categories.find(c => c.name === catName).questions.find(q => q.level === lvl);
     
+    ['answer-input', 'answer-input-2', 'top5-input', 'whoami-input', 'tp-input'].forEach(id => {
+        let el = document.getElementById(id);
+        if(el) {
+            el.value = "";
+            el.dataset.locked = "false";
+        }
+    });
+
     try {
         const response = await fetch('http://localhost:5000/api/quiz/validate', {
             method: 'POST',
@@ -156,10 +396,25 @@ async function openQ(btn, catName, lvl) {
         });
         const data = await response.json();
         
-        // "Κουμπώνουμε" τις απαντήσεις πάνω στην ερώτηση ΜΟΝΟ τώρα που άνοιξε!
-        currentQuestion.correctAnswers = data.correctAnswers || [];
-        currentQuestion.correctAnswer = currentQuestion.correctAnswers[0] || "";
-        currentQuestion.answerImage = data.answerImage;
+       // ✅ Ενημερώνουμε την απάντηση ΜΟΝΟ αν ο server μας τη στείλει!
+        if (data.correctAnswers && data.correctAnswers.length > 0) {
+            currentQuestion.correctAnswers = data.correctAnswers;
+            currentQuestion.correctAnswer = data.correctAnswers[0];
+        } else if (!currentQuestion.correctAnswer && currentQuestion.correctAnswers && currentQuestion.correctAnswers.length > 0) {
+            currentQuestion.correctAnswer = currentQuestion.correctAnswers[0];
+        } else if (!currentQuestion.correctAnswer && currentQuestion.answer) {
+            currentQuestion.correctAnswer = currentQuestion.answer;
+        }
+
+        currentQuestion.requiredCount = data.requiredCount || 1;
+        currentQuestion.requiresLock = data.requiresLock !== false;
+        // 🔥 ANSWER EXTRAS (συνοδευτικό κείμενο ανά απάντηση — μόνο στην αποκάλυψη)
+        currentQuestion.answerExtras = data.answerExtras || [];
+        currentQuestion.extraText = data.extraText || "";
+
+        if (data.answerImage) {
+            currentQuestion.answerImage = data.answerImage;
+        }
         
         if (currentQuestion.type === 'multiple_choice' && currentQuestion.options) {
             currentQuestion.correctIndex = currentQuestion.options.findIndex(opt => opt === currentQuestion.correctAnswer);
@@ -172,7 +427,7 @@ async function openQ(btn, catName, lvl) {
     document.getElementById('modal-question-text').innerHTML = currentQuestion.questionText;
     document.getElementById('modal-cancel-btn').classList.remove('hidden'); 
     
-    ['type-standard', 'judge-section', 'type-higher-lower', 'auto-result-section', 'type-top-5', 'type-multiple-choice', 'type-who-am-i', 'type-50-50','type-three-peat'].forEach(id => {
+    ['type-standard', 'judge-section', 'type-higher-lower', 'auto-result-section', 'type-top-5', 'type-multiple-choice', 'type-who-am-i', 'type-50-50', 'type-three-peat', 'type-guess-score'].forEach(id => {
         document.getElementById(id).classList.add('hidden'); 
         document.getElementById(id).classList.remove('flex', 'sm:flex-row', 'grid');
     });
@@ -188,10 +443,10 @@ async function openQ(btn, catName, lvl) {
         document.getElementById('type-higher-lower').classList.replace('hidden', 'flex'); 
         document.getElementById('type-higher-lower').classList.add('sm:flex-row'); 
     } 
-    else if (currentQuestion.type === 'top_5') { 
+    else if (currentQuestion.type === 'top5') { 
         resetTop5(); 
         document.getElementById('type-top-5').classList.replace('hidden', 'flex'); 
-    } 
+    }
     else if (currentQuestion.type === 'multiple_choice') { 
         for(let i=0; i<4; i++) {
             document.getElementById(`mc-btn-${i}`).classList.add('hidden'); 
@@ -205,12 +460,10 @@ async function openQ(btn, catName, lvl) {
     }
     else if (currentQuestion.type === 'who_am_i') { 
         document.getElementById('who-am-i-clues').innerHTML = currentQuestion.clues.map(c => `<li>${c}</li>`).join(""); 
-        document.getElementById('whoami-input').value = ""; 
         document.getElementById('correct-answer-text').innerText = currentQuestion.correctAnswer; 
         document.getElementById('type-who-am-i').classList.replace('hidden', 'flex'); 
     } 
     else if (currentQuestion.type === 'club_combo') {
-        document.getElementById('answer-input').value = ""; 
         document.getElementById('correct-answer-text').innerText = currentQuestion.correctAnswer; 
         document.getElementById('type-standard').classList.replace('hidden', 'flex');
         document.getElementById('clubcombo-warning-modal').classList.replace('hidden', 'flex');            
@@ -219,9 +472,23 @@ async function openQ(btn, catName, lvl) {
         resetThreePeat(); 
         document.getElementById('type-three-peat').classList.replace('hidden', 'flex'); 
     }
+    else if (currentQuestion.type === 'guess_the_score' || currentQuestion.format === 'guess_the_score') {
+        document.getElementById('gts-team1-label').innerText = currentQuestion.options?.[0] || 'ΟΜΑΔΑ 1';
+        document.getElementById('gts-team2-label').innerText = currentQuestion.options?.[1] || 'ΟΜΑΔΑ 2';
+        document.getElementById('gts-input-1').value = '0';
+        document.getElementById('gts-input-2').value = '0';
+        document.getElementById('type-guess-score').classList.replace('hidden', 'flex');
+    }
     else { 
-        document.getElementById('answer-input').value = ""; 
-        document.getElementById('correct-answer-text').innerText = currentQuestion.correctAnswer; 
+        document.getElementById('correct-answer-text').innerText = currentQuestion.correctAnswer || "";
+        const input2 = document.getElementById('answer-input-2');
+        if (input2) {
+            if (currentQuestion.requiredCount > 1) {
+                input2.classList.remove('hidden'); input2.value = ''; input2.dataset.locked = 'false';
+            } else {
+                input2.classList.add('hidden'); input2.value = ''; input2.dataset.locked = 'false';
+            }
+        }
         document.getElementById('type-standard').classList.replace('hidden', 'flex'); 
     }
     
@@ -233,19 +500,92 @@ function cancelQuestion() {
     clickedButton = null; 
 }
 
-function revealAnswer() { 
-    document.getElementById('type-standard').classList.replace('flex', 'hidden'); 
-    document.getElementById('judge-section').classList.replace('hidden', 'flex'); 
+async function checkStandardAnswer() { 
+    const input1 = document.getElementById('answer-input');
+    const input2 = document.getElementById('answer-input-2');
+    const isDoubleAnswer = currentQuestion.requiredCount > 1;
+    const needsLock = currentQuestion.requiresLock !== false;
 
-    if (currentQuestion.answerImage) {
-        document.getElementById('modal-image').src = currentQuestion.answerImage;
-        document.getElementById('modal-image-container').classList.replace('hidden', 'flex');
+    if (needsLock && input1.dataset.locked !== "true") {
+        input1.classList.add('border-rose-500', 'bg-rose-900/30'); 
+        setTimeout(() => input1.classList.remove('border-rose-500', 'bg-rose-900/30'), 500);
+        return; 
     }
-}        
+    if (isDoubleAnswer && input2 && needsLock && input2.dataset.locked !== "true") {
+        input2.classList.add('border-rose-500', 'bg-rose-900/30'); 
+        setTimeout(() => input2.classList.remove('border-rose-500', 'bg-rose-900/30'), 500);
+        return; 
+    }
 
-function revealWhoAmIAnswer() { 
+    const ans1 = input1.value.trim();
+    if (!ans1) return;
+    document.getElementById('type-standard').classList.replace('flex', 'hidden'); 
+
+    try {
+        if (isDoubleAnswer && input2) {
+            const ans2 = input2.value.trim();
+            const [res1, res2] = await Promise.all([
+                fetch('http://localhost:5000/api/quiz/validate', {
+                    method: 'POST', headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ questionId: currentQuestion.id, playerAnswer: ans1 })
+                }),
+                fetch('http://localhost:5000/api/quiz/validate', {
+                    method: 'POST', headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ questionId: currentQuestion.id, playerAnswer: ans2 })
+                })
+            ]);
+            const data1 = await res1.json();
+            const data2 = await res2.json();
+            const sameAnswer = ans1.toLowerCase() === ans2.toLowerCase();
+            const bothCorrect = data1.isCorrect && data2.isCorrect && !sameAnswer;
+            const revealText = (data1.correctAnswers?.length > 0)
+                ? data1.correctAnswers.join(' + ')
+                : (currentQuestion.correctAnswers?.join(' + ') || '—');
+            showAutoResult(bothCorrect, revealText, data1.extraText);
+        } else {
+            const response = await fetch('http://localhost:5000/api/quiz/validate', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ questionId: currentQuestion.id, playerAnswer: ans1 })
+            });
+            const data = await response.json();
+            const correctTextToDisplay = 
+                (data.correctAnswers?.length > 0) ? data.correctAnswers.join(' / ') :
+                data.correctAnswer || currentQuestion.correctAnswer || '—';
+            showAutoResult(data.isCorrect, correctTextToDisplay, data.extraText);
+            if (data.answerImage) {
+                document.getElementById('modal-image').src = data.answerImage;
+                document.getElementById('modal-image-container').classList.replace('hidden', 'flex');
+            }
+        }
+    } catch (e) { console.error(e); }
+}
+
+async function checkWhoAmIAnswer() { 
+    const inputObj = document.getElementById('whoami-input');
+
+    if (inputObj.dataset.locked !== "true") {
+        inputObj.classList.add('border-rose-500', 'bg-rose-900/30'); 
+        setTimeout(() => inputObj.classList.remove('border-rose-500', 'bg-rose-900/30'), 500);
+        return; 
+    }
+
+    let playerAns = inputObj.value.trim();
+    if (playerAns === "") return;
+
     document.getElementById('type-who-am-i').classList.replace('flex', 'hidden'); 
-    document.getElementById('judge-section').classList.replace('hidden', 'flex'); 
+
+    try {
+        const response = await fetch('http://localhost:5000/api/quiz/validate', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ questionId: currentQuestion.id, playerAnswer: playerAns })
+        });
+        const data = await response.json();
+
+// 🔥 ΚΑΙ ΕΔΩ BULLETPROOF
+        showAutoResult(data.isCorrect, data.correctAnswer || currentQuestion.correctAnswer || currentQuestion.answer || "ΣΦΑΛΜΑ: ΔΕΝ ΒΡΕΘΗΚΕ Η ΛΕΞΗ", data.extraText); }
+         catch (e) { console.error(e); }
 }
 
 function answerQuestion(isCorrect) { 
@@ -271,10 +611,23 @@ function guessMultipleChoice(idx) {
     showAutoResult(idx === currentQuestion.correctIndex, currentQuestion.options[currentQuestion.correctIndex]); 
 }
 
-function showAutoResult(isCorrect, correctAnswerText) {
+// 🔥 ANSWER EXTRAS HELPERS — εμφανίζουν το προαιρετικό συνοδευτικό κείμενο στην αποκάλυψη
+function extraSpanHTML(extra) {
+    if (!extra || !String(extra).trim()) return "";
+    return ` <span class="text-gray-400 text-[0.7em] font-normal opacity-80">(${String(extra).trim()})</span>`;
+}
+function getAnswerExtra(answerName) {
+    if (!currentQuestion || !currentQuestion.answerExtras || !currentQuestion.correctAnswers) return "";
+    const idx = currentQuestion.correctAnswers.findIndex(a => String(a).trim().toLowerCase() === String(answerName).trim().toLowerCase());
+    return (idx !== -1) ? (currentQuestion.answerExtras[idx] || "") : "";
+}
+
+function showAutoResult(isCorrect, correctAnswerText, extraText) {
     document.getElementById('modal-cancel-btn').classList.add('hidden');
     document.getElementById('auto-result-section').classList.replace('hidden', 'flex');
-    document.getElementById('auto-correct-answer').innerText = correctAnswerText;
+    // Αν δεν δόθηκε extra, ψάξε το με βάση το όνομα της απάντησης
+    const extra = (extraText !== undefined && extraText !== null) ? extraText : getAnswerExtra(correctAnswerText);
+    document.getElementById('auto-correct-answer').innerHTML = (correctAnswerText || "") + extraSpanHTML(extra);
     
     if (isCorrect) {
         if (localStorage.getItem("footQuiz_muted") !== "true") sfxCorrect.play();
@@ -298,43 +651,76 @@ function resetTop5() {
     document.getElementById('top5-lives-text').innerText = `Λάθη: 0/1`;
     document.getElementById('top5-input-area').classList.remove('hidden'); 
     document.getElementById('top5-continue-btn').classList.add('hidden'); 
-    document.getElementById('top5-input').value = "";
+    
+    let inputObj = document.getElementById('top5-input');
+    if(inputObj) {
+        inputObj.value = "";
+        inputObj.dataset.locked = "false";
+    }
     
     for(let i=0; i<5; i++) { 
-        let s = document.querySelector(`#slot-${i} span`); 
-        s.classList.add('hidden'); 
-        s.classList.remove('text-rose-400', 'text-emerald-400', 'text-white'); 
+        let slotText = document.getElementById(`slot-text-${i}`); 
+        slotText.classList.add('hidden'); 
+        slotText.classList.remove('block', 'text-rose-400', 'text-emerald-400', 'text-white'); 
+        slotText.innerText = "";
     }
+    // Reset wrong answer slot
+    const slotWrong = document.getElementById('slot-wrong');
+    const slotTextWrong = document.getElementById('slot-text-wrong');
+    if (slotWrong) slotWrong.classList.add('hidden');
+    if (slotTextWrong) slotTextWrong.innerText = "";
     document.getElementById('top5-warning-modal').classList.remove('hidden');
 }
 
 function guessTop5() {
-    let guess = document.getElementById('top5-input').value.trim().toLowerCase(); 
-    document.getElementById('top5-input').value = ""; 
+    const inputObj = document.getElementById('top5-input');
+    
+    if (inputObj.dataset.locked !== "true") {
+        inputObj.classList.add('border-rose-500', 'bg-rose-900/30'); 
+        setTimeout(() => inputObj.classList.remove('border-rose-500', 'bg-rose-900/30'), 500);
+        return; 
+    }
+
+    let guess = inputObj.value.trim();
+    const guessDisplay = guess;
+    const guessLower = guess.toLowerCase();
+    inputObj.value = ""; 
+    inputObj.dataset.locked = "false"; 
+
     if(guess === "") return;
     
-    let foundIndex = -1;
+    let foundSlotIndex = -1;
+    
+    // 🔥 Ψάχνουμε αν το όνομα υπάρχει στις απαντήσεις
     for(let i=0; i<currentQuestion.correctAnswers.length; i++) { 
-        let isMatch = Array.isArray(currentQuestion.correctAnswers[i]) 
-            ? currentQuestion.correctAnswers[i].some(ans => ans.toLowerCase() === guess)
-            : currentQuestion.correctAnswers[i].toLowerCase() === guess;
-
-        if(!top5Found[i] && isMatch) { 
-            foundIndex = i; 
+        let ansStr = String(currentQuestion.correctAnswers[i]).toLowerCase();
+        
+        // Τα index 0,1,2,3 αντιστοιχούν στις θέσεις 1,2,3,4. 
+        // Από το index 4 και ΜΕΤΑ (5η, 6η, 7η απάντηση), ΟΛΑ αντιστοιχούν στην 5η θέση (slot 4)!
+        let slotIndex = i < 4 ? i : 4; 
+        
+        if(!top5Found[slotIndex] && ansStr === guessLower) { 
+            foundSlotIndex = slotIndex; 
             break; 
         } 
     }
     
-    if(foundIndex !== -1) {
-        top5Found[foundIndex] = true; 
+    if(foundSlotIndex !== -1) {
+        top5Found[foundSlotIndex] = true; 
         top5CorrectCount++;
         document.getElementById('top5-found-text').innerText = `Βρέθηκαν: ${top5CorrectCount}/5`;
         
-        let slot = document.querySelector(`#slot-${foundIndex} span`); 
-        let displayName = Array.isArray(currentQuestion.correctAnswers[foundIndex]) ? currentQuestion.correctAnswers[foundIndex][0] : currentQuestion.correctAnswers[foundIndex];
-        slot.innerText = displayName; 
-        slot.classList.remove('hidden', 'text-white', 'text-rose-400'); 
-        slot.classList.add('text-emerald-400');
+        let slotText = document.getElementById(`slot-text-${foundSlotIndex}`); 
+        
+        // 🔥 Αν είναι το 5ο slot, τύπωσε ΟΛΟΥΣ όσους ήταν από την 5η απάντηση και μετά!
+        if (foundSlotIndex === 4) {
+            slotText.innerHTML = currentQuestion.correctAnswers.slice(4).map((n, k) => n + extraSpanHTML(currentQuestion.answerExtras?.[4 + k] || "")).join(" / ");
+        } else {
+            slotText.innerHTML = currentQuestion.correctAnswers[foundSlotIndex] + extraSpanHTML(currentQuestion.answerExtras?.[foundSlotIndex] || "");
+        }
+        
+        slotText.classList.remove('hidden'); 
+        slotText.classList.add('block', 'text-emerald-400'); 
         
         sfxCorrect.currentTime = 0;
         if (localStorage.getItem("footQuiz_muted") !== "true") sfxCorrect.play().catch(e => console.log(e));
@@ -344,6 +730,14 @@ function guessTop5() {
         top5Mistakes++; 
         document.getElementById('top5-lives-text').innerText = `Λάθη: ${top5Mistakes}/1`;
         
+        // Εμφάνιση λάθος απάντησης στο slot-wrong
+        const slotWrong = document.getElementById('slot-wrong');
+        const slotTextWrong = document.getElementById('slot-text-wrong');
+        if (slotWrong && slotTextWrong) {
+            slotTextWrong.innerText = guessDisplay;
+            slotWrong.classList.remove('hidden');
+        }
+
         sfxWrong.currentTime = 0;
         if (localStorage.getItem("footQuiz_muted") !== "true") sfxWrong.play().catch(e => console.log(e));
         
@@ -362,45 +756,113 @@ function endGameTop5() {
     
     if(pts > 0) updateScore(pts);
     
+    // Αποκάλυψη των κρυμμένων
     for(let i=0; i<5; i++) { 
         if(!top5Found[i]) { 
-            let slot = document.querySelector(`#slot-${i} span`); 
-            let displayName = Array.isArray(currentQuestion.correctAnswers[i]) ? currentQuestion.correctAnswers[i][0] : currentQuestion.correctAnswers[i];
-            slot.innerText = displayName; 
-            slot.classList.remove('hidden', 'text-white', 'text-emerald-400'); 
-            slot.classList.add('text-rose-400'); 
+            let slotText = document.getElementById(`slot-text-${i}`); 
+            
+            // 🔥 Αν χάσει και αποκαλυφθεί η 5η θέση, δείξε τους πάλι όλους
+            if (i === 4 && currentQuestion.correctAnswers.length >= 5) {
+                slotText.innerHTML = currentQuestion.correctAnswers.slice(4).map((n, k) => n + extraSpanHTML(currentQuestion.answerExtras?.[4 + k] || "")).join(" / ");
+            } else if (currentQuestion.correctAnswers[i]) {
+                slotText.innerHTML = currentQuestion.correctAnswers[i] + extraSpanHTML(currentQuestion.answerExtras?.[i] || "");
+            }
+            
+            slotText.classList.remove('hidden'); 
+            slotText.classList.add('block', 'text-rose-400'); 
         } 
     }
 }
 
-function takePenalty() {
+// 🔥 ΑΝΑΒΑΘΜΙΣΜΕΝΗ ΛΕΙΤΟΥΡΓΙΑ ΠΕΝΑΛΤΙ (ΜΕ ANTI-REPEAT ΚΑΙ POST REQUEST)
+async function takePenalty() {
     document.getElementById('modal-image-container').classList.replace('flex', 'hidden');
     document.getElementById('modal-image-container').classList.add('hidden'); 
     document.getElementById('modal-image').src = '';
 
-    if (!quizData.penalties || quizData.penalties.length === 0) {
-        quizData.penalties = [
-            { questionText: "Ποιος παίκτης έχει τα περισσότερα Μουντιάλ;", options: ["Πελέ", "Μαραντόνα"], correctIndex: 0 },
-            { questionText: "Ποια ομάδα έχει τα περισσότερα πρωταθλήματα Αγγλίας;", options: ["Μάντσεστερ Γ.", "Λίβερπουλ"], correctIndex: 0 }
-        ];
+    try {
+        const response = await fetch('http://localhost:5000/api/penalties/random', {
+            method: 'POST', // Στέλνουμε πλέον POST αίτημα
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ playedIds: playedPenaltyIds }) // Στέλνουμε τα IDs που έχουν ήδη παιχτεί
+        });
+        const penalties = await response.json();
+
+        if (!penalties || penalties.length === 0) {
+            alert("Δεν υπάρχουν πέναλτι στη βάση! Πρόσθεσε μερικά από το Admin Panel.");
+            return;
+        }
+
+        // Παίρνουμε το πρώτο διαθέσιμο από τη λίστα που μας έστειλε ο server
+        currentQuestion = penalties[0];
+
+        // 🧠 Αποθηκεύουμε το ID για να μην ξανατύχει στο ίδιο session!
+        playedPenaltyIds.push(currentQuestion.id);
+
+        currentQuestion.options = [currentQuestion.optionA, currentQuestion.optionB];
+        currentQuestion.correctIndex = currentQuestion.correctIndex;
+        currentQuestion.points = 1; 
+
+        document.getElementById('modal-cancel-btn').classList.add('hidden'); 
+        document.getElementById('modal-category').innerText = `ΠΕΝΑΛΤΙ - ΣΕΙΡΑ ΤΟΥ ${players[currentTurn].name}`;
+        document.getElementById('modal-question-text').innerText = currentQuestion.questionText;
+        
+        ['type-standard', 'judge-section', 'type-higher-lower', 'auto-result-section', 'type-top-5', 'type-multiple-choice', 'type-who-am-i', 'type-50-50'].forEach(id => { 
+            document.getElementById(id).classList.add('hidden'); 
+            document.getElementById(id).classList.remove('flex', 'sm:flex-row', 'grid'); 
+        });
+        
+        document.getElementById('pen-btn-0').innerText = currentQuestion.options[0]; 
+        document.getElementById('pen-btn-1').innerText = currentQuestion.options[1];
+        document.getElementById('type-50-50').classList.replace('hidden', 'flex'); 
+        document.getElementById('type-50-50').classList.add('sm:flex-row');
+        document.getElementById('question-modal').classList.replace('hidden', 'flex');
+
+    } catch (error) {
+        console.error("Σφάλμα κατά τη φόρτωση πέναλτι:", error);
+        alert("Σφάλμα σύνδεσης με τον server για τα πέναλτι.");
+    }
+}
+
+function gtsChange(inputNum, delta) {
+    const el = document.getElementById(`gts-input-${inputNum}`);
+    const current = parseInt(el.value) || 0;
+    const newVal = Math.max(0, Math.min(99, current + delta));
+    el.value = newVal;
+}
+
+async function checkGuessScore() {
+    const s1 = document.getElementById('gts-input-1').value.trim();
+    const s2 = document.getElementById('gts-input-2').value.trim();
+
+    if (s1 === '' || s2 === '') {
+        const emptyInput = s1 === ''
+            ? document.getElementById('gts-input-1')
+            : document.getElementById('gts-input-2');
+        emptyInput.classList.add('border-rose-500', 'bg-rose-900/30');
+        setTimeout(() => emptyInput.classList.remove('border-rose-500', 'bg-rose-900/30'), 500);
+        return;
     }
 
-    currentQuestion = quizData.penalties[penaltyIndex % quizData.penalties.length];
-    document.getElementById('modal-cancel-btn').classList.add('hidden'); 
-    document.getElementById('modal-category').innerText = `ΠΕΝΑΛΤΙ - ΣΕΙΡΑ ΤΟΥ ${players[currentTurn].name}`;
-    document.getElementById('modal-question-text').innerText = currentQuestion.questionText;
-    
-    ['type-standard', 'judge-section', 'type-higher-lower', 'auto-result-section', 'type-top-5', 'type-multiple-choice', 'type-who-am-i', 'type-50-50'].forEach(id => { 
-        document.getElementById(id).classList.add('hidden'); 
-        document.getElementById(id).classList.remove('flex', 'sm:flex-row', 'grid'); 
-    });
-    
-    document.getElementById('pen-btn-0').innerText = currentQuestion.options[0]; 
-    document.getElementById('pen-btn-1').innerText = currentQuestion.options[1];
-    document.getElementById('type-50-50').classList.replace('hidden', 'flex'); 
-    document.getElementById('type-50-50').classList.add('sm:flex-row');
-    document.getElementById('question-modal').classList.replace('hidden', 'flex');
+    const playerAnswer = `${s1}-${s2}`;
+    document.getElementById('type-guess-score').classList.replace('flex', 'hidden');
+
+    try {
+        const response = await fetch('http://localhost:5000/api/quiz/validate', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ questionId: currentQuestion.id, playerAnswer })
+        });
+        const data = await response.json();
+        const revealText = data.correctAnswers?.join(' / ') || data.correctAnswer || playerAnswer;
+        showAutoResult(data.isCorrect, revealText, data.extraText);
+    } catch(e) { console.error(e); }
 }
+
+// gts-input-1/2: Enter για submit (τα βελάκια χειρίζονται την αλλαγή τιμής)
+document.getElementById('gts-input-2').addEventListener('keypress', function(e) {
+    if (e.key === 'Enter' && !document.getElementById('type-guess-score').classList.contains('hidden')) checkGuessScore();
+});
 
 function guess5050(idx) { 
     document.getElementById('type-50-50').classList.replace('flex', 'hidden'); 
@@ -449,6 +911,7 @@ function endTurn() {
 }
 
 function showWinner(name, finalScoreText) {
+    removeBeforeUnload();
     sfxWin.currentTime = 0;
     if (localStorage.getItem("footQuiz_muted") !== "true") sfxWin.play().catch(e => console.log(e));
 
@@ -491,9 +954,10 @@ function updateTurnUI() {
     }
 }
 
-document.getElementById('answer-input').addEventListener('keypress', function (e) { if (e.key === 'Enter' && !document.getElementById('type-standard').classList.contains('hidden')) revealAnswer(); });
+document.getElementById('answer-input').addEventListener('keypress', function (e) { if (e.key === 'Enter' && !document.getElementById('type-standard').classList.contains('hidden')) checkStandardAnswer(); });
+document.getElementById('answer-input-2').addEventListener('keypress', function (e) { if (e.key === 'Enter' && !document.getElementById('type-standard').classList.contains('hidden')) checkStandardAnswer(); });
 document.getElementById('top5-input').addEventListener('keypress', function (e) { if (e.key === 'Enter' && !document.getElementById('top5-input-area').classList.contains('hidden')) guessTop5(); });
-document.getElementById('whoami-input').addEventListener('keypress', function (e) { if (e.key === 'Enter' && !document.getElementById('type-who-am-i').classList.contains('hidden')) revealWhoAmIAnswer(); });
+document.getElementById('whoami-input').addEventListener('keypress', function (e) { if (e.key === 'Enter' && !document.getElementById('type-who-am-i').classList.contains('hidden')) checkWhoAmIAnswer(); });
 document.getElementById('tp-input').addEventListener('keypress', function (e) { 
     if (e.key === 'Enter' && !document.getElementById('type-three-peat').classList.contains('hidden')) guessThreePeat(); 
 });
@@ -562,7 +1026,13 @@ function closeDonateModal() {
 function resetThreePeat() {
     tpFoundCount = 0;
     tpFoundList = [];
-    document.getElementById('tp-input').value = "";
+    
+    let inputObj = document.getElementById('tp-input');
+    if(inputObj) {
+        inputObj.value = "";
+        inputObj.dataset.locked = "false";
+    }
+    
     document.getElementById('tp-input-area').classList.remove('hidden');
     document.getElementById('tp-continue-btn').classList.add('hidden');
     document.getElementById('tp-game-over').classList.replace('flex', 'hidden'); 
@@ -579,28 +1049,34 @@ function resetThreePeat() {
 }
 
 function guessThreePeat() {
-    let guess = document.getElementById('tp-input').value.trim().toLowerCase();
-    document.getElementById('tp-input').value = "";
+    const inputObj = document.getElementById('tp-input');
+    
+    if (inputObj.dataset.locked !== "true") {
+        inputObj.classList.add('border-rose-500', 'bg-rose-900/30'); 
+        setTimeout(() => inputObj.classList.remove('border-rose-500', 'bg-rose-900/30'), 500);
+        return; 
+    }
+
+    let guess = inputObj.value.trim().toLowerCase();
+    inputObj.value = "";
+    inputObj.dataset.locked = "false"; 
+
     if (guess === "") return;
 
-    let matchedArray = currentQuestion.correctAnswers.find(arr => 
-        Array.isArray(arr) ? arr.some(v => v.toLowerCase() === guess) : arr.toLowerCase() === guess
-    );
+    let matchedIndex = currentQuestion.correctAnswers.findIndex(ans => ans.toLowerCase() === guess);
 
-    if (matchedArray) {
-        let primaryName = Array.isArray(matchedArray) ? matchedArray[0] : matchedArray; 
-        let isAlreadyFound = tpFoundList.includes(primaryName);
-
-        if (!isAlreadyFound) {
-            tpFoundList.push(primaryName);
+    if (matchedIndex !== -1) {
+        let matchedName = currentQuestion.correctAnswers[matchedIndex];
+        
+        if (!tpFoundList.includes(matchedName)) {
+            tpFoundList.push(matchedName);
             
             let slot = document.getElementById(`tp-slot-${tpFoundCount}`);
-            slot.innerText = primaryName.toUpperCase(); 
+            slot.innerHTML = matchedName.toUpperCase() + extraSpanHTML(currentQuestion.answerExtras?.[matchedIndex] || "");
             slot.classList.replace('bg-black/40', 'bg-emerald-900/60');
             slot.classList.replace('border-emerald-500', 'border-yellow-400');
             
             tpFoundCount++;
-            
             sfxCorrect.currentTime = 0;
             if (localStorage.getItem("footQuiz_muted") !== "true") sfxCorrect.play().catch(e=>console.log(e));
 
@@ -612,10 +1088,10 @@ function guessThreePeat() {
                 document.getElementById('tp-continue-btn').innerText = "3-PEAT! + " + (isX2Active ? currentQuestion.points * 2 : currentQuestion.points);
             }
         } else {
-            triggerThreePeatError();
+            triggerThreePeatError(); 
         }
     } else {
-        triggerThreePeatError();
+        triggerThreePeatError(); 
     }
 }
 
@@ -626,11 +1102,13 @@ function triggerThreePeatError() {
     document.getElementById('modal-cancel-btn').classList.add('hidden');
     document.getElementById('tp-input-area').classList.add('hidden');
     
-    let missedAnswers = currentQuestion.correctAnswers
-        .map(arr => Array.isArray(arr) ? arr[0] : arr) 
-        .filter(primaryName => !tpFoundList.includes(primaryName)); 
+    let missedAnswers = currentQuestion.correctAnswers.filter(ans => !tpFoundList.includes(ans));
     
-    let missedHtml = missedAnswers.map(ans => `<span class="bg-gray-800 text-rose-400 px-3 py-1 rounded border border-rose-500/50 font-bold">${ans}</span>`).join('');
+    let missedHtml = missedAnswers.map(ans => {
+        const gi = currentQuestion.correctAnswers.indexOf(ans);
+        const ex = (gi !== -1) ? (currentQuestion.answerExtras?.[gi] || "") : "";
+        return `<span class="bg-slate-800 text-rose-400 px-3 py-1.5 rounded-lg border border-rose-500/30 font-bold">${ans}${extraSpanHTML(ex)}</span>`;
+    }).join('');
     document.getElementById('tp-missed-list').innerHTML = missedHtml;
     
     document.getElementById('tp-game-over').classList.replace('hidden', 'flex');
@@ -640,3 +1118,188 @@ window.closeThreePeatWarning = function() {
     document.getElementById('threepeat-warning-modal').classList.add('hidden');
     document.getElementById('tp-input').focus(); 
 };  
+
+let autocompleteTimeout = null;
+
+// 🔥 ΕΔΩ ΕΙΝΑΙ ΤΟ ΝΕΟ ΣΥΣΤΗΜΑ ΓΙΑ ΤΑ EMOJIS ΣΤΟ ΑΥΤΟΜΑΤΟ ΨΑΞΙΜΟ
+function setupAutocomplete(inputId) {
+    const inputElement = document.getElementById(inputId);
+    if (!inputElement) return;
+    
+    let currentFocus = -1; 
+
+    inputElement.dataset.locked = "false";
+
+    document.addEventListener('click', function (e) {
+        if (e.target !== inputElement) closeAllLists();
+    });
+
+    inputElement.addEventListener('input', function() {
+        let val = this.value;
+        this.dataset.locked = "false"; 
+        closeAllLists();
+        
+        if (!val || val.length < 2) return; 
+
+        currentFocus = -1; 
+
+        clearTimeout(autocompleteTimeout);
+        autocompleteTimeout = setTimeout(async () => {
+            try {
+                const response = await fetch(`http://localhost:5000/api/dictionary/search?q=${val}`);
+                const suggestions = await response.json();
+                
+                if (suggestions.length === 0) return;
+
+                let listNode = document.createElement("DIV");
+                listNode.setAttribute("id", this.id + "autocomplete-list");
+                listNode.setAttribute("class", "autocomplete-items");
+                
+                this.parentNode.style.position = "relative";
+                this.parentNode.appendChild(listNode);
+
+                suggestions.forEach(item => {
+                    let itemNode = document.createElement("DIV");
+                    itemNode.classList.add("autocomplete-item");
+                    
+                    // 🌍 ΥΠΟΛΟΓΙΣΜΟΣ EMOJI ΑΝΑΛΟΓΑ ΜΕ ΤΗΝ ΚΑΤΗΓΟΡΙΑ
+                    let emoji = '👤';
+                    if (item.type === 'team') emoji = '🛡️';
+                    else if (item.type === 'manager') emoji = '👔';
+                    else if (item.type === 'stadium') emoji = '🏟️';
+                    else if (item.type === 'location') emoji = '🌍';
+                    else if (item.type === 'custom') emoji = '✍️';
+                    
+                    itemNode.style.display = "flex";
+                    itemNode.style.justifyContent = "space-between";
+                    itemNode.style.alignItems = "center";
+                    
+                    let nameHtml = "";
+                    let matchIndex = item.name.toLowerCase().indexOf(val.toLowerCase());
+                    if(matchIndex !== -1) {
+                        let before = item.name.substring(0, matchIndex);
+                        let match = item.name.substring(matchIndex, matchIndex + val.length);
+                        let after = item.name.substring(matchIndex + val.length);
+                        nameHtml = `${emoji} ${before}<strong class="text-emerald-400">${match}</strong>${after}`;
+                    } else {
+                        nameHtml = `${emoji} ${item.name}`;
+                    }
+
+                    let pillsHTML = '';
+                    
+                    if (item.position) {
+                        pillsHTML += `<span class="text-[10px] font-black bg-blue-500/10 border border-blue-500/30 text-blue-400 px-1.5 py-0.5 rounded uppercase tracking-wider">${item.position}</span>`;
+                    }
+                    
+                    if (item.birthDate && item.type === 'player') {
+                        const birthYear = new Date(item.birthDate).getFullYear();
+                        const currentYear = new Date().getFullYear();
+                        const age = currentYear - birthYear;
+                        pillsHTML += `<span class="text-[10px] font-black bg-white/5 border border-white/10 text-gray-400 px-1.5 py-0.5 rounded tracking-wider">${age} yrs</span>`;
+                    }
+
+                    itemNode.innerHTML = `
+                        <span>${nameHtml}</span>
+                        <div style="display: flex; gap: 6px; align-items: center;">${pillsHTML}</div>
+                        <input type='hidden' value='${item.name.replace(/'/g, "&#39;")}'>
+                    `;
+                    
+                    itemNode.addEventListener("click", function(e) {
+                        inputElement.value = this.getElementsByTagName("input")[0].value;
+                        inputElement.dataset.locked = "true"; 
+                        closeAllLists();
+                        inputElement.focus(); 
+                    });
+                    
+                    listNode.appendChild(itemNode);
+                });
+            } catch(e) { console.error("Autocomplete error:", e); }
+        }, 300); 
+    });
+
+    inputElement.addEventListener('keydown', function(e) {
+        let list = document.getElementById(this.id + "autocomplete-list");
+        let x = list ? list.getElementsByClassName("autocomplete-item") : null;
+        
+        if (e.key === "ArrowDown") {
+            currentFocus++;
+            addActive(x);
+        } else if (e.key === "ArrowUp") {
+            currentFocus--;
+            addActive(x);
+        } else if (e.key === "Enter") {
+            if (x && x.length > 0) {
+                e.preventDefault(); 
+                if (currentFocus > -1) {
+                    x[currentFocus].click(); 
+                } else {
+                    x[0].click(); 
+                }
+            }
+        }
+    });
+
+    function addActive(x) {
+        if (!x) return false;
+        removeActive(x);
+        if (currentFocus >= x.length) currentFocus = 0;
+        if (currentFocus < 0) currentFocus = (x.length - 1);
+        x[currentFocus].classList.add("autocomplete-active");
+        x[currentFocus].scrollIntoView({ block: "nearest" }); 
+    }
+
+    function removeActive(x) {
+        for (let i = 0; i < x.length; i++) {
+            x[i].classList.remove("autocomplete-active");
+        }
+    }
+}
+
+function closeAllLists(elmnt) {
+    var x = document.getElementsByClassName("autocomplete-items");
+    for (var i = 0; i < x.length; i++) {
+        if (elmnt != x[i]) {
+            x[i].parentNode.removeChild(x[i]);
+        }
+    }
+}
+
+setupAutocomplete('answer-input');
+setupAutocomplete('answer-input-2');
+setupAutocomplete('top5-input');
+setupAutocomplete('whoami-input');
+setupAutocomplete('tp-input');
+
+// 🔥 ΒΑΛΕ ΑΥΤΟ ΣΤΟ ΤΕΛΟΣ ΤΟΥ ΑΡΧΕΙΟΥ, ΕΞΩ ΑΠΟ ΟΛΕΣ ΤΙΣ ΑΛΛΕΣ ΣΥΝΑΡΤΗΣΕΙΣ
+function openCategory(categorySlug, titleText, colorHex) {
+    console.log("Testing button: openCategory clicked for " + categorySlug); 
+    
+    selectedMenuCategory = categorySlug;
+    
+    const titleEl = document.getElementById('category-title-ui');
+    if (titleEl) {
+        titleEl.innerText = titleText;
+        titleEl.style.color = colorHex;
+    }
+
+    renderFilteredQuizzes();
+    goToPage('page-quiz-list');
+}
+
+// beforeunload handler — ενεργό μόνο κατά τη διάρκεια παιχνιδιού
+function handleBeforeUnload(e) {
+    e.preventDefault();
+    e.returnValue = '';
+}
+function removeBeforeUnload() {
+    window.removeEventListener('beforeunload', handleBeforeUnload);
+}
+
+// Καλείται από το executeExit (ορίζεται στο index.html)
+window.resetGameState = function() {
+    quizData = null;
+    selectedQuizFile = "";
+    removeBeforeUnload();
+    history.pushState({}, '', window.location.pathname);
+    goToPage('page-quiz-list');
+};

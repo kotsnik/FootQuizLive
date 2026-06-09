@@ -3,269 +3,724 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="icon" type="image/png" href="global-images/logo.png"> 
+    <title>FootQuiz Blog - Ιστορίες Ποδοσφαίρου & Trivia</title>
+    <link rel="icon" type="image/png" href="global-images/logo.png">
     <meta name="google-adsense-account" content="ca-pub-7405954812447460">
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7405954812447460" crossorigin="anonymous"></script>
-
-    <title>FootQuiz Blog - Ιστορίες Ποδοσφαίρου & Trivia</title>
     <script src="https://cdn.tailwindcss.com"></script>
-   
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
     <style>
+        /* ══════════════════════════════════════════
+           GLOBAL DESIGN SYSTEM
+        ══════════════════════════════════════════ */
+        :root {
+            --navy-950: #0a1931;
+            --navy-900: #0c1e38;
+            --navy-800: #0f2444;
+            --navy-700: #132d54;
+            --emerald:  #10b981;
+            --gold:     #f59e0b;
+        }
+
+        *, *::before, *::after { box-sizing: border-box; }
+
         body {
-            background-color: #050B14;
-            background-image: 
-                radial-gradient(circle at 10% 20%, rgba(0, 255, 135, 0.05), transparent 30%),
-                radial-gradient(circle at 90% 80%, rgba(0, 163, 255, 0.05), transparent 30%);
-            background-attachment: fixed;
-            color: #f8fafc;
-            font-family: 'DM Sans', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-family: 'DM Sans', sans-serif;
+            background-color: var(--navy-950);
+            color: #fff;
+            overflow-x: hidden;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
         }
-        .glass-panel {
-            background: rgba(13, 27, 42, 0.65);
+
+        /* Grid texture */
+        body::before {
+            content: '';
+            position: fixed; inset: 0;
+            background-image:
+                linear-gradient(rgba(16,185,129,.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(16,185,129,.03) 1px, transparent 1px);
+            background-size: 48px 48px;
+            pointer-events: none; z-index: 0;
+        }
+
+        .font-display { font-family: 'Bebas Neue', sans-serif; }
+
+        /* ── BLOBS ── */
+        .blob {
+            position: fixed; border-radius: 50%;
+            filter: blur(130px); pointer-events: none; z-index: 0;
+        }
+        .blob-1 {
+            width: 600px; height: 600px;
+            background: radial-gradient(circle, rgba(16,185,129,.09) 0%, transparent 70%);
+            top: -160px; left: -160px;
+        }
+        .blob-2 {
+            width: 500px; height: 500px;
+            background: radial-gradient(circle, rgba(245,158,11,.065) 0%, transparent 70%);
+            bottom: -100px; right: -100px;
+        }
+        .blob-3 {
+            width: 380px; height: 380px;
+            background: radial-gradient(circle, rgba(59,130,246,.055) 0%, transparent 70%);
+            top: 45%; left: 55%;
+        }
+
+        /* ══════════════════════════════════════════
+           SIDE MENU
+        ══════════════════════════════════════════ */
+        #side-menu {
+            background: linear-gradient(180deg, #070f1f 0%, #0a1931 100%);
+            border-right: 1px solid rgba(16,185,129,.12);
+        }
+
+        /* ══════════════════════════════════════════
+           HAMBURGER
+        ══════════════════════════════════════════ */
+        #menu-btn {
+            background: rgba(10,25,49,.85) !important;
+            border: 1px solid rgba(255,255,255,.09) !important;
+            backdrop-filter: blur(12px) !important;
+            border-radius: 0.875rem !important;
+            color: rgba(16,185,129,.8) !important;
+            transition: all .25s ease !important;
+        }
+        #menu-btn:hover { border-color: rgba(16,185,129,.35) !important; color: #fff !important; }
+
+        /* ══════════════════════════════════════════
+           TOP SITE HEADER BAR
+        ══════════════════════════════════════════ */
+        .site-header {
+            position: sticky; top: 0; z-index: 80;
+            background: rgba(10,25,49,.92);
+            border-bottom: 1px solid rgba(255,255,255,.07);
             backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
         }
+
+        /* ══════════════════════════════════════════
+           PAGE EYEBROW
+        ══════════════════════════════════════════ */
+        .page-eyebrow {
+            display: inline-flex; align-items: center; gap: 0.5rem;
+            font-size: 0.65rem; font-weight: 700;
+            text-transform: uppercase; letter-spacing: .35em;
+            color: rgba(16,185,129,.8);
+        }
+        .page-eyebrow::before, .page-eyebrow::after {
+            content: ''; display: block; width: 2rem; height: 1px;
+            background: rgba(16,185,129,.3);
+        }
+
+        /* ══════════════════════════════════════════
+           TAG BADGE
+        ══════════════════════════════════════════ */
+        .tag-badge {
+            display: inline-block;
+            padding: 0.2rem 0.65rem;
+            border-radius: 9999px;
+            font-size: 0.65rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: .09em;
+            background: rgba(16,185,129,.1);
+            color: var(--emerald);
+            border: 1px solid rgba(16,185,129,.2);
+            transition: background .2s ease;
+        }
+        .tag-badge:hover { background: rgba(16,185,129,.18); }
+
+        /* ══════════════════════════════════════════
+           ARTICLE CARDS
+        ══════════════════════════════════════════ */
         .article-card {
-            background: rgba(255, 255, 255, 0.02);
-            border: 1px solid rgba(255, 255, 255, 0.05);
-            transition: all 0.3s ease;
+            background: rgba(12,30,56,.65);
+            border: 1px solid rgba(255,255,255,.07);
+            border-radius: 1.25rem;
+            backdrop-filter: blur(14px);
+            overflow: hidden;
+            transition: border-color .3s ease, transform .3s ease, box-shadow .3s ease;
         }
         .article-card:hover {
-            background: rgba(255, 255, 255, 0.04);
-            border-color: rgba(0, 232, 122, 0.3);
+            border-color: rgba(16,185,129,.2);
+            transform: translateY(-3px);
+            box-shadow: 0 16px 48px rgba(0,0,0,.4);
         }
-        h2 { color: #00ff87; margin-top: 1.5rem; margin-bottom: 0.5rem; }
-        p { line-height: 1.8; margin-bottom: 1.5rem; font-size: 1.1rem; color: #cbd5e1; }
-        .tag-badge {
-            background: rgba(0, 232, 122, 0.1);
-            color: #00ff87;
-            border: 1px solid rgba(0, 232, 122, 0.2);
-            padding: 0.2rem 0.6rem;
-            border-radius: 9999px;
-            font-size: 0.75rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-        }
-        /* Εφέ για τις εικόνες του άρθρου */
-        .article-img {
+
+        /* Image wrapper */
+        .article-img-wrap {
             width: 100%;
-            height: 300px;
+            height: 220px;
+            overflow: hidden;
+            position: relative;
+        }
+        @media (min-width: 640px) { .article-img-wrap { height: 280px; } }
+        @media (min-width: 768px) { .article-img-wrap { height: 340px; } }
+
+        .article-img {
+            width: 100%; height: 100%;
             object-fit: cover;
-            border-radius: 1rem;
-            margin-bottom: 1.5rem;
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+            transition: transform .5s ease;
         }
-        @media (min-width: 768px) {
-            .article-img { height: 400px; }
+        .article-card:hover .article-img { transform: scale(1.03); }
+
+        /* Gradient overlay on image */
+        .article-img-wrap::after {
+            content: '';
+            position: absolute; inset: 0;
+            background: linear-gradient(to bottom, transparent 50%, rgba(10,25,49,.85) 100%);
         }
+
+        /* Article body */
+        .article-body {
+            padding: 1.5rem;
+        }
+        @media (min-width: 640px) { .article-body { padding: 2rem; } }
+
+        /* Article number badge */
+        .article-num {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 3.5rem;
+            line-height: 1;
+            color: rgba(16,185,129,.12);
+            position: absolute;
+            top: 1rem; right: 1.25rem;
+            pointer-events: none;
+            user-select: none;
+        }
+
+        .article-title {
+            font-weight: 800;
+            font-size: 1.25rem;
+            line-height: 1.3;
+            color: rgba(240,250,255,.95);
+            margin-bottom: 0.5rem;
+            transition: color .25s ease;
+        }
+        @media (min-width: 640px) { .article-title { font-size: 1.45rem; } }
+        .article-card:hover .article-title { color: #fff; }
+
+        .article-meta {
+            display: flex; align-items: center; gap: 0.5rem;
+            font-size: 0.75rem;
+            color: rgba(130,155,185,.6);
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+        .article-meta-dot {
+            width: 3px; height: 3px; border-radius: 50%;
+            background: rgba(130,155,185,.4); flex-shrink: 0;
+        }
+
+        .article-text {
+            color: rgba(165,190,215,.68);
+            font-size: 0.875rem;
+            line-height: 1.8;
+        }
+        @media (min-width: 640px) { .article-text { font-size: 0.9375rem; } }
+        .article-text strong { color: rgba(220,235,250,.88); font-weight: 700; }
+
+        /* Read-more indicator */
+        .read-more {
+            display: inline-flex; align-items: center; gap: 0.35rem;
+            margin-top: 1.25rem;
+            font-size: 0.75rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: .1em;
+            color: rgba(16,185,129,.7);
+            transition: color .2s ease;
+        }
+        .article-card:hover .read-more { color: var(--emerald); }
+
+        /* Separator between articles */
+        .article-sep {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,.06), transparent);
+            margin: 0;
+        }
+
+        /* ══════════════════════════════════════════
+           FEATURED ARTICLE  (first one, bigger)
+        ══════════════════════════════════════════ */
+        .article-featured .article-img-wrap {
+            height: 260px;
+        }
+        @media (min-width: 640px) { .article-featured .article-img-wrap { height: 360px; } }
+        @media (min-width: 768px) { .article-featured .article-img-wrap { height: 440px; } }
+
+        .article-featured .article-title {
+            font-size: 1.5rem;
+        }
+        @media (min-width: 640px) { .article-featured .article-title { font-size: 1.85rem; } }
+
+        /* ══════════════════════════════════════════
+           MUTE / COOKIE / SCROLL-TOP
+        ══════════════════════════════════════════ */
+        #globalMuteBtn {
+            background: rgba(10,25,49,.85) !important;
+            border: 1px solid rgba(255,255,255,.09) !important;
+            backdrop-filter: blur(12px) !important;
+            border-radius: 0.875rem !important;
+            width: 2.75rem !important; height: 2.75rem !important;
+            transition: all .3s ease !important;
+        }
+        #globalMuteBtn:hover {
+            border-color: rgba(16,185,129,.35) !important;
+            box-shadow: 0 0 16px rgba(16,185,129,.18) !important;
+        }
+        #site-notice {
+            background: rgba(10,25,49,.97) !important;
+            border: 1px solid rgba(255,255,255,.09) !important;
+            border-radius: 1.25rem !important;
+        }
+
+        /* ══════════════════════════════════════════
+           ENTRANCE ANIMATIONS
+        ══════════════════════════════════════════ */
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(22px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+        .anim-1 { animation: fadeUp .6s ease both; }
+        .anim-2 { animation: fadeUp .6s .08s ease both; }
+
+        .article-card { animation: fadeUp .55s ease both; }
+        .article-card:nth-child(1) { animation-delay: .10s; }
+        .article-card:nth-child(2) { animation-delay: .17s; }
+        .article-card:nth-child(3) { animation-delay: .24s; }
+        .article-card:nth-child(4) { animation-delay: .31s; }
+        .article-card:nth-child(5) { animation-delay: .38s; }
+        .article-card:nth-child(6) { animation-delay: .45s; }
+        .article-card:nth-child(7) { animation-delay: .52s; }
+        .article-card:nth-child(8) { animation-delay: .59s; }
+
+        /* ══════════════════════════════════════════
+           SCROLLBAR
+        ══════════════════════════════════════════ */
+        ::-webkit-scrollbar { width: 5px; }
+        ::-webkit-scrollbar-track { background: var(--navy-900); }
+        ::-webkit-scrollbar-thumb { background: rgba(16,185,129,.25); border-radius: 3px; }
     </style>
 </head>
-<body class="min-h-screen flex flex-col">
 
-    <header class="glass-panel py-4 px-6 flex justify-between items-center border-b border-emerald-500/30">
-        <h1 class="text-2xl font-black text-white uppercase tracking-widest ml-14"><span class="text-emerald-400">Foot</span>Quiz Blog</h1>
-        <a href="index.html" class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-2 px-4 rounded transition shadow-lg shadow-emerald-500/20">Επιστροφή στο Παιχνίδι</a>
+<body>
+
+    <!-- ── AMBIENT BACKGROUND ── -->
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+
+    <!-- ════════════════════════════════════════════
+         SITE HEADER BAR
+    ════════════════════════════════════════════ -->
+    <header class="site-header">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between">
+            <!-- Left: hamburger spacer + wordmark -->
+            <div class="flex items-center gap-4 pl-12">
+                <span class="font-display text-xl sm:text-2xl text-white tracking-widest leading-none">
+                    FOOT<span style="color:var(--emerald)">QUIZ</span>
+                    <span class="text-gray-600 font-display text-lg ml-1">/ BLOG</span>
+                </span>
+            </div>
+            <!-- Right: back link -->
+            <a href="index.html"
+               class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl font-bold text-xs uppercase tracking-wider transition-all text-black"
+               style="background:linear-gradient(135deg,var(--emerald),#059669);box-shadow:0 4px 16px rgba(16,185,129,.25);"
+               onmouseover="this.style.filter='brightness(1.1)'" onmouseout="this.style.filter='brightness(1)'">
+                <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"/></svg>
+                Παιχνίδι
+            </a>
+        </div>
     </header>
 
-     <button id="menu-btn" class="fixed top-4 left-4 z-[100] p-2.5 bg-slate-800/80 backdrop-blur-md rounded-xl border border-slate-700/50 text-emerald-400 hover:bg-slate-700 hover:text-white transition-all shadow-lg cursor-pointer">
-        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 6h16M4 12h16M4 18h16"></path>
+    <!-- ════════════════════════════════════════════
+         HAMBURGER  (ID preserved)
+    ════════════════════════════════════════════ -->
+    <button id="menu-btn" class="fixed top-4 left-4 z-[100] p-2.5 cursor-pointer shadow-lg">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 6h16M4 12h16M4 18h16"/>
         </svg>
     </button>
 
-    <div id="menu-overlay" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-[90] hidden transition-opacity cursor-pointer"></div>
+    <!-- ── OVERLAY ── -->
+    <div id="menu-overlay" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-[90] hidden transition-opacity cursor-pointer"></div>
 
-    <div id="side-menu" class="fixed inset-y-0 left-0 w-72 bg-slate-900 border-r border-emerald-500/30 z-[101] transform -translate-x-full transition-transform duration-300 ease-in-out shadow-2xl flex flex-col text-left">
-        <div class="flex items-center justify-between p-5 border-b border-slate-800">
-            <span class="text-xl font-black text-white tracking-widest uppercase">Foot<span class="text-emerald-400">Quiz</span></span>
-            <button id="close-menu-btn" class="text-gray-400 hover:text-emerald-400 transition-colors p-1 cursor-pointer">
-                <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"></path>
+    <!-- ════════════════════════════════════════════
+         SIDE MENU  (IDs & links preserved)
+    ════════════════════════════════════════════ -->
+    <div id="side-menu" class="fixed inset-y-0 left-0 w-72 z-[101] transform -translate-x-full transition-transform duration-300 ease-in-out shadow-2xl flex flex-col text-left">
+        <div class="flex items-center justify-between px-6 py-5" style="border-bottom:1px solid rgba(16,185,129,.1);">
+            <span class="font-display text-2xl tracking-widest text-white">FOOT<span style="color:var(--emerald)">QUIZ</span></span>
+            <button id="close-menu-btn" class="text-gray-500 hover:text-emerald-400 transition-colors p-1 cursor-pointer">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"/>
                 </svg>
             </button>
         </div>
-        <nav class="flex flex-col p-4 gap-2 mt-2">
-           <a href="index.html" class="flex items-center gap-4 text-gray-300 hover:text-white hover:bg-slate-800 p-3.5 rounded-xl font-bold uppercase tracking-wider transition-all">
-                <span class="text-2xl">🏠</span> Main Menu
-            </a>
-            <a href="couch-play/index.html" class="flex items-center gap-4 text-gray-300 hover:text-white hover:bg-slate-800 p-3.5 rounded-xl font-bold uppercase tracking-wider transition-all">
-                <span class="text-2xl">🛋️</span> Couch Play
-            </a>
-            <a href="coming-soon.html" class="flex items-center gap-4 text-gray-300 hover:text-white hover:bg-slate-800 p-3.5 rounded-xl font-bold uppercase tracking-wider transition-all">
-                <span class="text-2xl">🌍</span> Multiplayer
-            </a>
-            <a href="how-to-play.html" class="flex items-center gap-4 text-gray-300 hover:text-white hover:bg-slate-800 p-3.5 rounded-xl font-bold uppercase tracking-wider transition-all">
-                <span class="text-2xl">📖</span> How to Play
-            </a>
-            <a href="about.html" class="flex items-center gap-4 text-gray-300 hover:text-white hover:bg-slate-800 p-3.5 rounded-xl font-bold uppercase tracking-wider transition-all">
-                 <span class="text-2xl">📝</span> About Us
-            </a>
-            <a href="blog.html" class="flex items-center gap-4 text-emerald-400 bg-slate-800/50 p-3.5 rounded-xl font-bold uppercase tracking-wider transition-all border border-emerald-500/20">
-                 <span class="text-2xl">⚽</span> Blog
-            </a>
-            <a href="faq.html" class="flex items-center gap-4 text-gray-300 hover:text-white hover:bg-slate-800 p-3.5 rounded-xl font-bold uppercase tracking-wider transition-all">
-                 <span class="text-2xl">❓</span> FAQ
-            </a>
-            <a href="privacy.html" class="flex items-center gap-4 text-gray-300 hover:text-white hover:bg-slate-800 p-3.5 rounded-xl font-bold uppercase tracking-wider transition-all mt-4 border border-slate-700/50">
-                <span class="text-xl">🔒</span> Privacy
-            </a>
+        <nav class="flex flex-col p-4 gap-1 mt-3 flex-1">
+            <a href="index.html"            class="flex items-center gap-3 px-4 py-3 rounded-xl font-semibold text-sm uppercase tracking-wider text-gray-400 hover:text-white hover:bg-white/5 transition-all"><span>🏠</span> Main Menu</a>
+            <a href="couch-play/index.html" class="flex items-center gap-3 px-4 py-3 rounded-xl font-semibold text-sm uppercase tracking-wider text-gray-400 hover:text-white hover:bg-white/5 transition-all"><span>🛋️</span> Couch Play</a>
+            <a href="coming-soon.html"      class="flex items-center gap-3 px-4 py-3 rounded-xl font-semibold text-sm uppercase tracking-wider text-gray-400 hover:text-white hover:bg-white/5 transition-all"><span>🌍</span> Multiplayer</a>
+            <a href="how-to-play.html"      class="flex items-center gap-3 px-4 py-3 rounded-xl font-semibold text-sm uppercase tracking-wider text-gray-400 hover:text-white hover:bg-white/5 transition-all"><span>📖</span> How to Play</a>
+            <a href="about.html"            class="flex items-center gap-3 px-4 py-3 rounded-xl font-semibold text-sm uppercase tracking-wider text-gray-400 hover:text-white hover:bg-white/5 transition-all"><span>📝</span> About Us</a>
+            <a href="blog.html"             class="flex items-center gap-3 px-4 py-3 rounded-xl font-semibold text-sm uppercase tracking-wider transition-all" style="background:rgba(16,185,129,.08);color:var(--emerald);border:1px solid rgba(16,185,129,.15);"><span>⚽</span> Blog</a>
+            <a href="faq.html"              class="flex items-center gap-3 px-4 py-3 rounded-xl font-semibold text-sm uppercase tracking-wider text-gray-400 hover:text-white hover:bg-white/5 transition-all"><span>❓</span> FAQ</a>
+            <div class="mt-auto pt-4" style="border-top:1px solid rgba(255,255,255,.05);">
+                <a href="privacy.html"      class="flex items-center gap-3 px-4 py-3 rounded-xl font-semibold text-sm uppercase tracking-wider text-gray-500 hover:text-gray-300 hover:bg-white/5 transition-all"><span>🔒</span> Privacy Policy</a>
+            </div>
         </nav>
     </div>
 
-    <main class="flex-grow container mx-auto px-4 py-10 max-w-4xl">
-        
-        <div class="glass-panel p-8 md:p-12 rounded-3xl shadow-2xl">
-            
-            <h1 class="text-4xl md:text-5xl font-black mb-4 text-white">Ιστορίες Ποδοσφαίρου: Από τα Αλώνια στα Σαλόνια</h1>
-            <p class="text-xl text-emerald-400 font-bold mb-10 pb-6 border-b border-slate-700/50">Καλώς ήρθατε στο blog του FootQuiz! Εδώ δεν παίζουμε μόνο trivia, αλλά μαθαίνουμε και την ιστορία του βασιλιά των σπορ. Διαβάστε μερικές από τις πιο επικές στιγμές που σημάδεψαν το παγκόσμιο ποδόσφαιρο.</p>
+    <!-- ════════════════════════════════════════════
+         MAIN CONTENT
+    ════════════════════════════════════════════ -->
+    <main class="relative z-10 w-full max-w-4xl mx-auto px-4 sm:px-6 pt-10 pb-44 flex-1">
 
-            <article class="article-card p-6 md:p-8 rounded-2xl mb-10">
-                <div class="flex gap-2 mb-4">
-                    <span class="tag-badge">Champions League</span>
-                    <span class="tag-badge">Iconic Matches</span>
+        <!-- ── PAGE HEADER ── -->
+        <header class="mb-10 sm:mb-14 anim-1">
+            <div class="page-eyebrow mb-4 justify-center text-center w-full">Ιστορίες & Trivia</div>
+            <h1 class="font-display text-center text-5xl sm:text-6xl md:text-7xl text-white leading-none mb-4" style="letter-spacing:.02em;">
+                ΙΣΤΟΡΙΕΣ<br><span style="color:var(--emerald);">ΠΟΔΟΣΦΑΙΡΟΥ</span>
+            </h1>
+            <p class="text-center text-gray-500 text-sm sm:text-base font-medium max-w-md mx-auto leading-relaxed anim-2">
+                Εδώ δεν παίζουμε μόνο trivia — μαθαίνουμε την ιστορία του βασιλιά των σπορ.
+            </p>
+        </header>
+
+        <!-- ════════════════════════════════════════
+             ARTICLES
+        ════════════════════════════════════════ -->
+        <div class="space-y-5">
+
+            <!-- ── ARTICLE 1 — Featured ── -->
+            <article class="article-card article-featured">
+                <div class="article-img-wrap">
+                    <img src="https://res.cloudinary.com/dg3b99cgq/image/upload/q_auto/f_auto/v1776854282/steven_gerrard_liverpool_fc_2005__hgf5f0.webp"
+                         alt="Ο Στίβεν Τζέραρντ πανηγυρίζει με το τρόπαιο του Champions League το 2005"
+                         class="article-img">
                 </div>
-                <h2 class="text-3xl font-bold">1. Το Θαύμα της Κωνσταντινούπολης (2005)</h2>
-                <div class="text-sm text-gray-400 mb-6 font-bold tracking-wide">✍️ Συντακτική Ομάδα FootQuiz | 📅 12 Μαΐου 2026</div>
-                
-                <img src="https://res.cloudinary.com/dg3b99cgq/image/upload/q_auto/f_auto/v1776854282/steven_gerrard_liverpool_fc_2005__hgf5f0.webp" alt="Ο Στίβεν Τζέραρντ πανηγυρίζει με το τρόπαιο του Champions League το 2005" class="article-img">
-                
-                <p>Στις 25 Μαΐου 2005, το Στάδιο Ατατούρκ της Κωνσταντινούπολης φιλοξένησε ίσως τον πιο συγκλονιστικό τελικό στην ιστορία του UEFA Champions League. Αντιμέτωπες τέθηκαν δύο τεράστιες δυνάμεις του ευρωπαϊκού ποδοσφαίρου: Η Μίλαν του Κάρλο Αντσελότι και η Λίβερπουλ του Ράφα Μπενίτεθ.</p>
-                <p>Το πρώτο ημίχρονο ήταν ένας εφιάλτης για τους Άγγλους. Πριν καν συμπληρωθεί το πρώτο λεπτό, ο Πάολο Μαλντίνι άνοιξε το σκορ, γράφοντας ιστορία ως ο γηραιότερος σκόρερ σε τελικό της διοργάνωσης. Στη συνέχεια, ο Ερνάν Κρέσπο χτύπησε δύο φορές, στέλνοντας τις δύο ομάδες στα αποδυτήρια με το σκορ στο 3-0. Οι οπαδοί της Μίλαν πανηγύριζαν ήδη, ενώ αυτοί της Λίβερπουλ έμοιαζαν αποσβολωμένοι, τραγουδώντας το "You'll Never Walk Alone" μέσα στην απόγνωσή τους.</p>
-                <p>Και τότε, συνέβη το αδιανόητο. Μέσα σε έξι μαγικά λεπτά του δευτέρου ημιχρόνου (από το 54' έως το 60'), η Λίβερπουλ ισοφάρισε. Ο Στίβεν Τζέραρντ με μια επιβλητική κεφαλιά έδωσε το σύνθημα της αντεπίθεσης, ο Βλαντιμίρ Σμίτσερ με μακρινό σουτ έκανε το 3-2, και ο Τσάμπι Αλόνσο, παίρνοντας το ριμπάουντ από το δικό του χαμένο πέναλτι, ισοφάρισε σε 3-3.</p>
-                <p>Ο αγώνας οδηγήθηκε στην παράταση, όπου ο Γέρζι Ντούντεκ, ο τερματοφύλακας της Λίβερπουλ, έκανε μια διπλή, εξωπραγματική απόκρουση σε εξ επαφής σουτ του Αντρέι Σεβτσένκο. Στη διαδικασία των πέναλτι, τα "σπαγγέτι πόδια" του Ντούντεκ μπέρδεψαν τους Ιταλούς, και η Λίβερπουλ στέφθηκε Πρωταθλήτρια Ευρώπης, ολοκληρώνοντας το μεγαλύτερο comeback όλων των εποχών.</p>
+                <div class="article-body relative">
+                    <span class="article-num">01</span>
+                    <div class="flex flex-wrap gap-1.5 mb-3">
+                        <span class="tag-badge">Champions League</span>
+                        <span class="tag-badge">Iconic Matches</span>
+                    </div>
+                    <h2 class="article-title">Το Θαύμα της Κωνσταντινούπολης (2005)</h2>
+                    <div class="article-meta">
+                        <span>✍️ Συντακτική Ομάδα FootQuiz</span>
+                        <div class="article-meta-dot"></div>
+                        <span>📅 12 Μαΐου 2026</span>
+                    </div>
+                    <p class="article-text">Στις 25 Μαΐου 2005, το Στάδιο Ατατούρκ φιλοξένησε ίσως τον πιο συγκλονιστικό τελικό στην ιστορία του UEFA Champions League. Αντιμέτωπες τέθηκαν η Μίλαν του Αντσελότι και η Λίβερπουλ του Μπενίτεθ. Στο πρώτο ημίχρονο, πριν καν συμπληρωθεί το πρώτο λεπτό, ο Μαλντίνι άνοιξε το σκορ. Ο Κρέσπο χτύπησε δύο φορές. Ημίχρονο: 3-0. Οι οπαδοί της Μίλαν πανηγύριζαν ήδη.</p>
+                    <p class="article-text mt-3">Και τότε, συνέβη το αδιανόητο. Μέσα σε έξι μαγικά λεπτά — ο Τζέραρντ, ο Σμίτσερ, ο Αλόνσο — ισοφάρισαν σε 3-3. Στην παράταση, ο Ντούντεκ έκανε μια εξωπραγματική απόκρουση στον Σεβτσένκο. Τελικά, στα πέναλτι, τα "σπαγγέτι πόδια" του Ντούντεκ έγραψαν ιστορία. Η Λίβερπουλ ολοκλήρωσε το μεγαλύτερο comeback όλων των εποχών.</p>
+                    <div class="read-more">
+                        Το μεγαλύτερο comeback
+                        <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg>
+                    </div>
+                </div>
             </article>
 
-            <article class="article-card p-6 md:p-8 rounded-2xl mb-10">
-                <div class="flex gap-2 mb-4">
-                    <span class="tag-badge">World Cup</span>
-                    <span class="tag-badge">History</span>
+            <!-- ── ARTICLE 2 ── -->
+            <article class="article-card">
+                <div class="article-img-wrap">
+                    <img src="https://res.cloudinary.com/dg3b99cgq/image/upload/q_auto/f_auto/v1776854727/maracana_w4gjlt.jpg"
+                         alt="Μαρακανά 1950" class="article-img">
                 </div>
-                <h2 class="text-3xl font-bold">2. Το "Μαρακανάζο": Η Μεγαλύτερη Τραγωδία της Βραζιλίας (1950)</h2>
-                <div class="text-sm text-gray-400 mb-6 font-bold tracking-wide">✍️ Συντακτική Ομάδα FootQuiz | 📅 08 Μαΐου 2026</div>
-                
-                <img src="https://res.cloudinary.com/dg3b99cgq/image/upload/q_auto/f_auto/v1776854727/maracana_w4gjlt.jpg" alt="Μαρακανά 1950" class="article-img">
-                
-                <p>Το Παγκόσμιο Κύπελλο του 1950 φιλοξενήθηκε στη Βραζιλία και ήταν η τέλεια ευκαιρία για τη "Σελεσάο" να κατακτήσει το πρώτο της τρόπαιο, μέσα στο νεόκτιστο, τεράστιο στάδιο Μαρακανά. Το σύστημα διεξαγωγής ήταν διαφορετικό τότε. Δεν υπήρχε κλασικός τελικός, αλλά ένας όμιλος 4 ομάδων. Ωστόσο, το τελευταίο ματς απέναντι στην Ουρουγουάη λειτουργούσε ως τελικός. Η Βραζιλία χρειαζόταν απλά μια ισοπαλία.</p>
-                <p>Πάνω από 199.854 θεατές (αριθμός ρεκόρ) κατέκλυσαν το γήπεδο. Στο 47ο λεπτό, ο Φριάσα έκανε το 1-0 για τη Βραζιλία. Το γήπεδο σειόταν. Όμως, η Ουρουγουάη δεν τα παράτησε. Ο Χουάν Αλμπέρτο Σκιαφίνο ισοφάρισε στο 66'. Η Βραζιλία ήταν ακόμα πρωταθλήτρια με αυτό το σκορ.</p>
-                <p>Στο 79ο λεπτό, ο Αλσίντες Γκίτζια βρήκε χώρο από τα δεξιά και σούταρε. Η μπάλα πέρασε κάτω από το σώμα του τερματοφύλακα Μπαρμπόσα και κατέληξε στα δίχτυα. 2-1 για την Ουρουγουάη. Η σιγή που έπεσε στο Μαρακανά περιγράφεται ως ο πιο εκκωφαντικός θόρυβος στην ιστορία. Η ήττα αυτή άλλαξε για πάντα τη νοοτροπία του βραζιλιάνικου ποδοσφαίρου, οδηγώντας τους μάλιστα να αλλάξουν τα χρώματα της φανέλας τους στα σημερινά κίτρινα και μπλε.</p>
+                <div class="article-body relative">
+                    <span class="article-num">02</span>
+                    <div class="flex flex-wrap gap-1.5 mb-3">
+                        <span class="tag-badge">World Cup</span>
+                        <span class="tag-badge">History</span>
+                    </div>
+                    <h2 class="article-title">Το "Μαρακανάζο": Η Μεγαλύτερη Τραγωδία της Βραζιλίας (1950)</h2>
+                    <div class="article-meta">
+                        <span>✍️ Συντακτική Ομάδα FootQuiz</span>
+                        <div class="article-meta-dot"></div>
+                        <span>📅 08 Μαΐου 2026</span>
+                    </div>
+                    <p class="article-text">Πάνω από 199.854 θεατές κατέκλυσαν το νεόκτιστο Μαρακανά. Στο 47' ο Φριάσα έκανε το 1-0. Το γήπεδο σειόταν. Ωστόσο, στο 66' ο Σκιαφίνο ισοφάρισε. Και στο 79', ο Γκίτζια βρήκε χώρο από τα δεξιά. 2-1 για την Ουρουγουάη. Η σιγή που έπεσε στο Μαρακανά περιγράφεται ως ο πιο εκκωφαντικός θόρυβος στην ιστορία. Η ήττα αυτή άλλαξε τη νοοτροπία του βραζιλιάνικου ποδοσφαίρου — οδήγησε μάλιστα σε αλλαγή χρωμάτων της φανέλας.</p>
+                    <div class="read-more">
+                        Η μεγαλύτερη τραγωδία
+                        <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg>
+                    </div>
+                </div>
             </article>
 
-            <article class="article-card p-6 md:p-8 rounded-2xl mb-10">
-                <div class="flex gap-2 mb-4">
-                    <span class="tag-badge">Euro</span>
-                    <span class="tag-badge">Legends</span>
+            <!-- ── ARTICLE 3 ── -->
+            <article class="article-card">
+                <div class="article-img-wrap">
+                    <img src="https://res.cloudinary.com/dg3b99cgq/image/upload/q_auto/f_auto/v1776854466/greece_celebrate_with_the_henri_delaunay_trophy_after_defeating_portugal_in_the_uefa_euro_2004_final_zsjszs.webp"
+                         alt="Η Εθνική Ελλάδος σηκώνει το Euro 2004" class="article-img">
                 </div>
-                <h2 class="text-3xl font-bold">3. Η Κατάκτηση του Euro 2004: Το Ελληνικό Πειρατικό</h2>
-                <div class="text-sm text-gray-400 mb-6 font-bold tracking-wide">✍️ Συντακτική Ομάδα FootQuiz | 📅 03 Μαΐου 2026</div>
-                
-                <img src="https://res.cloudinary.com/dg3b99cgq/image/upload/q_auto/f_auto/v1776854466/greece_celebrate_with_the_henri_delaunay_trophy_after_defeating_portugal_in_the_uefa_euro_2004_final_zsjszs.webp" alt="Η Εθνική Ελλάδος σηκώνει το Euro 2004" class="article-img">
-                
-                <p>Πριν την έναρξη του τουρνουά, τα γραφεία στοιχημάτων έδιναν την Ελλάδα ως το απόλυτο αουτσάιντερ, με αποδόσεις 150-1. Κανείς δεν πίστευε ότι μια ομάδα χωρίς καμία προηγούμενη νίκη σε τελική φάση μεγάλης διοργάνωσης θα μπορούσε να κάνει την υπέρβαση. Υπό την καθοδήγηση του Ότο Ρεχάγκελ, η Ελλάδα έχτισε μια ομάδα-φρούριο.</p>
-                <p>Στα νοκ-άουτ, η Ελλάδα έγραψε ιστορία αποκλείοντας την κάτοχο του τίτλου Γαλλία των Ζιντάν και Ανρί, και την τρομερή Τσεχία με το "ασημένιο γκολ" του Τραϊανού Δέλλα. Ο τελικός της 4ης Ιουλίου έφερε την Ελλάδα ξανά αντιμέτωπη με την διοργανώτρια Πορτογαλία.</p>
-                <p>Στο 57ο λεπτό, κόρνερ του Άγγελου Μπασινά, κεφαλιά του Χαριστέα και 1-0. Η άμυνα κράτησε μέχρι το τέλος και ο αρχηγός Θοδωρής Ζαγοράκης σήκωσε το τρόπαιο στον ουρανό της Λισαβόνας. Ήταν ένας θρίαμβος της ομαδικότητας απέναντι στο ατομικό ταλέντο.</p>
+                <div class="article-body relative">
+                    <span class="article-num">03</span>
+                    <div class="flex flex-wrap gap-1.5 mb-3">
+                        <span class="tag-badge">Euro</span>
+                        <span class="tag-badge">Legends</span>
+                    </div>
+                    <h2 class="article-title">Η Κατάκτηση του Euro 2004: Το Ελληνικό Πειρατικό</h2>
+                    <div class="article-meta">
+                        <span>✍️ Συντακτική Ομάδα FootQuiz</span>
+                        <div class="article-meta-dot"></div>
+                        <span>📅 03 Μαΐου 2026</span>
+                    </div>
+                    <p class="article-text">Πριν το τουρνουά, τα γραφεία στοιχημάτων έδιναν την Ελλάδα με αποδόσεις 150-1. Καμία προηγούμενη νίκη σε τελική φάση μεγάλης διοργάνωσης. Υπό τον Ότο Ρεχάγκελ, η Ελλάδα έχτισε μια ομάδα-φρούριο που απέκλεισε τη Γαλλία των Ζιντάν και Ανρί, την τρομερή Τσεχία με "ασημένιο γκολ" του Δέλλα, και στον τελικό, κεφαλιά Χαριστέα στο 57' οδήγησε τον Ζαγοράκη να σηκώσει το τρόπαιο στον ουρανό της Λισαβόνας.</p>
+                    <div class="read-more">
+                        Ο θρίαμβος της ομαδικότητας
+                        <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg>
+                    </div>
+                </div>
             </article>
 
-            <article class="article-card p-6 md:p-8 rounded-2xl mb-10">
-                <div class="flex gap-2 mb-4">
-                    <span class="tag-badge">Premier League</span>
-                    <span class="tag-badge">Underdogs</span>
+            <!-- ── ARTICLE 4 ── -->
+            <article class="article-card">
+                <div class="article-img-wrap">
+                    <img src="https://res.cloudinary.com/dg3b99cgq/image/upload/q_auto/f_auto/v1776854603/uncropped-leicester-city-v-everton-premier-league-5ccab7054c5ba4dd15000001_fr3pyh.webp"
+                         alt="Η Λέστερ πρωταθλήτρια Αγγλίας" class="article-img">
                 </div>
-                <h2 class="text-3xl font-bold">4. Το Παραμύθι της Λέστερ: Όταν το 5000-1 Έγινε Πραγματικότητα (2016)</h2>
-                <div class="text-sm text-gray-400 mb-6 font-bold tracking-wide">✍️ Συντακτική Ομάδα FootQuiz | 📅 28 Απριλίου 2026</div>
-                
-                <img src="https://res.cloudinary.com/dg3b99cgq/image/upload/q_auto/f_auto/v1776854603/uncropped-leicester-city-v-everton-premier-league-5ccab7054c5ba4dd15000001_fr3pyh.webp" alt="Η Λέστερ πρωταθλήτρια Αγγλίας" class="article-img">
-                
-                <p>Αν το Euro 2004 ήταν το μεγαλύτερο θαύμα σε επίπεδο εθνικών ομάδων, η κατάκτηση της Premier League από τη Λέστερ το 2016 είναι αναμφίβολα το μεγαλύτερο θαύμα σε συλλογικό επίπεδο. Στην αρχή της σεζόν, οι στοιχηματικές έδιναν απόδοση 5000-1 για να πάρουν οι "Αλεπούδες" το πρωτάθλημα. Ήταν πιο πιθανό να βρεθεί το τέρας του Λοχ Νες, σύμφωνα με τους bookmakers.</p>
-                <p>Η ομάδα του Κλαούντιο Ρανιέρι, ο οποίος είχε θεωρηθεί "τελειωμένος" μετά το πέρασμά του από την Εθνική Ελλάδος, έπαιξε διαστημικό ποδόσφαιρο αντεπιθέσεων. Ο Ν'Γκολό Καντέ έκοβε τα πάντα στο κέντρο, ο Ριάντ Μαχρέζ μοίραζε μαγεία και ο Τζέιμι Βάρντι, ένας παίκτης που λίγα χρόνια πριν έπαιζε σε ερασιτεχνικά πρωταθλήματα και δούλευε σε εργοστάσιο, σκόραρε ασταμάτητα, σπάζοντας το ρεκόρ του Φαν Νίστελροϊ με γκολ σε 11 συνεχόμενα ματς.</p>
-                <p>Κόντρα στα δισεκατομμύρια των Μάντσεστερ Σίτι, Γιουνάιτεντ και Τσέλσι, μια ομάδα χτισμένη με ψίχουλα απέδειξε ότι ο ρομαντισμός στο σύγχρονο ποδόσφαιρο δεν έχει πεθάνει.</p>
+                <div class="article-body relative">
+                    <span class="article-num">04</span>
+                    <div class="flex flex-wrap gap-1.5 mb-3">
+                        <span class="tag-badge">Premier League</span>
+                        <span class="tag-badge">Underdogs</span>
+                    </div>
+                    <h2 class="article-title">Το Παραμύθι της Λέστερ: Όταν το 5000-1 Έγινε Πραγματικότητα (2016)</h2>
+                    <div class="article-meta">
+                        <span>✍️ Συντακτική Ομάδα FootQuiz</span>
+                        <div class="article-meta-dot"></div>
+                        <span>📅 28 Απριλίου 2026</span>
+                    </div>
+                    <p class="article-text">Αν το Euro 2004 ήταν το μεγαλύτερο θαύμα σε εθνικές ομάδες, η κατάκτηση της Premier League από τη Λέστερ είναι αναμφίβολα το μεγαλύτερο θαύμα σε συλλογικό επίπεδο. Αποδόσεις 5000-1. Ο Καντέ έκοβε τα πάντα, ο Μαχρέζ μοίραζε μαγεία, ο Βάρντι — παίκτης που δούλευε σε εργοστάσιο — σκόραρε σε 11 συνεχόμενα ματς. Κόντρα στα δισεκατομμύρια, ο ρομαντισμός αποδείχτηκε ότι δεν έχει πεθάνει.</p>
+                    <div class="read-more">
+                        Το παραμύθι της 5000-1
+                        <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg>
+                    </div>
+                </div>
             </article>
 
-            <article class="article-card p-6 md:p-8 rounded-2xl mb-10">
-                <div class="flex gap-2 mb-4">
-                    <span class="tag-badge">World Cup</span>
-                    <span class="tag-badge">GOATs</span>
+            <!-- ── ARTICLE 5 ── -->
+            <article class="article-card">
+                <div class="article-img-wrap">
+                    <img src="https://res.cloudinary.com/dg3b99cgq/image/upload/q_auto/f_auto/v1776854665/h0610206_d3blqe.jpg"
+                         alt="Μαραντόνα Χέρι του Θεού" class="article-img">
                 </div>
-                <h2 class="text-3xl font-bold">5. Το "Χέρι του Θεού" και το Γκολ του Αιώνα (1986)</h2>
-                <div class="text-sm text-gray-400 mb-6 font-bold tracking-wide">✍️ Συντακτική Ομάδα FootQuiz | 📅 20 Απριλίου 2026</div>
-                
-                <img src="https://res.cloudinary.com/dg3b99cgq/image/upload/q_auto/f_auto/v1776854665/h0610206_d3blqe.jpg" alt="Μαραντόνα Χέρι του Θεού" class="article-img">
-                
-                <p>Στις 22 Ιουνίου 1986, στο στάδιο Αζτέκα του Μεξικού, γράφτηκε ίσως η πιο μυθική σελίδα στην ιστορία του αθλήματος. Προημιτελικός Παγκοσμίου Κυπέλλου: Αργεντινή εναντίον Αγγλίας. Ένα ματς με τεράστια πολιτική ένταση λόγω του πολέμου στα Φώκλαντ. Εκείνο το απόγευμα, ο Ντιέγκο Αρμάντο Μαραντόνα έδειξε τις δύο όψεις της ιδιοφυΐας του μέσα σε μόλις 4 λεπτά.</p>
-                <p>Στο 51ο λεπτό, σε μια διεκδίκηση της μπάλας στον αέρα με τον κατά πολύ ψηλότερο Άγγλο τερματοφύλακα Πίτερ Σίλτον, ο Ντιέγκο σήκωσε το αριστερό του χέρι και έστειλε την μπάλα στα δίχτυα. Ο διαιτητής δεν το είδε, το γκολ μέτρησε, και ο ίδιος ο Μαραντόνα δήλωσε μετά το τέλος του αγώνα ότι μπήκε «λίγο με το κεφάλι του Μαραντόνα και λίγο με το Χέρι του Θεού».</p>
-                <p>Τέσσερα λεπτά αργότερα, στο 55', πήρε την μπάλα πίσω από το κέντρο του γηπέδου. Ξεκίνησε μια ξέφρενη κούρσα, περνώντας όποιον Άγγλο βρήκε μπροστά του (Μπίρντσλι, Ριντ, Μπούτσερ, Φένγουικ) συμπεριλαμβανομένου και του τερματοφύλακα Σίλτον, πλασάροντας για το 2-0. Το συγκεκριμένο γκολ ψηφίστηκε από τη FIFA ως το «Γκολ του Αιώνα». Μέσα σε 240 δευτερόλεπτα, ο Ντιέγκο έγινε και ο μεγαλύτερος "απατεώνας" και ο απόλυτος θεός του ποδοσφαίρου.</p>
+                <div class="article-body relative">
+                    <span class="article-num">05</span>
+                    <div class="flex flex-wrap gap-1.5 mb-3">
+                        <span class="tag-badge">World Cup</span>
+                        <span class="tag-badge">GOATs</span>
+                    </div>
+                    <h2 class="article-title">Το "Χέρι του Θεού" και το Γκολ του Αιώνα (1986)</h2>
+                    <div class="article-meta">
+                        <span>✍️ Συντακτική Ομάδα FootQuiz</span>
+                        <div class="article-meta-dot"></div>
+                        <span>📅 20 Απριλίου 2026</span>
+                    </div>
+                    <p class="article-text">Στις 22 Ιουνίου 1986, Αργεντινή εναντίον Αγγλίας. Στο 51', ο Μαραντόνα σήκωσε το αριστερό χέρι και έστειλε την μπάλα στα δίχτυα. «Λίγο με το κεφάλι και λίγο με το Χέρι του Θεού», δήλωσε μετά. Τέσσερα λεπτά αργότερα, στο 55', πήρε την μπάλα πίσω από το κέντρο και ξεκίνησε μια ξέφρενη κούρσα ξεπερνώντας 5 Άγγλους. Το γκολ ψηφίστηκε ως "Γκολ του Αιώνα". Μέσα σε 240 δευτερόλεπτα, ο Ντιέγκο έγινε και απατεώνας και θεός.</p>
+                    <div class="read-more">
+                        240 δευτερόλεπτα ιστορίας
+                        <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg>
+                    </div>
+                </div>
             </article>
 
-            <article class="article-card p-6 md:p-8 rounded-2xl mb-10">
-                <div class="flex gap-2 mb-4">
-                    <span class="tag-badge">Premier League</span>
-                    <span class="tag-badge">Iconic Matches</span>
+            <!-- ── ARTICLE 6 ── -->
+            <article class="article-card">
+                <div class="article-img-wrap">
+                    <img src="https://res.cloudinary.com/dg3b99cgq/image/upload/q_auto/f_auto/v1777233511/skysports-sergio-aguero-aguero_6190027_xfrccd.jpg"
+                         alt="Το Γκολ του Αγουέρο" class="article-img">
                 </div>
-                <h2 class="text-3xl font-bold">6. "AGUEROOOO!": Το Απόλυτο Θρίλερ του 93:20 (2012)</h2>
-                <div class="text-sm text-gray-400 mb-6 font-bold tracking-wide">✍️ Συντακτική Ομάδα FootQuiz | 📅 15 Απριλίου 2026</div>
-                
-                <img src="https://res.cloudinary.com/dg3b99cgq/image/upload/q_auto/f_auto/v1777233511/skysports-sergio-aguero-aguero_6190027_xfrccd.jpg" alt="Το Γκολ του Αγουέρο" class="article-img">
-                
-                <p>Η 13η Μαΐου 2012 έχει χαραχτεί ανεξίτηλα στη μνήμη κάθε ποδοσφαιρόφιλου. Ήταν η τελευταία αγωνιστική της Premier League και οι δύο συμπολίτισσες, Μάντσεστερ Σίτι και Μάντσεστερ Γιουνάιτεντ, ισοβαθμούσαν στην κορυφή. Η Σίτι, ωστόσο, είχε καλύτερη διαφορά τερμάτων και χρειαζόταν απλά μια νίκη εντός έδρας απέναντι στην ΚΠΡ (Queens Park Rangers), η οποία πάλευε για τη σωτηρία της.</p>
-                <p>Όλα έδειχναν πως η Σίτι θα κατακτούσε το πρώτο της πρωτάθλημα μετά από 44 χρόνια, όταν προηγήθηκε στο πρώτο ημίχρονο. Όμως, στο δεύτερο ημίχρονο το σκηνικό ανατράπηκε με τρόπο εφιαλτικό. Η ΚΠΡ, παρότι έμεινε με 10 παίκτες, κατάφερε να γυρίσει το ματς σε 1-2. Την ίδια ώρα, η Γιουνάιτεντ κέρδιζε τη Σάντερλαντ με 1-0. Το 90ο λεπτό βρήκε τους οπαδούς της Σίτι με δάκρυα στα μάτια. Το πρωτάθλημα φαινόταν να πετάει ξανά προς την κόκκινη πλευρά του Μάντσεστερ.</p>
-                <p>Και τότε άρχισαν οι καθυστερήσεις. Στο 92', ο Έντιν Τζέκο ισοφάρισε με κεφαλιά σε 2-2, αναπτερώνοντας τις ελπίδες. Το χρονόμετρο έδειχνε ακριβώς 93:20, όταν ο Μάριο Μπαλοτέλι, πεσμένος στο έδαφος, κατάφερε να σπρώξει την μπάλα στον Σέρχιο Αγουέρο μέσα στην περιοχή. Ο Αργεντινός απέφυγε τον αμυντικό με μια κοφτή τρίπλα και εξαπέλυσε έναν κεραυνό στην κλειστή γωνία.</p>
-                <p>Η μπάλα τίναξε τα δίχτυα και η φωνή του σχολιαστή Μάρτιν Τάιλερ, που ούρλιαξε "AGUEROOOOOOOOOO! I swear you'll never see anything like this ever again!", έγινε το απόλυτο soundtrack της σύγχρονης ποδοσφαιρικής ιστορίας. Το 3-2 ήταν γεγονός και το Έτιχαντ "γκρεμίστηκε" από τους πανηγυρισμούς.</p>
+                <div class="article-body relative">
+                    <span class="article-num">06</span>
+                    <div class="flex flex-wrap gap-1.5 mb-3">
+                        <span class="tag-badge">Premier League</span>
+                        <span class="tag-badge">Iconic Matches</span>
+                    </div>
+                    <h2 class="article-title">"AGUEROOOO!": Το Απόλυτο Θρίλερ του 93:20 (2012)</h2>
+                    <div class="article-meta">
+                        <span>✍️ Συντακτική Ομάδα FootQuiz</span>
+                        <div class="article-meta-dot"></div>
+                        <span>📅 15 Απριλίου 2026</span>
+                    </div>
+                    <p class="article-text">Τελευταία αγωνιστική Premier League 2012. Μάντσεστερ Σίτι vs ΚΠΡ. Στο 90' η Σίτι έχανε 1-2. Το πρωτάθλημα πήγαινε στη Γιουνάιτεντ. Τζέκο 92' — 2-2. Και τότε, στο 93:20, ο Μπαλοτέλι έδωσε στον Αγουέρο. Μια κοφτή τρίπλα, ένας κεραυνός στην κλειστή γωνία. 3-2. «AGUEROOOOOO! I swear you'll never see anything like this ever again!» φώναξε ο Μάρτιν Τάιλερ — και είχε δίκιο.</p>
+                    <div class="read-more">
+                        93 λεπτά και 20 δευτερόλεπτα
+                        <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg>
+                    </div>
+                </div>
             </article>
 
-            <!-- ΝΕΟ ΑΡΘΡΟ 7 -->
-            <article class="article-card p-6 md:p-8 rounded-2xl mb-10">
-                <div class="flex gap-2 mb-4">
-                    <span class="tag-badge">Ballon d'Or</span>
-                    <span class="tag-badge">Legends</span>
+            <!-- ── ARTICLE 7 ── -->
+            <article class="article-card">
+                <div class="article-img-wrap">
+                    <img src="https://res.cloudinary.com/dg3b99cgq/image/upload/q_auto/f_auto/v1777987332/Balon_de_Oro_trlztk.webp"
+                         alt="Χρυσή Μπάλα" class="article-img">
                 </div>
-                <h2 class="text-3xl font-bold">7. Χρυσή Μπάλα: Οι Θρύλοι που Αδικήθηκαν και δεν την Κατέκτησαν Ποτέ</h2>
-                <div class="text-sm text-gray-400 mb-6 font-bold tracking-wide">✍️ Συντακτική Ομάδα FootQuiz | 📅 02 Απριλίου 2026</div>
-                
-                <img src="https://res.cloudinary.com/dg3b99cgq/image/upload/q_auto/f_auto/v1777987332/Balon_de_Oro_trlztk.webp"  class="article-img">
-                
-                <p>Η Χρυσή Μπάλα (Ballon d'Or) είναι αναμφίβολα το απόλυτο και πιο πολυπόθητο ατομικό βραβείο στο παγκόσμιο ποδόσφαιρο. Παρόλα αυτά, η ιστορία του θεσμού έχει σημαδευτεί από ορισμένες αποφάσεις που μέχρι και σήμερα προκαλούν θύελλα αντιδράσεων. Ποιοι είναι οι παίκτες που, αν και μάγεψαν τον πλανήτη, δεν κράτησαν ποτέ το βραβείο στα χέρια τους;</p>
-                <p>Πρώτος και καλύτερος στη λίστα των "αδικημένων" είναι ο <strong>Αντρές Ινιέστα</strong> το 2010. Κατέκτησε το Παγκόσμιο Κύπελλο με την Εθνική Ισπανίας σκοράροντας το νικητήριο γκολ στον τελικό, πήρε το πρωτάθλημα με την Μπαρτσελόνα κάνοντας μια διαστημική σεζόν, αλλά είδε τον Λιονέλ Μέσι να παίρνει το βραβείο. Την ίδια ακριβώς χρονιά, ο <strong>Γουέσλεϊ Σνάιντερ</strong> έκανε το απόλυτο τρεμπλ με την Ίντερ (Πρωτάθλημα, Κύπελλο, Champions League) και πήγε την Ολλανδία μέχρι τον τελικό του Μουντιάλ, ωστόσο δεν μπήκε καν στην τελική τριάδα!</p>
-                <p>Μία άλλη χαρακτηριστική περίπτωση είναι αυτή του <strong>Φρανκ Ριμπερί</strong> το 2013. Ο Γάλλος κατέκτησε τα πάντα με την Μπάγερν Μονάχου (συμπεριλαμβανομένου του Champions League), όντας ο απόλυτος πρωταγωνιστής και MVP της Ευρώπης, αλλά το βραβείο κατέληξε στον Κριστιάνο Ρονάλντο, ο οποίος δεν είχε κατακτήσει κανένα ομαδικό τρόπαιο εκείνη τη χρονιά.</p>
-                <p>Φυσικά, δεν μπορούμε να ξεχάσουμε τον <strong>Τιερί Ανρί</strong> (ειδικά τη σεζόν των Invincibles με την Άρσεναλ το 2003-2004), τον "εγκέφαλο" Τσάβι Ερνάντεθ, αλλά και την τεράστια ατυχία του <strong>Ρόμπερτ Λεβαντόφσκι</strong> το 2020. Ο Πολωνός στράικερ διέλυσε κάθε ρεκόρ σκοραρίσματος, κατέκτησε το Champions League με την Μπάγερν και ήταν το αδιαφιλονίκητο φαβορί, όμως το France Football ακύρωσε την απονομή λόγω της πανδημίας.</p>
+                <div class="article-body relative">
+                    <span class="article-num">07</span>
+                    <div class="flex flex-wrap gap-1.5 mb-3">
+                        <span class="tag-badge">Ballon d'Or</span>
+                        <span class="tag-badge">Legends</span>
+                    </div>
+                    <h2 class="article-title">Χρυσή Μπάλα: Οι Θρύλοι που Αδικήθηκαν και δεν την Κατέκτησαν Ποτέ</h2>
+                    <div class="article-meta">
+                        <span>✍️ Συντακτική Ομάδα FootQuiz</span>
+                        <div class="article-meta-dot"></div>
+                        <span>📅 02 Απριλίου 2026</span>
+                    </div>
+                    <p class="article-text">Η ιστορία του Ballon d'Or έχει σημαδευτεί από αποφάσεις που προκαλούν θύελλα αντιδράσεων. Ο <strong>Ινιέστα</strong> το 2010 κατέκτησε το Μουντιάλ σκοράροντας το νικητήριο γκολ στον τελικό — αλλά πήρε ο Μέσι. Ο <strong>Σνάιντερ</strong> έκανε τρεμπλ με την Ίντερ και πήγε στον τελικό Μουντιάλ — δεν μπήκε στην τελική τριάδα. Ο <strong>Ριμπερί</strong> κέρδισε τα πάντα με τη Μπάγερν αλλά αδικήθηκε από τον Ρονάλντο. Και ο <strong>Λεβαντόφσκι</strong> το 2020 — η απονομή ακυρώθηκε λόγω πανδημίας.</p>
+                    <div class="read-more">
+                        Οι αδικημένοι θρύλοι
+                        <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg>
+                    </div>
+                </div>
             </article>
 
-            <!-- ΝΕΟ ΑΡΘΡΟ 8 -->
-            <article class="article-card p-6 md:p-8 rounded-2xl mb-4">
-                <div class="flex gap-2 mb-4">
-                    <span class="tag-badge">Champions League</span>
-                    <span class="tag-badge">Records</span>
+            <!-- ── ARTICLE 8 ── -->
+            <article class="article-card">
+                <div class="article-img-wrap">
+                    <img src="https://res.cloudinary.com/dg3b99cgq/image/upload/q_auto/f_auto/v1777987312/ucl_2024-27_ultimatestage_birdseye_rgb_16x1_1_d7bo0q.jpg"
+                         alt="Champions League" class="article-img">
                 </div>
-                <h2 class="text-3xl font-bold">8. Τα 5 Μεγαλύτερα Ρεκόρ του Champions League που (Μάλλον) Δεν Θα Σπάσουν Ποτέ</h2>
-                <div class="text-sm text-gray-400 mb-6 font-bold tracking-wide">✍️ Συντακτική Ομάδα FootQuiz | 📅 26 Μαρτίου 2026</div>
-                
-                <img src="https://res.cloudinary.com/dg3b99cgq/image/upload/q_auto/f_auto/v1777987312/ucl_2024-27_ultimatestage_birdseye_rgb_16x1_1_d7bo0q.jpg" class="article-img">
-                
-                <p>Το UEFA Champions League είναι η "Μέκκα" του ευρωπαϊκού ποδοσφαίρου. Μέσα σε αυτή τη διοργάνωση έχουν γραφτεί ρεκόρ με χρυσά γράμματα. Ενώ το ποδόσφαιρο συνεχώς εξελίσσεται και οι επιθετικοί γίνονται όλο και πιο παραγωγικοί, υπάρχουν 5 ρεκόρ που μοιάζουν κυριολεκτικά ακατάρριπτα.</p>
-                <p><strong>1. Τα 17 γκολ σε μία σεζόν:</strong> Ο Κριστιάνο Ρονάλντο τη σεζόν 2013-14 με τη φανέλα της Ρεάλ Μαδρίτης διέλυσε κάθε λογική. Σκόραρε 17 φορές σε 11 μόλις συμμετοχές, οδηγώντας τη "Βασίλισσα" στην κατάκτηση του "La Decima". Σε ένα τουρνουά όπου τα παιχνίδια είναι περιορισμένα, ο αριθμός αυτός προκαλεί ζάλη.</p>
-                <p><strong>2. Οι 3 συνεχόμενες κατακτήσεις:</strong> Από τότε που το Κύπελλο Πρωταθλητριών μετονομάστηκε σε Champions League το 1992, καμία ομάδα δεν είχε καταφέρει να πάρει το τρόπαιο back-to-back. Η Ρεάλ Μαδρίτης του Ζινεντίν Ζιντάν (2016, 2017, 2018) όχι μόνο το έκανε, αλλά πήρε τρία συνεχόμενα! Ένα κατόρθωμα που ίσως χρειαστούν δεκαετίες για να επαναληφθεί.</p>
-                <p><strong>3. Τα 140 γκολ καριέρας:</strong> Πάλι ο CR7 βρίσκεται στην κορυφή των σκόρερ όλων των εποχών της διοργάνωσης. Για να καταλάβει κανείς το μέγεθος, ένας παίκτης πρέπει να σκοράρει 10 γκολ κάθε χρόνο για 14 συνεχόμενες σεζόν στο κορυφαίο επίπεδο για να τον φτάσει.</p>
-                <p><strong>4. Το γρηγορότερο χατ-τρικ:</strong> Ο Μπαφετιμπί Γκομίς, αγωνιζόμενος με τη Λιόν το 2011 κόντρα στην Ντιναμό Ζάγκρεμπ, κατάφερε να πετύχει τρία γκολ σε διάστημα μόλις 8 λεπτών! Είναι το απόλυτο ρεκόρ ταχύτητας.</p>
-                <p><strong>5. Τα 5 γκολ σε ένα νοκ-άουτ ματς:</strong> Ο Λιονέλ Μέσι το 2012 απέναντι στη Μπάγερ Λεβερκούζεν έκανε κάτι που έμοιαζε με video game, σκοράροντας 5 φορές. Το ρεκόρ αυτό ισοφαρίστηκε αργότερα από τον Λουίζ Αντριάνο και πρόσφατα από το "ρομπότ" Έρλινγκ Χάαλαντ (το 2023 κόντρα στη Λειψία), όμως το να ξεπεράσει κάποιος αυτό το όριο και να βάλει "διπλό χατ-τρικ" σε αυτή τη διοργάνωση μοιάζει επιστημονική φαντασία.</p>
+                <div class="article-body relative">
+                    <span class="article-num">08</span>
+                    <div class="flex flex-wrap gap-1.5 mb-3">
+                        <span class="tag-badge">Champions League</span>
+                        <span class="tag-badge">Records</span>
+                    </div>
+                    <h2 class="article-title">Τα 5 Μεγαλύτερα Ρεκόρ του Champions League που (Μάλλον) Δεν Θα Σπάσουν Ποτέ</h2>
+                    <div class="article-meta">
+                        <span>✍️ Συντακτική Ομάδα FootQuiz</span>
+                        <div class="article-meta-dot"></div>
+                        <span>📅 26 Μαρτίου 2026</span>
+                    </div>
+                    <p class="article-text"><strong>17 γκολ σε μία σεζόν</strong> — Ρονάλντο 2013-14 σε 11 συμμετοχές. <strong>3 συνεχόμενες κατακτήσεις</strong> — Ρεάλ Μαδρίτης 2016-17-18 υπό τον Ζιντάν. <strong>140 γκολ καριέρας</strong> — ο CR7 στην κορυφή όλων των εποχών. <strong>Γρηγορότερο χατ-τρικ</strong> — Γκομίς σε 8 λεπτά το 2011. <strong>5 γκολ σε ένα νοκ-άουτ ματς</strong> — Μέσι (2012), ισοφαρίστηκε από τον Χάαλαντ (2023). Ρεκόρ που απαιτούν δεκαετίες για να πλησιαστούν.</p>
+                    <div class="read-more">
+                        Τα ακατάρριπτα ρεκόρ
+                        <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg>
+                    </div>
+                </div>
             </article>
 
-        </div>
+        </div><!-- /space-y-5 -->
+
     </main>
 
-    <footer class="w-full mt-auto pb-6 text-center text-gray-400 text-xs z-10 bg-gradient-to-t from-slate-900 to-transparent pt-10">
-        <div class="flex justify-center gap-4 mb-2 font-bold uppercase tracking-wider">
-            <a href="how-to-play.html" class="hover:text-emerald-400 transition-colors">How to play</a>
-            <span>|</span>
-            <a href="about.html" class="hover:text-emerald-400 transition-colors">About Us</a>
-            <span>|</span>
-            <a href="blog.html" class="hover:text-emerald-400 transition-colors">Blog</a>
-            <span>|</span>
-            <a href="faq.html" class="hover:text-emerald-400 transition-colors">FAQ</a>
+    <!-- ════════════════════════════════════════════
+         MUTE BUTTON
+    ════════════════════════════════════════════ -->
+    <button id="globalMuteBtn" class="fixed top-4 right-4 z-[100] flex items-center justify-center text-lg shadow-lg cursor-pointer">🔊</button>
+
+    <!-- ════════════════════════════════════════════
+         SCROLL TO TOP  (global element)
+    ════════════════════════════════════════════ -->
+    <button id="scrollToTopBtn" aria-label="Scroll to top"
+            class="fixed z-[98] flex flex-col items-center justify-center gap-0.5 cursor-pointer"
+            style="bottom:88px;right:16px;width:46px;height:52px;background:rgba(10,25,49,.88);border:1px solid rgba(16,185,129,.25);border-radius:14px;backdrop-filter:blur(12px);box-shadow:0 4px 20px rgba(0,0,0,.4);opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .35s ease,transform .35s ease,border-color .25s ease,box-shadow .25s ease;">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="18 15 12 9 6 15"/>
+        </svg>
+        <span style="font-size:15px;line-height:1;">⚽</span>
+    </button>
+
+    <!-- ════════════════════════════════════════════
+         FOOTER
+    ════════════════════════════════════════════ -->
+    <footer class="relative z-10 w-full text-center py-8 px-5 mt-auto"
+            style="border-top:1px solid rgba(255,255,255,.05);background:rgba(10,25,49,.7);">
+        <div class="flex flex-wrap justify-center gap-3 sm:gap-5 mb-4 text-xs font-semibold uppercase tracking-widest text-gray-600">
+            <a href="how-to-play.html" class="hover:text-emerald-400 transition-colors">How to Play</a>
+            <a href="about.html"       class="hover:text-emerald-400 transition-colors">About Us</a>
+            <a href="blog.html"        class="hover:text-emerald-400 transition-colors">Blog</a>
+            <a href="faq.html"         class="hover:text-emerald-400 transition-colors">FAQ</a>
         </div>
-        <p class="mt-2 text-gray-500">&copy; 2026 FootQuiz. All rights reserved.</p>
+        <p class="text-gray-700 text-xs">&copy; 2026 FootQuiz. All rights reserved.</p>
     </footer>
+
+    <!-- ════════════════════════════════════════════
+         COOKIE NOTICE  (IDs & logic preserved)
+    ════════════════════════════════════════════ -->
+    <div id="site-notice"
+         class="fixed left-1/2 w-[92%] max-w-3xl p-4 sm:p-5 rounded-2xl z-[9999] flex flex-col md:flex-row justify-between items-center gap-4 shadow-2xl transform -translate-x-1/2 translate-y-32 opacity-0 pointer-events-none transition-all duration-700 ease-out"
+         style="bottom:20px;backdrop-filter:blur(16px);">
+        <div class="text-xs sm:text-sm text-gray-400 text-center md:text-left leading-relaxed">
+            Χρησιμοποιούμε cookies για να βελτιώσουμε την εμπειρία σας και να προβάλλουμε προσωποποιημένες διαφημίσεις.
+            Διαβάστε την <a href="privacy.html" class="text-emerald-400 hover:underline font-semibold transition-colors">Πολιτική Απορρήτου</a>.
+        </div>
+        <div class="flex items-center gap-3 w-full md:w-auto justify-center flex-shrink-0">
+            <button id="decline-btn"
+                    class="px-5 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider text-gray-400 hover:text-white transition-colors cursor-pointer"
+                    style="border:1px solid rgba(255,255,255,.09);">ΑΠΟΡΡΙΨΗ</button>
+            <button id="accept-btn"
+                    class="px-6 py-2.5 rounded-xl text-xs font-black uppercase tracking-wider text-black cursor-pointer transition-transform hover:scale-105 active:scale-95"
+                    style="background:var(--emerald);box-shadow:0 0 20px rgba(16,185,129,.3);">ΑΠΟΔΟΧΗ</button>
+        </div>
+    </div>
+
+    <!-- ════════════════════════════════════════════
+         SCRIPTS
+    ════════════════════════════════════════════ -->
+    <script>
+        /* ── COOKIE NOTICE ── */
+        document.addEventListener("DOMContentLoaded", function () {
+            var noticeBox  = document.getElementById("site-notice");
+            var acceptBtn  = document.getElementById("accept-btn");
+            var declineBtn = document.getElementById("decline-btn");
+
+            if (!localStorage.getItem("userConsented")) {
+                setTimeout(function () {
+                    noticeBox.classList.remove("translate-y-32", "opacity-0", "pointer-events-none");
+                    noticeBox.classList.add("translate-y-0", "opacity-100");
+                }, 800);
+            } else {
+                noticeBox.style.display = "none";
+            }
+
+            function closeNotice() {
+                noticeBox.classList.remove("translate-y-0", "opacity-100");
+                noticeBox.classList.add("translate-y-32", "opacity-0", "pointer-events-none");
+                setTimeout(function () { noticeBox.style.display = "none"; }, 700);
+            }
+
+            if (acceptBtn)  acceptBtn.addEventListener("click",  function () { localStorage.setItem("userConsented", "yes"); closeNotice(); });
+            if (declineBtn) declineBtn.addEventListener("click", function () { localStorage.setItem("userConsented", "no");  closeNotice(); });
+        });
+
+        /* ── SCROLL TO TOP ── */
+        (function () {
+            var btn = document.getElementById('scrollToTopBtn');
+            if (!btn) return;
+            window.addEventListener('scroll', function () {
+                if (window.scrollY > 280) {
+                    btn.style.opacity = '1';
+                    btn.style.transform = 'translateY(0)';
+                    btn.style.pointerEvents = 'auto';
+                } else {
+                    btn.style.opacity = '0';
+                    btn.style.transform = 'translateY(12px)';
+                    btn.style.pointerEvents = 'none';
+                }
+            }, { passive: true });
+            btn.addEventListener('mouseenter', function () {
+                btn.style.borderColor = 'rgba(16,185,129,.6)';
+                btn.style.boxShadow = '0 0 22px rgba(16,185,129,.2),0 4px 20px rgba(0,0,0,.4)';
+            });
+            btn.addEventListener('mouseleave', function () {
+                btn.style.borderColor = 'rgba(16,185,129,.25)';
+                btn.style.boxShadow = '0 4px 20px rgba(0,0,0,.4)';
+            });
+            btn.addEventListener('click', function () {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+        })();
+    </script>
 
     <script src="sound.js"></script>
     <script src="global.js"></script>
