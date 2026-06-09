@@ -52,7 +52,7 @@ window.addEventListener('popstate', () => {
 async function loadQuizMenu() {
     console.log("Ξεκινάει το loadQuizMenu...");
     try {
-        const response = await fetch('http://localhost:5000/api/admin/quizzes');
+        const response = await fetch('/api/admin/quizzes');
         
         if (!response.ok) {
             console.error("Το fetch απέτυχε! Status:", response.status);
@@ -63,19 +63,18 @@ async function loadQuizMenu() {
         window.allQuizzes = quizList || []; 
         
         console.log("ΕΠΙΤΥΧΙΑ! Τα κουίζ φορτώθηκαν:", window.allQuizzes);
-        renderMenuUI(); // Αν το έχεις αυτό, κράτα το.
-        updateCategoryBadges(); // 🔥 "NEW" badge στην κατηγορία του πιο πρόσφατου quiz
+        renderMenuUI(); 
+        updateCategoryBadges(); 
 
     } catch (error) { 
         console.error("Σφάλμα σύνδεσης με server:", error); 
     }
 }
 
-// 🔥 "NEW" BADGE — βάζει το badge στο στατικό κουμπί της κατηγορίας του πιο πρόσφατου quiz (createdAt)
+// 🔥 "NEW" BADGE
 function updateCategoryBadges() {
     const cats = ['classic', 'thematic', 'mini', 'logo'];
 
-    // Βρες την κατηγορία του ΠΙΟ ΠΡΟΣΦΑΤΟΥ quiz
     let newestCategory = null;
     let newestTime = -1;
     (window.allQuizzes || []).forEach(q => {
@@ -88,7 +87,6 @@ function updateCategoryBadges() {
 
     const newBadge = `<span class="absolute -top-2 -right-2 bg-rose-500 text-white text-[9px] font-black px-2 py-0.5 rounded-full shadow-lg uppercase tracking-wider animate-pulse">NEW</span>`;
 
-    // Καθάρισε όλα τα badges, βάλε μόνο στο σωστό
     cats.forEach(cat => {
         const el = document.getElementById('new-badge-' + cat);
         if (el) el.innerHTML = (cat === newestCategory) ? newBadge : '';
@@ -102,7 +100,6 @@ function renderMenuUI() {
     const inactiveBase = "glass-panel text-gray-400";
     const baseClass = "p-4 rounded-xl text-center flex flex-col items-center justify-center gap-2 transition-all duration-300 relative";
 
-    // 🔥 Βρες την κατηγορία του ΠΙΟ ΠΡΟΣΦΑΤΟΥ quiz (με βάση το createdAt) → εκεί πάει το "NEW"
     let newestCategory = null;
     let newestTime = -1;
     (window.allQuizzes || []).forEach(q => {
@@ -182,11 +179,10 @@ function renderFilteredQuizzes() {
         return;
     }
 
-   // 🔥 Όλα τα δυναμικά Hover Glows, μαζί με τα νέα χρώματα!
-    const colorThemes = {
+   const colorThemes = {
         emerald: { border: "!border-emerald-500/40 hover:!border-emerald-400", text: "text-emerald-400", glow: "!shadow-[0_0_10px_rgba(16,185,129,0.1)] hover:!shadow-[0_0_25px_rgba(16,185,129,0.6)]", bgIcon: "bg-emerald-500/10 border-emerald-500/20" },
-        blue:    { border: "!border-blue-500/40 hover:!border-blue-400",   text: "text-blue-400",   glow: "!shadow-[0_0_10px_rgba(59,130,246,0.1)] hover:!shadow-[0_0_25px_rgba(59,130,246,0.6)]",  bgIcon: "bg-blue-500/10 border-blue-500/20" },
-        cyan:    { border: "!border-cyan-500/40 hover:!border-cyan-400",   text: "text-cyan-400",   glow: "!shadow-[0_0_10px_rgba(6,182,212,0.1)] hover:!shadow-[0_0_25px_rgba(6,182,212,0.6)]",  bgIcon: "bg-cyan-500/10 border-cyan-500/20" },
+        blue:    { border: "!border-blue-500/40 hover:!border-blue-400",   text: "text-blue-400",  glow: "!shadow-[0_0_10px_rgba(59,130,246,0.1)] hover:!shadow-[0_0_25px_rgba(59,130,246,0.6)]",  bgIcon: "bg-blue-500/10 border-blue-500/20" },
+        cyan:    { border: "!border-cyan-500/40 hover:!border-cyan-400",   text: "text-cyan-400",  glow: "!shadow-[0_0_10px_rgba(6,182,212,0.1)] hover:!shadow-[0_0_25px_rgba(6,182,212,0.6)]",  bgIcon: "bg-cyan-500/10 border-cyan-500/20" },
         purple:  { border: "!border-purple-500/40 hover:!border-purple-400", text: "text-purple-400", glow: "!shadow-[0_0_10px_rgba(168,85,247,0.1)] hover:!shadow-[0_0_25px_rgba(168,85,247,0.6)]", bgIcon: "bg-purple-500/10 border-purple-500/20" },
         indigo:  { border: "!border-indigo-500/40 hover:!border-indigo-400", text: "text-indigo-400", glow: "!shadow-[0_0_10px_rgba(99,102,241,0.1)] hover:!shadow-[0_0_25px_rgba(99,102,241,0.6)]", bgIcon: "bg-indigo-500/10 border-indigo-500/20" },
         amber:   { border: "!border-amber-500/40 hover:!border-amber-400",  text: "text-amber-400",  glow: "!shadow-[0_0_10px_rgba(245,158,11,0.1)] hover:!shadow-[0_0_25px_rgba(245,158,11,0.6)]",  bgIcon: "bg-amber-500/10 border-amber-500/20" },
@@ -301,7 +297,7 @@ async function initGame() {
     document.getElementById('penalty-board').classList.add('hidden');
 
     try {
-        const response = await fetch(`http://localhost:5000/api/quiz/${selectedQuizFile}`);
+        const response = await fetch(`/api/quiz/${selectedQuizFile}`);
         if (!response.ok) throw new Error(`Server returned ${response.status}`);
         quizData = await response.json();
         document.getElementById('quiz-main-title').innerText = quizData.quizTitle;
@@ -314,7 +310,6 @@ async function initGame() {
         goToPage('page-quiz-list');
     }
 }
-// confirmExitGame, closeExitModal και executeExit ορίζονται στο index.html (inline script)
 
 function buildTable() {
     const tbody = document.getElementById('quiz-table-body'); 
@@ -339,19 +334,14 @@ function buildTable() {
             </button>
         `).join('');
 
-        // 🔥 Η ΝΕΑ ΛΟΓΙΚΗ (ΤΕΛΕΙΑ ΓΙΑ 2, 3 ΚΑΙ ΟΛΑ ΤΑ ΚΙΝΗΤΑ)
         let buttonsContainerClass = "";
         const qCount = cat.questions.length;
 
         if (qCount === 2) {
-            // Ακριβώς 2: Ομοιόμορφα απλωμένα
             buttonsContainerClass = "flex flex-wrap items-center justify-around w-full sm:w-[90%]";
         } else if (qCount === 3) {
-            // Ακριβώς 3: Μεγαλύτερο κενό για να φτάνει πιο δεξιά (sm:gap-16, lg:gap-24) 
-            // Στο κινητό (gap-3.5) ίσα που χωράνε, κι αν είναι πολύ μικρό το κινητό κάνει wrap με ασφάλεια!
             buttonsContainerClass = "flex flex-wrap items-center justify-start gap-3.5 sm:gap-16 lg:gap-24";
         } else {
-            // 1, 4, 5+: Μαζεμένα κανονικά
             buttonsContainerClass = "flex flex-wrap items-center justify-start gap-2.5 sm:gap-10 lg:gap-16";
         }
 
@@ -389,14 +379,13 @@ async function openQ(btn, catName, lvl) {
     });
 
     try {
-        const response = await fetch('http://localhost:5000/api/quiz/validate', {
+        const response = await fetch('/api/quiz/validate', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ questionId: currentQuestion.id, playerAnswer: "INIT" })
         });
         const data = await response.json();
         
-       // ✅ Ενημερώνουμε την απάντηση ΜΟΝΟ αν ο server μας τη στείλει!
         if (data.correctAnswers && data.correctAnswers.length > 0) {
             currentQuestion.correctAnswers = data.correctAnswers;
             currentQuestion.correctAnswer = data.correctAnswers[0];
@@ -408,7 +397,6 @@ async function openQ(btn, catName, lvl) {
 
         currentQuestion.requiredCount = data.requiredCount || 1;
         currentQuestion.requiresLock = data.requiresLock !== false;
-        // 🔥 ANSWER EXTRAS (συνοδευτικό κείμενο ανά απάντηση — μόνο στην αποκάλυψη)
         currentQuestion.answerExtras = data.answerExtras || [];
         currentQuestion.extraText = data.extraText || "";
 
@@ -525,11 +513,11 @@ async function checkStandardAnswer() {
         if (isDoubleAnswer && input2) {
             const ans2 = input2.value.trim();
             const [res1, res2] = await Promise.all([
-                fetch('http://localhost:5000/api/quiz/validate', {
+                fetch('/api/quiz/validate', {
                     method: 'POST', headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ questionId: currentQuestion.id, playerAnswer: ans1 })
                 }),
-                fetch('http://localhost:5000/api/quiz/validate', {
+                fetch('/api/quiz/validate', {
                     method: 'POST', headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ questionId: currentQuestion.id, playerAnswer: ans2 })
                 })
@@ -543,7 +531,7 @@ async function checkStandardAnswer() {
                 : (currentQuestion.correctAnswers?.join(' + ') || '—');
             showAutoResult(bothCorrect, revealText, data1.extraText);
         } else {
-            const response = await fetch('http://localhost:5000/api/quiz/validate', {
+            const response = await fetch('/api/quiz/validate', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ questionId: currentQuestion.id, playerAnswer: ans1 })
@@ -576,14 +564,13 @@ async function checkWhoAmIAnswer() {
     document.getElementById('type-who-am-i').classList.replace('flex', 'hidden'); 
 
     try {
-        const response = await fetch('http://localhost:5000/api/quiz/validate', {
+        const response = await fetch('/api/quiz/validate', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ questionId: currentQuestion.id, playerAnswer: playerAns })
         });
         const data = await response.json();
 
-// 🔥 ΚΑΙ ΕΔΩ BULLETPROOF
         showAutoResult(data.isCorrect, data.correctAnswer || currentQuestion.correctAnswer || currentQuestion.answer || "ΣΦΑΛΜΑ: ΔΕΝ ΒΡΕΘΗΚΕ Η ΛΕΞΗ", data.extraText); }
          catch (e) { console.error(e); }
 }
@@ -611,7 +598,6 @@ function guessMultipleChoice(idx) {
     showAutoResult(idx === currentQuestion.correctIndex, currentQuestion.options[currentQuestion.correctIndex]); 
 }
 
-// 🔥 ANSWER EXTRAS HELPERS — εμφανίζουν το προαιρετικό συνοδευτικό κείμενο στην αποκάλυψη
 function extraSpanHTML(extra) {
     if (!extra || !String(extra).trim()) return "";
     return ` <span class="text-gray-400 text-[0.7em] font-normal opacity-80">(${String(extra).trim()})</span>`;
@@ -625,7 +611,6 @@ function getAnswerExtra(answerName) {
 function showAutoResult(isCorrect, correctAnswerText, extraText) {
     document.getElementById('modal-cancel-btn').classList.add('hidden');
     document.getElementById('auto-result-section').classList.replace('hidden', 'flex');
-    // Αν δεν δόθηκε extra, ψάξε το με βάση το όνομα της απάντησης
     const extra = (extraText !== undefined && extraText !== null) ? extraText : getAnswerExtra(correctAnswerText);
     document.getElementById('auto-correct-answer').innerHTML = (correctAnswerText || "") + extraSpanHTML(extra);
     
@@ -664,7 +649,6 @@ function resetTop5() {
         slotText.classList.remove('block', 'text-rose-400', 'text-emerald-400', 'text-white'); 
         slotText.innerText = "";
     }
-    // Reset wrong answer slot
     const slotWrong = document.getElementById('slot-wrong');
     const slotTextWrong = document.getElementById('slot-text-wrong');
     if (slotWrong) slotWrong.classList.add('hidden');
@@ -691,12 +675,9 @@ function guessTop5() {
     
     let foundSlotIndex = -1;
     
-    // 🔥 Ψάχνουμε αν το όνομα υπάρχει στις απαντήσεις
     for(let i=0; i<currentQuestion.correctAnswers.length; i++) { 
         let ansStr = String(currentQuestion.correctAnswers[i]).toLowerCase();
         
-        // Τα index 0,1,2,3 αντιστοιχούν στις θέσεις 1,2,3,4. 
-        // Από το index 4 και ΜΕΤΑ (5η, 6η, 7η απάντηση), ΟΛΑ αντιστοιχούν στην 5η θέση (slot 4)!
         let slotIndex = i < 4 ? i : 4; 
         
         if(!top5Found[slotIndex] && ansStr === guessLower) { 
@@ -712,7 +693,6 @@ function guessTop5() {
         
         let slotText = document.getElementById(`slot-text-${foundSlotIndex}`); 
         
-        // 🔥 Αν είναι το 5ο slot, τύπωσε ΟΛΟΥΣ όσους ήταν από την 5η απάντηση και μετά!
         if (foundSlotIndex === 4) {
             slotText.innerHTML = currentQuestion.correctAnswers.slice(4).map((n, k) => n + extraSpanHTML(currentQuestion.answerExtras?.[4 + k] || "")).join(" / ");
         } else {
@@ -730,7 +710,6 @@ function guessTop5() {
         top5Mistakes++; 
         document.getElementById('top5-lives-text').innerText = `Λάθη: ${top5Mistakes}/1`;
         
-        // Εμφάνιση λάθος απάντησης στο slot-wrong
         const slotWrong = document.getElementById('slot-wrong');
         const slotTextWrong = document.getElementById('slot-text-wrong');
         if (slotWrong && slotTextWrong) {
@@ -756,12 +735,10 @@ function endGameTop5() {
     
     if(pts > 0) updateScore(pts);
     
-    // Αποκάλυψη των κρυμμένων
     for(let i=0; i<5; i++) { 
         if(!top5Found[i]) { 
             let slotText = document.getElementById(`slot-text-${i}`); 
             
-            // 🔥 Αν χάσει και αποκαλυφθεί η 5η θέση, δείξε τους πάλι όλους
             if (i === 4 && currentQuestion.correctAnswers.length >= 5) {
                 slotText.innerHTML = currentQuestion.correctAnswers.slice(4).map((n, k) => n + extraSpanHTML(currentQuestion.answerExtras?.[4 + k] || "")).join(" / ");
             } else if (currentQuestion.correctAnswers[i]) {
@@ -774,17 +751,16 @@ function endGameTop5() {
     }
 }
 
-// 🔥 ΑΝΑΒΑΘΜΙΣΜΕΝΗ ΛΕΙΤΟΥΡΓΙΑ ΠΕΝΑΛΤΙ (ΜΕ ANTI-REPEAT ΚΑΙ POST REQUEST)
 async function takePenalty() {
     document.getElementById('modal-image-container').classList.replace('flex', 'hidden');
     document.getElementById('modal-image-container').classList.add('hidden'); 
     document.getElementById('modal-image').src = '';
 
     try {
-        const response = await fetch('http://localhost:5000/api/penalties/random', {
-            method: 'POST', // Στέλνουμε πλέον POST αίτημα
+        const response = await fetch('/api/penalties/random', {
+            method: 'POST', 
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ playedIds: playedPenaltyIds }) // Στέλνουμε τα IDs που έχουν ήδη παιχτεί
+            body: JSON.stringify({ playedIds: playedPenaltyIds }) 
         });
         const penalties = await response.json();
 
@@ -793,10 +769,7 @@ async function takePenalty() {
             return;
         }
 
-        // Παίρνουμε το πρώτο διαθέσιμο από τη λίστα που μας έστειλε ο server
         currentQuestion = penalties[0];
-
-        // 🧠 Αποθηκεύουμε το ID για να μην ξανατύχει στο ίδιο session!
         playedPenaltyIds.push(currentQuestion.id);
 
         currentQuestion.options = [currentQuestion.optionA, currentQuestion.optionB];
@@ -848,7 +821,7 @@ async function checkGuessScore() {
     document.getElementById('type-guess-score').classList.replace('flex', 'hidden');
 
     try {
-        const response = await fetch('http://localhost:5000/api/quiz/validate', {
+        const response = await fetch('/api/quiz/validate', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ questionId: currentQuestion.id, playerAnswer })
@@ -859,7 +832,6 @@ async function checkGuessScore() {
     } catch(e) { console.error(e); }
 }
 
-// gts-input-1/2: Enter για submit (τα βελάκια χειρίζονται την αλλαγή τιμής)
 document.getElementById('gts-input-2').addEventListener('keypress', function(e) {
     if (e.key === 'Enter' && !document.getElementById('type-guess-score').classList.contains('hidden')) checkGuessScore();
 });
@@ -1146,7 +1118,7 @@ function setupAutocomplete(inputId) {
         clearTimeout(autocompleteTimeout);
         autocompleteTimeout = setTimeout(async () => {
             try {
-                const response = await fetch(`http://localhost:5000/api/dictionary/search?q=${val}`);
+                const response = await fetch(`/api/dictionary/search?q=${val}`);
                 const suggestions = await response.json();
                 
                 if (suggestions.length === 0) return;
