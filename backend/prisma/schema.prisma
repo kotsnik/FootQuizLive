@@ -59,6 +59,7 @@ model Question {
   quizSlug      String?  // π.χ. "quiz-vol-1"
   boardCategory String?  // π.χ. "ΙΣΤΟΡΙΑ"
   points        Int?     // 1, 2 ή 3
+  boardOrder    Int      @default(0)
 }
 
 model Penalty {
@@ -73,6 +74,6 @@ model AdminUser {
   id        String   @id @default(uuid())
   username  String   @unique
   password  String
-  role      String   @default("EDITOR") // 'SUPERADMIN' | 'EDITOR'
+  role      String   @default("EDITOR") // 'SUPERADMIN' | 'ADMIN' | 'EDITOR'
   createdAt DateTime @default(now())
 }

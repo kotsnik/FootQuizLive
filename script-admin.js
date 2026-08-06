@@ -73,8 +73,12 @@ function applyRoleRestrictions() {
         navInfo.classList.remove('hidden');
     }
 
-    // Αν EDITOR: κρύψε publish toggle και delete buttons
-    if (role !== 'SUPERADMIN') {
+    // Staff Management: ορατό ΜΟΝΟ σε SUPERADMIN
+    const staffBtn = document.getElementById('btn-tab-staff');
+    if (staffBtn) staffBtn.classList.toggle('hidden', role !== 'SUPERADMIN');
+
+    // Publish/Delete: επιτρέπονται σε SUPERADMIN & ADMIN — κρύβονται ΜΟΝΟ στον EDITOR
+    if (role !== 'SUPERADMIN' && role !== 'ADMIN') {
         // Κρύψε publish toggle
         const publishBtn = document.getElementById('btn-publish-toggle');
         if (publishBtn) publishBtn.style.display = 'none';
@@ -162,6 +166,9 @@ function switchTab(tabId) {
     
     if (tabId === 'tab-db') {
         loadPenaltiesList();
+    }
+    if (tabId === 'tab-staff') {
+        loadStaffList();
     }
 }
 
@@ -1196,3 +1203,191 @@ document.addEventListener("click", function (e) {
         closeAdminAllLists();
     }
 });
+// ==========================================
+// 👥 STAFF / TEAM MANAGEMENT (μόνο SUPERADMIN)
+// Διαχείριση προσωπικού — ξεχωριστό από μελλοντικό σύστημα παικτών
+// ==========================================
+const STAFF_ROLES = ['EDITOR', 'ADMIN', 'SUPERADMIN'];
+
+function staffRoleBadge(role) {
+    const map = {
+        SUPERADMIN: 'bg-amber-500/15 text-amber-400 border-amber-500/40',
+        ADMIN:      'bg-emerald-500/15 text-emerald-400 border-emerald-500/40',
+        EDITOR:     'bg-blue-500/15 text-blue-400 border-blue-500/40'
+    };
+    const cls = map[role] || 'bg-slate-500/15 text-slate-400 border-slate-500/40';
+    return `<span class="text-[10px] font-black uppercase tracking-widest px-2 py-0.5 rounded border ${cls}">${role}</span>`;
+}
+
+async function loadStaffList() {
+    const container = document.getElementById('staff-list');
+    if (!container) return;
+    container.innerHTML = "<p class='text-gray-500 text-sm animate-pulse'>Φόρτωση...</p>";
+    try {
+        const res = await authFetch(`${API}/api/admin/staff`);
+        if (!res.ok) {
+            const d = await res.json().catch(() => ({}));
+            container.innerHTML = `<p class='text-rose-400 text-sm'>${d.error || 'Σφάλμα φόρτωσης.'}</p>`;
+            return;
+        }
+        const staff = await res.json();
+        renderStaffList(staff);
+    } catch (e) {
+        container.innerHTML = "<p class='text-rose-400 text-sm'>Σφάλμα σύνδεσης.</p>";
+    }
+}
+
+function renderStaffList(staff) {
+    const container = document.getElementById('staff-list');
+    if (!container) return;
+    const myUsername = getAdminUsername();
+
+    if (!staff || staff.length === 0) {
+        container.innerHTML = "<p class='text-gray-500 text-sm'>Δεν υπάρχουν λογαριασμοί.</p>";
+        return;
+    }
+
+    container.innerHTML = staff.map(u => {
+        const isMe = u.username === myUsername;
+        const created = u.createdAt ? new Date(u.createdAt).toLocaleDateString('el-GR') : '';
+        const safeName = String(u.username).replace(/'/g, "\\'");
+        const roleOptions = STAFF_ROLES.map(r => `<option value="${r}" ${r === u.role ? 'selected' : ''}>${r}</option>`).join('');
+        return `
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-slate-900/60 border border-white/10 rounded-xl p-4">
+                <div class="flex items-center gap-3 flex-wrap">
+                    <span class="text-white font-bold">${u.username}</span>
+                    ${isMe ? '<span class="text-[10px] text-gray-500 font-bold uppercase">(εσύ)</span>' : ''}
+                    ${staffRoleBadge(u.role)}
+                    <span class="text-[11px] text-gray-500">${created}</span>
+                </div>
+                <div class="flex items-center gap-2 flex-wrap">
+                    <select onchange="updateStaffRole('${u.id}', this.value)" ${isMe ? 'disabled' : ''}
+                        class="input-field-admin bg-slate-900 text-xs font-bold py-1.5 ${isMe ? 'opacity-50 cursor-not-allowed' : ''}">
+                        ${roleOptions}
+                    </select>
+                    <button onclick="openStaffEdit('${u.id}', 'username', '${safeName}')" class="px-3 py-1.5 rounded-lg font-bold bg-slate-800 text-gray-300 hover:text-white text-xs transition">✏️ Username</button>
+                    <button onclick="openStaffEdit('${u.id}', 'password', '${safeName}')" class="px-3 py-1.5 rounded-lg font-bold bg-slate-800 text-amber-400 hover:text-amber-300 text-xs transition">🔑 Κωδικός</button>
+                    <button onclick="deleteStaff('${u.id}', '${safeName}')" ${isMe ? 'disabled' : ''}
+                        class="px-3 py-1.5 rounded-lg font-bold bg-rose-900/50 text-rose-400 hover:bg-rose-600 hover:text-white text-xs transition border border-rose-500/30 ${isMe ? 'opacity-30 cursor-not-allowed' : ''}">🗑️</button>
+                </div>
+            </div>
+        `;
+    }).join('');
+}
+
+async function createStaff() {
+    const username = document.getElementById('staff-new-username').value.trim();
+    const password = document.getElementById('staff-new-password').value;
+    const role = document.getElementById('staff-new-role').value;
+    const msg = document.getElementById('staff-create-msg');
+
+    const show = (text, ok) => {
+        msg.textContent = text;
+        msg.className = `text-xs mt-3 ${ok ? 'text-emerald-400' : 'text-rose-400'}`;
+        msg.classList.remove('hidden');
+    };
+
+    if (!username || !password) { show('Συμπλήρωσε username και password.', false); return; }
+
+    try {
+        const res = await authFetch(`${API}/api/admin/staff/create`, {
+            method: 'POST',
+            body: JSON.stringify({ username, password, role })
+        });
+        const data = await res.json();
+        if (!res.ok) { show(data.error || 'Σφάλμα.', false); return; }
+        show(data.message || 'Δημιουργήθηκε.', true);
+        document.getElementById('staff-new-username').value = '';
+        document.getElementById('staff-new-password').value = '';
+        document.getElementById('staff-new-role').value = 'EDITOR';
+        loadStaffList();
+    } catch (e) {
+        show('Σφάλμα σύνδεσης.', false);
+    }
+}
+
+async function updateStaffRole(id, newRole) {
+    try {
+        const res = await authFetch(`${API}/api/admin/staff/update/${id}`, {
+            method: 'POST',
+            body: JSON.stringify({ role: newRole })
+        });
+        const data = await res.json();
+        if (!res.ok) { alert(data.error || 'Σφάλμα αλλαγής ρόλου.'); }
+        loadStaffList();
+    } catch (e) {
+        alert('Σφάλμα σύνδεσης.');
+        loadStaffList();
+    }
+}
+
+function openStaffEdit(id, field, username) {
+    document.getElementById('staff-edit-id').value = id;
+    document.getElementById('staff-edit-field').value = field;
+    const title = document.getElementById('staff-edit-title');
+    const label = document.getElementById('staff-edit-label');
+    const input = document.getElementById('staff-edit-input');
+    const msg = document.getElementById('staff-edit-msg');
+    msg.classList.add('hidden');
+    input.value = '';
+
+    if (field === 'username') {
+        title.textContent = `ΑΛΛΑΓΗ USERNAME — ${username}`;
+        label.textContent = 'Νέο username';
+        input.type = 'text';
+        input.value = username;
+    } else {
+        title.textContent = `ΝΕΟΣ ΚΩΔΙΚΟΣ — ${username}`;
+        label.textContent = 'Νέος κωδικός';
+        input.type = 'password';
+    }
+    document.getElementById('staff-edit-modal').classList.replace('hidden', 'flex');
+    setTimeout(() => input.focus(), 50);
+}
+
+function closeStaffEdit() {
+    document.getElementById('staff-edit-modal').classList.replace('flex', 'hidden');
+}
+
+async function submitStaffEdit() {
+    const id = document.getElementById('staff-edit-id').value;
+    const field = document.getElementById('staff-edit-field').value;
+    const value = document.getElementById('staff-edit-input').value;
+    const msg = document.getElementById('staff-edit-msg');
+
+    const show = (text, ok) => {
+        msg.textContent = text;
+        msg.className = `text-xs ${ok ? 'text-emerald-400' : 'text-rose-400'}`;
+        msg.classList.remove('hidden');
+    };
+
+    if (field === 'password' && value.length < 1) { show('Δώσε νέο κωδικό.', false); return; }
+    if (field === 'username' && !value.trim()) { show('Δώσε username.', false); return; }
+
+    const body = (field === 'username') ? { username: value.trim() } : { newPassword: value };
+
+    try {
+        const res = await authFetch(`${API}/api/admin/staff/update/${id}`, {
+            method: 'POST',
+            body: JSON.stringify(body)
+        });
+        const data = await res.json();
+        if (!res.ok) { show(data.error || 'Σφάλμα.', false); return; }
+        closeStaffEdit();
+        loadStaffList();
+    } catch (e) {
+        show('Σφάλμα σύνδεσης.', false);
+    }
+}
+
+async function deleteStaff(id, username) {
+    if (!confirm(`Σίγουρα θέλεις να διαγράψεις ΟΡΙΣΤΙΚΑ τον χρήστη "${username}";`)) return;
+    try {
+        const res = await authFetch(`${API}/api/admin/staff/delete/${id}`, { method: 'DELETE' });
+        const data = await res.json();
+        if (!res.ok) { alert(data.error || 'Σφάλμα διαγραφής.'); return; }
+        loadStaffList();
+    } catch (e) {
+        alert('Σφάλμα σύνδεσης.');
+    }
+}

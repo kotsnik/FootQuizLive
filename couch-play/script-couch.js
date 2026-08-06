@@ -6,10 +6,13 @@ let isX2Active = false;
 let tpFoundCount = 0;
 let tpFoundList = [];
 
+// 🔍 Ο τύπος λεξικού που περιμένει η τρέχουσα ερώτηση (player/team/stadium/location).
+// Αν είναι null -> το autocomplete ψάχνει σε ΟΛΕΣ τις κατηγορίες (όπως πριν).
+let currentAnswerType = null;
+
 // 🔥 ΝΕΑ ΜΕΤΑΒΛΗΤΗ ΓΙΑ ΤΟ ANTI-REPEAT ΣΤΑ ΠΕΝΑΛΤΙ (Κρατάει τα IDs που έχουν παιχτεί στο session)
 let playedPenaltyIds = [];
 // 🔥 ΝΕΕΣ ΜΕΤΑΒΛΗΤΕΣ ΓΙΑ ΤΟ ΚΑΤΗΓΟΡΙΟΠΟΙΗΜΕΝΟ ΜΕΝΟΥ
-// Άλλαξέ το από 'let allQuizzes = [];' σε:
 window.allQuizzes = [];
 let selectedMenuCategory = 'classic'; // classic, thematic, mini, logo
 
@@ -19,8 +22,11 @@ const sfxWrong = new Audio('sounds/wrong.mp3');
 const sfxX2 = new Audio('sounds/x2.wav');
 const sfxWin = new Audio('sounds/win.mp3');
 
-sfxCorrect.volume = 0.6;
+sfxCorrect.volume = 0.4;
 sfxWrong.volume = 0.4;
+sfxClick.volume = 0.4;
+
+
 
 // ─── ΑΡΧΙΚΟΠΟΙΗΣΗ ─────────────────────────────────────────────────────────
 document.addEventListener("DOMContentLoaded", async () => {
@@ -47,13 +53,30 @@ window.addEventListener('popstate', () => {
     }
 });
 
-// 🔥 ΑΝΑΒΑΘΜΙΣΜΕΝΟ: ΦΟΡΤΩΝΕΙ ΤΑ ΚΟΥΙΖ ΚΑΙ ΧΤΙΖΕΙ ΤΟ 2x2 GRID ΚΑΤΗΓΟΡΙΩΝ
-// 🔥 ΒΕΛΤΙΩΜΕΝΗ ΦΟΡΤΩΣΗ
+// 🔥 ΑΝΑΒΑΘΜΙΣΜΕΝΟ: ΦΟΡΤΩΝΕΙ ΤΑ ΚΟΥΙΖ (ΜΕ ADMIN TOKEN ΓΙΑ ΤΑ DRAFTS)
 async function loadQuizMenu() {
     console.log("Ξεκινάει το loadQuizMenu...");
     try {
-        const response = await fetch('/api/admin/quizzes');
+        const adminToken = localStorage.getItem('adminToken'); 
         
+        let url = '/api/admin/quizzes';
+        let options = { cache: 'no-store' }; // ΑΠΑΓΟΡΕΥΟΥΜΕ ΤΗΝ ΠΑΛΙΑ ΜΝΗΜΗ
+
+        if (adminToken) {
+            url = '/api/admin/quizzes?admin=true';
+            options = {
+                headers: { 'Authorization': `Bearer ${adminToken}` },
+                cache: 'no-store' // ΕΠΙΣΗΣ ΑΠΑΓΟΡΕΥΟΥΜΕ ΤΗΝ ΠΑΛΙΑ ΜΝΗΜΗ
+            };
+        }
+
+        let response = await fetch(url, options);
+        
+        if (response.status === 401 && adminToken) {
+            console.log("Το Admin token έληξε, φορτώνω μόνο τα public...");
+            response = await fetch('/api/admin/quizzes', { cache: 'no-store' });
+        }
+
         if (!response.ok) {
             console.error("Το fetch απέτυχε! Status:", response.status);
             return;
@@ -196,6 +219,9 @@ function renderFilteredQuizzes() {
     let html = "";
     filtered.forEach(quiz => {
         const displayTitle = quiz.title || quiz.slug.replace(/-/g, ' ').toUpperCase();
+        const draftBadge = (quiz.isPublished === false)
+            ? ` <span class="inline-block ml-1 align-middle text-[10px] font-black uppercase tracking-widest text-gray-400 bg-gray-500/15 border border-gray-500/40 px-1.5 py-0.5 rounded">DRAFT</span>`
+            : '';
         const theme = colorThemes[quiz.color] || colorThemes.emerald;
         
         let iconHtml = `<span class="text-2xl drop-shadow-md">🏆</span>`;
@@ -211,7 +237,7 @@ function renderFilteredQuizzes() {
                         ${iconHtml}
                     </div>
                     <div class="flex flex-col">
-                        <span class="text-xl font-bold text-white leading-tight">${displayTitle}</span>
+                        <span class="text-xl font-bold text-white leading-tight">${displayTitle}${draftBadge}</span>
                         <span class="text-[11px] text-gray-400 mt-1 font-bold uppercase tracking-widest">${quiz.releaseDate || 'ΝΕΟ QUIZ'}</span>
                     </div>
                 </div>
@@ -312,12 +338,17 @@ async function initGame() {
 }
 
 function buildTable() {
-    const tbody = document.getElementById('quiz-table-body'); 
-    tbody.innerHTML = ""; 
-    totalQuestions = 0; 
-    
+    const tbody = document.getElementById('quiz-table-body');
+    tbody.innerHTML = "";
+    totalQuestions = 0;
+
+    let allRowsHtml = "";
+
     quizData.categories.forEach(cat => {
         totalQuestions += cat.questions.length; 
+        
+        // Σορτάρισμα ερωτήσεων ανά πόντους
+        cat.questions.sort((a, b) => a.level - b.level); 
 
         const chars = Array.from(cat.name.trim());
         let categoryIcon = '⚽';
@@ -328,8 +359,8 @@ function buildTable() {
             displayName = chars.slice(1).join('').trim(); 
         }
 
-        let buttonsHtml = cat.questions.map(q => `
-            <button class="btn-points shrink-0" onclick="openQ(this, '${cat.name.replace(/'/g, "\\'")}', ${q.level})">
+       let buttonsHtml = cat.questions.map((q, index) => `
+            <button class="btn-points shrink-0" onclick="openQ(this, '${cat.name.replace(/'/g, "\\'")}', ${index})">
                 ${q.points}
             </button>
         `).join('');
@@ -362,13 +393,19 @@ function buildTable() {
             </td>
         </tr>`;
         
-        tbody.innerHTML += row;
+        allRowsHtml += row;
     });
+
+    tbody.innerHTML = allRowsHtml;
 }
 
-async function openQ(btn, catName, lvl) {
+// 🔥 ΝΕΑ ΕΚΔΟΣΗ: ΕΜΦΑΝΙΣΗ ΑΚΑΡΙΑΙΑ ΧΩΡΙΣ ΝΑ ΠΕΡΙΜΕΝΕΙ ΤΟ FETCH
+async function openQ(btn, catName, index) {
     clickedButton = btn; 
-    currentQuestion = quizData.categories.find(c => c.name === catName).questions.find(q => q.level === lvl);
+    currentQuestion = quizData.categories.find(c => c.name === catName).questions[index];
+
+    // 🔍 Κρατάμε τον τύπο απάντησης για το φιλτράρισμα του autocomplete
+    currentAnswerType = currentQuestion.answerType || null;
     
     ['answer-input', 'answer-input-2', 'top5-input', 'whoami-input', 'tp-input'].forEach(id => {
         let el = document.getElementById(id);
@@ -378,39 +415,7 @@ async function openQ(btn, catName, lvl) {
         }
     });
 
-    try {
-        const response = await fetch('/api/quiz/validate', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ questionId: currentQuestion.id, playerAnswer: "INIT" })
-        });
-        const data = await response.json();
-        
-        if (data.correctAnswers && data.correctAnswers.length > 0) {
-            currentQuestion.correctAnswers = data.correctAnswers;
-            currentQuestion.correctAnswer = data.correctAnswers[0];
-        } else if (!currentQuestion.correctAnswer && currentQuestion.correctAnswers && currentQuestion.correctAnswers.length > 0) {
-            currentQuestion.correctAnswer = currentQuestion.correctAnswers[0];
-        } else if (!currentQuestion.correctAnswer && currentQuestion.answer) {
-            currentQuestion.correctAnswer = currentQuestion.answer;
-        }
-
-        currentQuestion.requiredCount = data.requiredCount || 1;
-        currentQuestion.requiresLock = data.requiresLock !== false;
-        currentQuestion.answerExtras = data.answerExtras || [];
-        currentQuestion.extraText = data.extraText || "";
-
-        if (data.answerImage) {
-            currentQuestion.answerImage = data.answerImage;
-        }
-        
-        if (currentQuestion.type === 'multiple_choice' && currentQuestion.options) {
-            currentQuestion.correctIndex = currentQuestion.options.findIndex(opt => opt === currentQuestion.correctAnswer);
-        }
-    } catch (e) {
-        console.error("Σφάλμα Anti-Cheat:", e);
-    }
-
+    // 1. ΣΤΗΣΙΜΟ ΤΟΥ UI ΚΑΙ ΕΜΦΑΝΙΣΗ ΑΚΑΡΙΑΙΑ
     document.getElementById('modal-category').innerText = `${catName} - ${currentQuestion.points} ΠΟΝΤΟΙ`;
     document.getElementById('modal-question-text').innerHTML = currentQuestion.questionText;
     document.getElementById('modal-cancel-btn').classList.remove('hidden'); 
@@ -467,6 +472,13 @@ async function openQ(btn, catName, lvl) {
         document.getElementById('gts-input-2').value = '0';
         document.getElementById('type-guess-score').classList.replace('hidden', 'flex');
     }
+    else if (currentQuestion.type === '50_50' || currentQuestion.format === '50_50') {
+        // 🤹 50/50 ως ΚΑΝΟΝΙΚΗ ερώτηση ταμπλό (όχι πέναλτι): 2 κουμπιά επιλογής
+        document.getElementById('pen-btn-0').innerText = currentQuestion.options?.[0] || '—';
+        document.getElementById('pen-btn-1').innerText = currentQuestion.options?.[1] || '—';
+        document.getElementById('type-50-50').classList.replace('hidden', 'flex');
+        document.getElementById('type-50-50').classList.add('sm:flex-row');
+    }
     else { 
         document.getElementById('correct-answer-text').innerText = currentQuestion.correctAnswer || "";
         const input2 = document.getElementById('answer-input-2');
@@ -480,7 +492,42 @@ async function openQ(btn, catName, lvl) {
         document.getElementById('type-standard').classList.replace('hidden', 'flex'); 
     }
     
+    // 🔥 ΕΜΦΑΝΙΣΗ ΑΚΑΡΙΑΙΑ: Πλέον το modal ανοίγει τη στιγμή που πατάς το κλικ 🔥
     document.getElementById('question-modal').classList.replace('hidden', 'flex');
+
+    // 2. ΦΟΡΤΩΣΗ ΑΠΟ ΤΟΝ SERVER ΣΤΟ BACKGROUND (Anti-Cheat)
+    try {
+        const response = await fetch('/api/quiz/validate', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ questionId: currentQuestion.id, playerAnswer: "INIT" })
+        });
+        const data = await response.json();
+        
+        if (data.correctAnswers && data.correctAnswers.length > 0) {
+            currentQuestion.correctAnswers = data.correctAnswers;
+            currentQuestion.correctAnswer = data.correctAnswers[0];
+        } else if (!currentQuestion.correctAnswer && currentQuestion.correctAnswers && currentQuestion.correctAnswers.length > 0) {
+            currentQuestion.correctAnswer = currentQuestion.correctAnswers[0];
+        } else if (!currentQuestion.correctAnswer && currentQuestion.answer) {
+            currentQuestion.correctAnswer = currentQuestion.answer;
+        }
+
+        currentQuestion.requiredCount = data.requiredCount || 1;
+        currentQuestion.requiresLock = data.requiresLock !== false;
+        currentQuestion.answerExtras = data.answerExtras || [];
+        currentQuestion.extraText = data.extraText || "";
+
+        if (data.answerImage) {
+            currentQuestion.answerImage = data.answerImage;
+        }
+        
+        if (currentQuestion.type === 'multiple_choice' && currentQuestion.options) {
+            currentQuestion.correctIndex = currentQuestion.options.findIndex(opt => opt === currentQuestion.correctAnswer);
+        }
+    } catch (e) {
+        console.error("Σφάλμα Anti-Cheat:", e);
+    }
 }
 
 function cancelQuestion() { 
@@ -488,7 +535,8 @@ function cancelQuestion() {
     clickedButton = null; 
 }
 
-async function checkStandardAnswer() { 
+// ΝΕΑ ΑΣΤΡΑΠΙΑΙΑ ΕΚΔΟΣΗ ΧΩΡΙΣ FETCH
+function checkStandardAnswer() { 
     const input1 = document.getElementById('answer-input');
     const input2 = document.getElementById('answer-input-2');
     const isDoubleAnswer = currentQuestion.requiredCount > 1;
@@ -505,48 +553,41 @@ async function checkStandardAnswer() {
         return; 
     }
 
-    const ans1 = input1.value.trim();
+    const ans1 = input1.value.trim().toLowerCase();
     if (!ans1) return;
     document.getElementById('type-standard').classList.replace('flex', 'hidden'); 
 
-    try {
-        if (isDoubleAnswer && input2) {
-            const ans2 = input2.value.trim();
-            const [res1, res2] = await Promise.all([
-                fetch('/api/quiz/validate', {
-                    method: 'POST', headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ questionId: currentQuestion.id, playerAnswer: ans1 })
-                }),
-                fetch('/api/quiz/validate', {
-                    method: 'POST', headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ questionId: currentQuestion.id, playerAnswer: ans2 })
-                })
-            ]);
-            const data1 = await res1.json();
-            const data2 = await res2.json();
-            const sameAnswer = ans1.toLowerCase() === ans2.toLowerCase();
-            const bothCorrect = data1.isCorrect && data2.isCorrect && !sameAnswer;
-            const revealText = (data1.correctAnswers?.length > 0)
-                ? data1.correctAnswers.join(' + ')
-                : (currentQuestion.correctAnswers?.join(' + ') || '—');
-            showAutoResult(bothCorrect, revealText, data1.extraText);
-        } else {
-            const response = await fetch('/api/quiz/validate', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ questionId: currentQuestion.id, playerAnswer: ans1 })
-            });
-            const data = await response.json();
-            const correctTextToDisplay = 
-                (data.correctAnswers?.length > 0) ? data.correctAnswers.join(' / ') :
-                data.correctAnswer || currentQuestion.correctAnswer || '—';
-            showAutoResult(data.isCorrect, correctTextToDisplay, data.extraText);
-            if (data.answerImage) {
-                document.getElementById('modal-image').src = data.answerImage;
-                document.getElementById('modal-image-container').classList.replace('hidden', 'flex');
-            }
+    // ΤΟΠΙΚΟΣ ΕΛΕΓΧΟΣ (Ακαριαίος - Δεν περιμένει καθόλου τον Server)
+    if (isDoubleAnswer && input2) {
+        const ans2 = input2.value.trim().toLowerCase();
+        
+        // Ελέγχουμε αν ΚΑΙ ΟΙ ΔΥΟ απαντήσεις υπάρχουν μέσα στο Array των σωστών απαντήσεων 
+        const isAns1Correct = currentQuestion.correctAnswers.some(ans => String(ans).toLowerCase() === ans1);
+        const isAns2Correct = currentQuestion.correctAnswers.some(ans => String(ans).toLowerCase() === ans2);
+        const sameAnswer = ans1 === ans2;
+        
+        const bothCorrect = isAns1Correct && isAns2Correct && !sameAnswer;
+        
+        const revealText = (currentQuestion.correctAnswers?.length > 0)
+            ? currentQuestion.correctAnswers.join(' + ')
+            : '—';
+            
+        showAutoResult(bothCorrect, revealText, currentQuestion.extraText);
+    } else {
+        // Μονή απάντηση
+        const isCorrect = currentQuestion.correctAnswers.some(ans => String(ans).toLowerCase() === ans1);
+        
+        const correctTextToDisplay = 
+            (currentQuestion.correctAnswers?.length > 0) ? currentQuestion.correctAnswers.join(' / ') :
+            currentQuestion.correctAnswer || '—';
+            
+        showAutoResult(isCorrect, correctTextToDisplay, currentQuestion.extraText);
+        
+        if (currentQuestion.answerImage) {
+            document.getElementById('modal-image').src = currentQuestion.answerImage;
+            document.getElementById('modal-image-container').classList.replace('hidden', 'flex');
         }
-    } catch (e) { console.error(e); }
+    }
 }
 
 async function checkWhoAmIAnswer() { 
@@ -836,10 +877,32 @@ document.getElementById('gts-input-2').addEventListener('keypress', function(e) 
     if (e.key === 'Enter' && !document.getElementById('type-guess-score').classList.contains('hidden')) checkGuessScore();
 });
 
-function guess5050(idx) { 
+async function guess5050(idx) { 
     document.getElementById('type-50-50').classList.replace('flex', 'hidden'); 
-    showAutoResult(idx === currentQuestion.correctIndex, currentQuestion.options[currentQuestion.correctIndex]); 
-    penaltyIndex++; 
+
+    // ⚽ ΠΕΝΑΛΤΙ: το correctIndex έρχεται έτοιμο από τη βάση (takePenalty)
+    if (isPenaltyMode) {
+        showAutoResult(idx === currentQuestion.correctIndex, currentQuestion.options[currentQuestion.correctIndex]); 
+        penaltyIndex++; 
+        return;
+    }
+
+    // 🤹 ΕΡΩΤΗΣΗ ΤΑΜΠΛΟ: η σωστή απάντηση ΔΕΝ στέλνεται στο frontend (anti-cheat),
+    // οπότε επικυρώνουμε στον server όπως κάνουμε και στο guess_the_score.
+    const chosen = currentQuestion.options?.[idx] || '';
+    try {
+        const response = await fetch('/api/quiz/validate', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ questionId: currentQuestion.id, playerAnswer: chosen })
+        });
+        const data = await response.json();
+        const revealText = (data.correctAnswers?.length > 0) ? data.correctAnswers[0] : (data.correctAnswer || chosen);
+        showAutoResult(data.isCorrect, revealText, data.extraText);
+    } catch (e) {
+        console.error("Σφάλμα validate 50/50:", e);
+        showAutoResult(false, currentQuestion.correctAnswer || '—');
+    }
 }
 
 function updateScore(pts) { 
@@ -855,8 +918,10 @@ function endTurn() {
         isX2Active = false;
     }
     document.getElementById('btn-x2').classList.remove('btn-x2-active');
+
+    // ⚡ ΑΜΕΣΟ ΚΛΕΙΣΙΜΟ (αφαιρέθηκε το παλιό setTimeout 150ms που προκαλούσε lag στο Safari)
     document.getElementById('question-modal').classList.replace('flex', 'hidden');
-    
+
     if (!isPenaltyMode) {
         if (clickedButton) { clickedButton.classList.add('btn-disabled'); clickedButton = null; answeredQuestions++; }
         if (answeredQuestions >= totalQuestions) {
@@ -933,12 +998,13 @@ document.getElementById('whoami-input').addEventListener('keypress', function (e
 document.getElementById('tp-input').addEventListener('keypress', function (e) { 
     if (e.key === 'Enter' && !document.getElementById('type-three-peat').classList.contains('hidden')) guessThreePeat(); 
 });
-document.addEventListener('click', function(event) {
+    // ⚡ ΗΧΟΣ ΚΛΙΚ: επαναχρησιμοποιούμε ΕΝΑ audio αντί να φτιάχνουμε νέο (cloneNode) σε κάθε πάτημα.
+    // Το cloneNode δημιουργούσε δεκάδες audio elements στη μνήμη -> βάρος στο κινητό.
+    document.addEventListener('click', function(event) {
     if (event.target.closest('button') || event.target.closest('a')) {
         if (localStorage.getItem("footQuiz_muted") !== "true") {
-            let clickClone = sfxClick.cloneNode();
-            clickClone.volume = 0.4;
-            clickClone.play().catch(e => console.log("Αναμονή για ήχο..."));
+            sfxClick.currentTime = 0;
+            sfxClick.play().catch(e => console.log("Αναμονή για ήχο..."));
         }
     }
 });
@@ -1118,7 +1184,12 @@ function setupAutocomplete(inputId) {
         clearTimeout(autocompleteTimeout);
         autocompleteTimeout = setTimeout(async () => {
             try {
-                const response = await fetch(`/api/dictionary/search?q=${val}`);
+                // 🔍 Αν η ερώτηση περιμένει συγκεκριμένο τύπο (π.χ. location),
+                // φιλτράρουμε ώστε να ΜΗΝ εμφανίζονται άσχετες κατηγορίες (π.χ. παίκτες).
+                const typeParam = (currentAnswerType && currentAnswerType !== 'custom')
+                    ? `&type=${encodeURIComponent(currentAnswerType)}`
+                    : '';
+                const response = await fetch(`/api/dictionary/search?q=${val}${typeParam}`);
                 const suggestions = await response.json();
                 
                 if (suggestions.length === 0) return;

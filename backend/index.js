@@ -24,6 +24,33 @@ app.get('/api/test', (req, res) => {
   res.send('Ο server λειτουργεί και διαβάζει το index.js!');
 });
 
+// --- ΤΟ ΑΠΟΛΥΤΟ FIX ΓΙΑ ΤΟ POSTGRESQL SEQUENCE ---
+app.get('/api/fix-db', async (req, res) => {
+    try {
+        // Βρίσκει ποιο είναι το μεγαλύτερο ID αυτή τη στιγμή στη βάση
+        const maxIdRecord = await prisma.footballEntity.aggregate({
+            _max: { id: true }
+        });
+        
+        const currentMaxId = maxIdRecord._max.id || 0;
+        const nextId = currentMaxId + 1;
+
+        // Κάνει force την PostgreSQL να πάει το κοντέρ της ακριβώς εκεί που πρέπει
+        // Δοκιμάζουμε 2 ονόματα γιατί η Prisma φτιάχνει περίεργα sequences
+        try {
+            await prisma.$executeRawUnsafe(`ALTER SEQUENCE "FootballEntity_id_seq" RESTART WITH ${nextId};`);
+        } catch (e1) {
+            console.log("Δεν βρέθηκε με διπλά εισαγωγικά, δοκιμάζω χωρίς...");
+            await prisma.$executeRawUnsafe(`ALTER SEQUENCE FootballEntity_id_seq RESTART WITH ${nextId};`);
+        }
+
+        res.send(`✅ ΕΠΙΤΥΧΙΑ! Το κοντέρ της βάσης συγχρονίστηκε και τώρα ξεκινάει από το ID: ${nextId}. Πήγαινε στο Admin Panel και σώσε τον παίκτη!`);
+    } catch (error) {
+        console.error("Σφάλμα στο fix-db:", error);
+        res.send("❌ Σφάλμα: " + error.message);
+    }
+});
+
 // ==========================================
 // 🔐 AUTH MIDDLEWARE & ENDPOINTS
 // ==========================================
@@ -36,8 +63,8 @@ function authenticateAdmin(req, res, next) {
   try {
     const decoded = jwt.verify(token, JWT_SECRET);
     req.adminUser = decoded;
-    // EDITOR δεν μπορεί DELETE
-    if (req.method === 'DELETE' && decoded.role !== 'SUPERADMIN') {
+    // EDITOR δεν μπορεί DELETE (SUPERADMIN & ADMIN επιτρέπονται)
+    if (req.method === 'DELETE' && !['SUPERADMIN', 'ADMIN'].includes(decoded.role)) {
       return res.status(403).json({ error: 'Δεν έχεις δικαίωμα διαγραφής.' });
     }
     next();
@@ -80,6 +107,137 @@ app.post('/api/admin/setup', async (req, res) => {
     res.json({ message: `✅ SUPERADMIN "${user.username}" δημιουργήθηκε επιτυχώς!` });
   } catch (error) {
     res.status(500).json({ error: 'Σφάλμα κατά τη δημιουργία.' });
+  }
+});
+
+// ==========================================
+// 👥 STAFF / TEAM MANAGEMENT (μόνο SUPERADMIN)
+// Διαχείριση ΠΡΟΣΩΠΙΚΟΥ (Admins/Editors) — ΕΝΤΕΛΩΣ ΞΕΧΩΡΙΣΤΟ από
+// τυχόν μελλοντικό σύστημα παικτών (Player). Άλλο μοντέλο, άλλα routes, άλλο auth.
+// ==========================================
+
+const VALID_ROLES = ['SUPERADMIN', 'ADMIN', 'EDITOR'];
+
+// Helper: επιτρέπει ΜΟΝΟ SUPERADMIN (επιστρέφει false + στέλνει 403 αν όχι)
+function requireSuperAdmin(req, res) {
+  if (!req.adminUser || req.adminUser.role !== 'SUPERADMIN') {
+    res.status(403).json({ error: 'Μόνο ο SUPERADMIN έχει πρόσβαση στη διαχείριση προσωπικού.' });
+    return false;
+  }
+  return true;
+}
+
+// LIST — όλη η ομάδα διαχείρισης (ΠΟΤΕ δεν επιστρέφει password)
+app.get('/api/admin/staff', authenticateAdmin, async (req, res) => {
+  if (!requireSuperAdmin(req, res)) return;
+  try {
+    const staff = await prisma.adminUser.findMany({
+      orderBy: { createdAt: 'asc' },
+      select: { id: true, username: true, role: true, createdAt: true }
+    });
+    res.json(staff);
+  } catch (error) {
+    console.error('Σφάλμα staff list:', error);
+    res.status(500).json({ error: 'Σφάλμα κατά τη λήψη του προσωπικού.' });
+  }
+});
+
+// CREATE — νέος λογαριασμός προσωπικού
+app.post('/api/admin/staff/create', authenticateAdmin, async (req, res) => {
+  if (!requireSuperAdmin(req, res)) return;
+  const { username, password, role } = req.body;
+  if (!username || !password) return res.status(400).json({ error: 'Συμπλήρωσε username και password.' });
+  const finalRole = VALID_ROLES.includes(role) ? role : 'EDITOR';
+  try {
+    const exists = await prisma.adminUser.findUnique({ where: { username: username.trim() } });
+    if (exists) return res.status(409).json({ error: 'Υπάρχει ήδη χρήστης με αυτό το username.' });
+    const hashed = await bcrypt.hash(password, 10);
+    const user = await prisma.adminUser.create({
+      data: { username: username.trim(), password: hashed, role: finalRole },
+      select: { id: true, username: true, role: true, createdAt: true }
+    });
+    res.json({ message: `✅ Ο χρήστης "${user.username}" (${user.role}) δημιουργήθηκε.`, user });
+  } catch (error) {
+    console.error('Σφάλμα staff create:', error);
+    res.status(500).json({ error: 'Σφάλμα κατά τη δημιουργία χρήστη.' });
+  }
+});
+
+// UPDATE — αλλαγή role / username / password (όποια πεδία σταλούν)
+app.post('/api/admin/staff/update/:id', authenticateAdmin, async (req, res) => {
+  if (!requireSuperAdmin(req, res)) return;
+  const { id } = req.params;
+  const { username, role, newPassword } = req.body;
+  try {
+    const target = await prisma.adminUser.findUnique({ where: { id } });
+    if (!target) return res.status(404).json({ error: 'Ο χρήστης δεν βρέθηκε.' });
+
+    const data = {};
+
+    // --- ΑΛΛΑΓΗ ΡΟΛΟΥ ---
+    if (role !== undefined && role !== target.role) {
+      if (!VALID_ROLES.includes(role)) return res.status(400).json({ error: 'Μη έγκυρος ρόλος.' });
+      // Δεν αλλάζεις τον ΔΙΚΟ σου ρόλο (να μην κλειδωθείς έξω)
+      if (target.id === req.adminUser.id) {
+        return res.status(403).json({ error: 'Δεν μπορείς να αλλάξεις τον δικό σου ρόλο.' });
+      }
+      // Δεν μένει το σύστημα με 0 SUPERADMIN
+      if (target.role === 'SUPERADMIN' && role !== 'SUPERADMIN') {
+        const superCount = await prisma.adminUser.count({ where: { role: 'SUPERADMIN' } });
+        if (superCount <= 1) return res.status(403).json({ error: 'Πρέπει να υπάρχει τουλάχιστον ένας SUPERADMIN.' });
+      }
+      data.role = role;
+    }
+
+    // --- ΑΛΛΑΓΗ USERNAME ---
+    if (username !== undefined && username.trim() && username.trim() !== target.username) {
+      const exists = await prisma.adminUser.findUnique({ where: { username: username.trim() } });
+      if (exists) return res.status(409).json({ error: 'Υπάρχει ήδη χρήστης με αυτό το username.' });
+      data.username = username.trim();
+    }
+
+    // --- ΑΛΛΑΓΗ ΚΩΔΙΚΟΥ ---
+    if (newPassword !== undefined && newPassword.length > 0) {
+      data.password = await bcrypt.hash(newPassword, 10);
+    }
+
+    if (Object.keys(data).length === 0) {
+      return res.status(400).json({ error: 'Δεν υπάρχει καμία αλλαγή για αποθήκευση.' });
+    }
+
+    const updated = await prisma.adminUser.update({
+      where: { id },
+      data,
+      select: { id: true, username: true, role: true, createdAt: true }
+    });
+    res.json({ message: '✅ Οι αλλαγές αποθηκεύτηκαν.', user: updated });
+  } catch (error) {
+    console.error('Σφάλμα staff update:', error);
+    res.status(500).json({ error: 'Σφάλμα κατά την ενημέρωση χρήστη.' });
+  }
+});
+
+// DELETE — οριστική διαγραφή προσωπικού
+app.delete('/api/admin/staff/delete/:id', authenticateAdmin, async (req, res) => {
+  if (!requireSuperAdmin(req, res)) return;
+  const { id } = req.params;
+  try {
+    const target = await prisma.adminUser.findUnique({ where: { id } });
+    if (!target) return res.status(404).json({ error: 'Ο χρήστης δεν βρέθηκε.' });
+    // Δεν διαγράφεις τον ΕΑΥΤΟ σου
+    if (target.id === req.adminUser.id) {
+      return res.status(403).json({ error: 'Δεν μπορείς να διαγράψεις τον εαυτό σου.' });
+    }
+    // Δεν μένει το σύστημα με 0 SUPERADMIN
+    if (target.role === 'SUPERADMIN') {
+      const superCount = await prisma.adminUser.count({ where: { role: 'SUPERADMIN' } });
+      if (superCount <= 1) return res.status(403).json({ error: 'Πρέπει να υπάρχει τουλάχιστον ένας SUPERADMIN.' });
+    }
+    await prisma.adminUser.delete({ where: { id } });
+    res.json({ message: `🗑️ Ο χρήστης "${target.username}" διαγράφηκε.` });
+  } catch (error) {
+    console.error('Σφάλμα staff delete:', error);
+    res.status(500).json({ error: 'Σφάλμα κατά τη διαγραφή χρήστη.' });
   }
 });
 
@@ -130,7 +288,10 @@ app.get('/api/questions/random', async (req, res) => {
 app.get('/api/quiz/:slug', async (req, res) => {
   try {
     const slug = req.params.slug;
-    const questions = await prisma.question.findMany({ where: { quizSlug: slug } });
+    const questions = await prisma.question.findMany({ 
+        where: { quizSlug: slug },
+        orderBy: { boardOrder: 'asc' }
+    });
 
     if (questions.length === 0) return res.status(404).json({ error: 'Το επεισόδιο δεν βρέθηκε.' });
 
@@ -149,6 +310,7 @@ app.get('/api/quiz/:slug', async (req, res) => {
         level: q.points, 
         points: q.points,
         type: q.format,
+        answerType: q.expectedAnswerType || null,
         questionText: q.questionText,
         image: q.imageUrl || null,
         options: q.options || [],
@@ -433,7 +595,10 @@ app.get('/api/admin/quizzes', async (req, res) => {
 app.get('/api/admin/quiz/:slug', authenticateAdmin, async (req, res) => {
   try {
     const slug = req.params.slug;
-    const questions = await prisma.question.findMany({ where: { quizSlug: slug } });
+    const questions = await prisma.question.findMany({ 
+        where: { quizSlug: slug },
+        orderBy: { id: 'asc' } // <--- ΚΛΕΙΔΩΝΕΙ ΤΗ ΣΕΙΡΑ
+    });
     const quizDetails = await prisma.quiz.findUnique({ where: { slug: slug } });
 
     // Resolve όλα τα entity IDs με μία DB call
@@ -500,9 +665,9 @@ app.post('/api/admin/quiz/save', authenticateAdmin, async (req, res) => {
   // 🔥 ΕΔΩ ΗΤΑΝ ΤΟ ΛΑΘΟΣ: Προσθέσαμε το releaseDate για να το "πιάνει" από το Admin
   const { quizSlug, quizTitle, category, color, icon, releaseDate, isPublished, questions } = req.body;
   
-  // EDITOR δεν μπορεί να κάνει Publish
-  if (req.adminUser.role !== 'SUPERADMIN' && isPublished) {
-    return res.status(403).json({ error: 'Μόνο ο SUPERADMIN μπορεί να κάνει Publish ένα Quiz.' });
+  // EDITOR δεν μπορεί να κάνει Publish (SUPERADMIN & ADMIN επιτρέπονται)
+  if (!['SUPERADMIN', 'ADMIN'].includes(req.adminUser.role) && isPublished) {
+    return res.status(403).json({ error: 'Δεν έχεις δικαίωμα να κάνεις Publish ένα Quiz.' });
   }
   
   if (!quizSlug) return res.status(400).json({ error: "Το slug είναι υποχρεωτικό." });
@@ -534,8 +699,8 @@ app.post('/api/admin/quiz/save', authenticateAdmin, async (req, res) => {
       prisma.question.deleteMany({ where: { quizSlug: quizSlug } }),
       // 3. Βάζει τις νέες με τον ΣΩΣΤΟ ΔΙΑΧΩΡΙΣΜΟ απαντήσεων
       prisma.question.createMany({
-        data: questions.map(q => {
-          
+          data: questions.map((q, index) => {  
+
           let finalCorrectIds = [];
           let finalCustomTexts = [];
           let finalAlternativeTexts = [];
@@ -581,11 +746,27 @@ app.post('/api/admin/quiz/save', authenticateAdmin, async (req, res) => {
           // answerExtras = [entities..., customs..., alts...]  (ίδια σειρά με A2 uiAnswers)
           const finalAnswerExtras = [...entityExtras, ...customExtras, ...altExtras];
 
+          // 🔍 EXPECTED ANSWER TYPE: ο τύπος λεξικού που περιμένουμε (player/team/stadium/location).
+          // Το χρησιμοποιεί το autocomplete του GAME για να φιλτράρει τα αποτελέσματα.
+          // Το κρατάμε ΜΟΝΟ αν ΟΛΕΣ οι entity-απαντήσεις έχουν τον ΙΔΙΟ τύπο.
+          // Αν είναι ανάμεικτες ή custom -> null (καμία φίλτραρη, δουλεύει όπως πριν).
+          let expectedAnswerType = null;
+          if (q.uiAnswers && Array.isArray(q.uiAnswers)) {
+              const entityTypes = q.uiAnswers
+                  .filter(a => a.text && a.text.trim() && a.role !== 'alternative' && a.type && a.type !== 'custom')
+                  .map(a => a.type);
+              if (entityTypes.length > 0 && entityTypes.every(t => t === entityTypes[0])) {
+                  expectedAnswerType = entityTypes[0];
+              }
+          }
+
           return {
             quizSlug: quizSlug,
+            boardOrder: index,
             boardCategory: q.boardCategory.toUpperCase().trim(),
             points: parseInt(q.points),
             format: q.format,
+            expectedAnswerType: expectedAnswerType,
             questionText: q.questionText,
             imageUrl: q.imageUrl || null,
             revealedImageUrl: q.revealedImageUrl || null,
@@ -756,26 +937,49 @@ app.delete('/api/admin/penalties/delete/:id', authenticateAdmin, async (req, res
 // ==========================================
 
 // 1. ΑΠΟΘΗΚΕΥΣΗ (ADD ή EDIT)
+// 1. ΑΠΟΘΗΚΕΥΣΗ (ADD ή EDIT)
 app.post('/api/admin/dictionary/save', authenticateAdmin, async (req, res) => {
-    const { id, name, type, position, birthDate, aliases } = req.body;
+    const { id, name, type, position, birthDate, aliases, isPopular } = req.body;
     
     try {
+        // 1. Διόρθωση Aliases (Μετατροπή από String σε Array)
+        let aliasesArray = [];
+        if (aliases) {
+            if (Array.isArray(aliases)) {
+                aliasesArray = aliases;
+            } else {
+                aliasesArray = aliases.split(',').map(a => a.trim()).filter(a => a !== '');
+            }
+        }
+
+        // 2. Ημερομηνία: Το Prisma τελικά περιμένει String, όχι Date! Της το δίνουμε όπως έρχεται.
+        const finalBirthDate = birthDate ? String(birthDate).trim() : null;
+
+        // 3. Ετοιμάζουμε το αντικείμενο για τη βάση
+        const dataToSave = { 
+            name, 
+            type, 
+            position: position || null, 
+            birthDate: finalBirthDate, 
+            aliases: aliasesArray,
+            isPopular: !!isPopular
+        };
+
         if (id) {
-            // Αν υπάρχει ID, κάνουμε EDIT (Update)
             const updated = await prisma.footballEntity.update({
                 where: { id: parseInt(id) },
-                data: { name, type, position, birthDate, aliases }
+                data: dataToSave
             });
             res.json({ message: 'Η οντότητα ενημερώθηκε επιτυχώς!', entity: updated });
         } else {
-            // Αν ΔΕΝ υπάρχει ID, κάνουμε ADD (Create)
             const created = await prisma.footballEntity.create({
-                data: { name, type, position, birthDate, aliases }
+                data: dataToSave
             });
             res.json({ message: 'Η νέα οντότητα δημιουργήθηκε!', entity: created });
         }
     } catch (error) {
-        res.status(500).json({ error: "Σφάλμα κατά την αποθήκευση." });
+        console.error("DEBUG ERROR API DICTIONARY:", error);
+        res.status(500).json({ error: "Σφάλμα κατά την αποθήκευση. Δες τα logs." });
     }
 });
 
@@ -803,12 +1007,6 @@ app.get('/admin.html', (req, res) => {
     res.sendFile(path.join(__dirname, '../admin.html'));
 });
 
-// 3. (Προαιρετικό) Αν είναι SPA (Single Page Application) και θέλεις το site να μην "σκάει" με refresh:
-// Αντεγράφησε αυτή τη γραμμή στο τέλος, πριν το app.listen, 
-// ώστε κάθε άγνωστο route να πηγαίνει στο index.html
-app.get('*', (req, res) => {
-    res.sendFile(path.join(__dirname, '../index.html'));
-});
 
 // Εκκίνηση Server
 app.listen(PORT, () => {

@@ -83,6 +83,7 @@
                 <button onclick="switchTab('tab-couch')" id="btn-tab-couch" class="px-4 py-2 rounded-lg font-bold bg-emerald-600 text-white text-sm">COUCH PLAY</button>
                 <button onclick="switchTab('tab-multi')" id="btn-tab-multi" class="px-4 py-2 rounded-lg font-bold bg-slate-800 text-gray-400 hover:text-white text-sm transition">MULTIPLAYER</button>
                 <button onclick="switchTab('tab-db')" id="btn-tab-db" class="px-4 py-2 rounded-lg font-bold bg-slate-800 text-gray-400 hover:text-white text-sm transition">DATABASE</button>
+                <button onclick="switchTab('tab-staff')" id="btn-tab-staff" class="hidden px-4 py-2 rounded-lg font-bold bg-slate-800 text-gray-400 hover:text-white text-sm transition">👥 STAFF</button>
                 <button onclick="logoutAdmin()" class="px-4 py-2 rounded-lg font-bold bg-rose-900/50 text-rose-400 hover:bg-rose-600 hover:text-white text-sm transition border border-rose-500/30">🚪 Έξοδος</button>
             </div>
         </div>
@@ -267,6 +268,51 @@
             </div>
         </section>
 
+        <!-- 👥 STAFF / TEAM MANAGEMENT (μόνο SUPERADMIN) -->
+        <section id="tab-staff" class="hidden space-y-6">
+            <div class="max-w-4xl mx-auto space-y-6">
+                <div class="text-center mb-8">
+                    <h2 class="text-2xl font-black text-white tracking-widest uppercase">Διαχειριση Ομαδας (Staff)</h2>
+                    <p class="text-gray-400 text-sm mt-1">Δημιούργησε λογαριασμούς, άλλαξε ρόλους/στοιχεία και διέγραψε μέλη της ομάδας διαχείρισης.</p>
+                </div>
+
+                <!-- Δημιουργία νέου -->
+                <div class="glass-panel p-6 border border-emerald-500/30">
+                    <h3 class="font-display text-xl text-emerald-400 tracking-wider mb-4">➕ ΝΕΟΣ ΛΟΓΑΡΙΑΣΜΟΣ</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-4 gap-3 items-end">
+                        <div>
+                            <label class="block text-xs text-gray-400 mb-1 font-bold">Username</label>
+                            <input type="text" id="staff-new-username" autocomplete="off" class="w-full input-field-admin" placeholder="π.χ. nikos">
+                        </div>
+                        <div>
+                            <label class="block text-xs text-gray-400 mb-1 font-bold">Password</label>
+                            <input type="password" id="staff-new-password" autocomplete="new-password" class="w-full input-field-admin" placeholder="••••••••">
+                        </div>
+                        <div>
+                            <label class="block text-xs text-gray-400 mb-1 font-bold">Ρόλος</label>
+                            <select id="staff-new-role" class="w-full input-field-admin bg-slate-900 font-bold text-emerald-400">
+                                <option value="EDITOR">EDITOR</option>
+                                <option value="ADMIN">ADMIN</option>
+                                <option value="SUPERADMIN">SUPERADMIN</option>
+                            </select>
+                        </div>
+                        <div>
+                            <button onclick="createStaff()" class="w-full px-4 py-2.5 rounded-lg font-bold bg-emerald-600 hover:bg-emerald-500 text-white text-sm transition">Δημιουργία</button>
+                        </div>
+                    </div>
+                    <p id="staff-create-msg" class="text-xs mt-3 hidden"></p>
+                </div>
+
+                <!-- Λίστα ομάδας -->
+                <div class="glass-panel p-6 border border-white/10">
+                    <h3 class="font-display text-xl text-white tracking-wider mb-4">👥 Η ΟΜΑΔΑ</h3>
+                    <div id="staff-list" class="space-y-3">
+                        <p class="text-gray-500 text-sm animate-pulse">Φόρτωση...</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
     </main>
 
     <div id="q-modal" class="fixed inset-0 bg-black/80 hidden items-center justify-center p-4 z-50">
@@ -428,6 +474,27 @@
             <p class="text-center text-gray-600 text-[10px] mt-4 uppercase tracking-wider">
                 Πρώτη χρήση; Τρέξε: <code class="text-emerald-600">POST /api/admin/setup</code>
             </p>
+        </div>
+    </div>
+
+    <!-- 👥 Staff Edit Modal (username / κωδικός) -->
+    <div id="staff-edit-modal" class="fixed inset-0 bg-black/80 hidden items-center justify-center p-4 z-[60]">
+        <div class="bg-slate-950 border border-emerald-500/40 max-w-sm w-full rounded-2xl p-5 space-y-4 shadow-[0_0_15px_rgba(16,185,129,0.2)]">
+            <div class="flex justify-between items-center border-b border-white/5 pb-2">
+                <h3 id="staff-edit-title" class="font-display text-lg text-emerald-400 tracking-wider">ΕΠΕΞΕΡΓΑΣΙΑ</h3>
+                <button onclick="closeStaffEdit()" class="text-gray-400 hover:text-rose-400 font-bold transition">✕</button>
+            </div>
+            <input type="hidden" id="staff-edit-id">
+            <input type="hidden" id="staff-edit-field">
+            <div>
+                <label id="staff-edit-label" class="block text-xs text-gray-400 mb-1 font-bold">Νέα τιμή</label>
+                <input type="text" id="staff-edit-input" autocomplete="off" class="w-full input-field-admin">
+            </div>
+            <p id="staff-edit-msg" class="text-xs hidden"></p>
+            <div class="flex gap-2 justify-end">
+                <button onclick="closeStaffEdit()" class="px-4 py-2 rounded-lg font-bold bg-slate-800 text-gray-300 hover:text-white text-sm transition">Άκυρο</button>
+                <button onclick="submitStaffEdit()" class="px-4 py-2 rounded-lg font-bold bg-emerald-600 hover:bg-emerald-500 text-white text-sm transition">Αποθήκευση</button>
+            </div>
         </div>
     </div>
 

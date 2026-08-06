@@ -19,7 +19,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 
-    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="tailwind-built.css?v=1">
 
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7405954812447460" crossorigin="anonymous"></script>
 
@@ -38,9 +38,6 @@
         const app = initializeApp(firebaseConfig);
         const analytics = getAnalytics(app);
     </script>
-
-    <script src="global.js"></script>
-    <script src="script-couch.js"></script>
 
     <style>
        :root {
@@ -209,6 +206,24 @@
         ::-webkit-scrollbar { width: 6px; }
         ::-webkit-scrollbar-track { background: var(--navy-900); }
         ::-webkit-scrollbar-thumb { background: rgba(16,185,129,.3); border-radius: 3px; }
+
+        /* ══════════════════════════════════════════════
+            ⚡ MOBILE PERFORMANCE FIX (Safari & Chrome σε κινητά)
+            Το blur() σε στοιχεία ΠΑΝΤΑ ορατά (menu button, mute,
+            scroll-top, cookie notice, ambient blobs) κοστίζει
+            πολύ στη GPU του κινητού. Τα κάνουμε αδιαφανή/κρυφά.
+        ══════════════════════════════════════════════ */
+        @media (max-width: 768px) {
+            #menu-btn, #globalMuteBtn, #scrollToTopBtn, #site-notice {
+                backdrop-filter: none !important;
+                -webkit-backdrop-filter: none !important;
+            }
+            #menu-btn { background: rgba(5,15,34,.94) !important; }
+            #globalMuteBtn { background: rgba(5,15,34,.95) !important; }
+            #scrollToTopBtn { background: rgba(5,15,34,.96) !important; }
+            #site-notice { background: rgba(5,15,34,.98) !important; }
+            .blob { display: none !important; }
+        }
     </style>
 </head>
 

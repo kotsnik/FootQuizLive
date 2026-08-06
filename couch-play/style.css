@@ -1,7 +1,25 @@
+button, a, input, select, .btn-yellow, .btn-points, .btn-blue, .btn-red, .btn-green, [onclick] {
+    touch-action: manipulation !important;
+}
+
+* {
+    -webkit-tap-highlight-color: transparent !important;
+}
+
+
+/* ══════════════════════════════════════════════
+   MOBILE OPTIMIZATIONS (Safari/Chrome Fixes)
+══════════════════════════════════════════════ */
+/* Ακυρώνει το delay των 300ms στα κινητά (Safari & Chrome) */
+button, a, input, select {
+    touch-action: manipulation;
+}
+
 /* ΒΑΣΙΚΑ ΠΛΑΙΣΙΑ (Γυάλινο εφέ) */
 .glass-panel {
     background-color: rgba(30, 41, 59, 0.85);
     backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px); /* Safari support */
     border-radius: 1.5rem;
     box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
 }
@@ -14,6 +32,15 @@
     width: 100%;
     max-width: 42rem;
     padding: 2.5rem;
+}
+
+/* ─── ΜΕΙΩΣΗ ΤΟΥ BLUR ΓΙΑ ΚΙΝΗΤΑ (Βοηθάει απίστευτα το Safari) ─── */
+@media (max-width: 768px) {
+    .glass-panel {
+        background-color: rgba(30, 41, 59, 0.92); /* Πιο σκούρο χρώμα */
+        backdrop-filter: blur(4px); /* Λιγότερο ζόρι στην GPU */
+        -webkit-backdrop-filter: blur(4px);
+    }
 }
 
 /* ΚΟΥΜΠΙΑ ΠΟΝΤΩΝ ΣΤΟ ΤΑΜΠΛΟ */
@@ -101,7 +128,9 @@
     opacity: 0.5; /* ΕΔΩ ΑΛΛΑΖΕΙΣ ΤΗΝ ΕΝΤΑΣΗ (π.χ. 0.4 ή 0.5) */
     pointer-events: none;
     z-index: 0;
-    mix-blend-mode: overlay;
+    /* ⚡ ΑΦΑΙΡΕΘΗΚΕ: mix-blend-mode: overlay;
+       Το blend mode σε fixed στοιχείο που πιάνει όλη την οθόνη ανάγκαζε τον browser
+       σε συνεχές compositing ΟΛΟΥ του viewport -> πολύ βαρύ σε κινητά (Safari & Chrome). */
 }
 
 /* Για μεγάλες οθόνες (Υπολογιστές/Τηλεοράσεις) μεγαλώνει και η μπάλα */
@@ -124,6 +153,7 @@
     margin-top: 8px;
     background-color: rgba(13, 31, 60, 0.95);
     backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
     box-shadow: 0 15px 40px rgba(0, 0, 0, 0.8);
     max-height: 240px;
     overflow-y: auto;
@@ -164,4 +194,17 @@
 table {
     table-layout: auto !important;
     width: 100%;
+}
+
+/* ══════════════════════════════════════════════
+   ⚡ MOBILE PERFORMANCE — απενεργοποίηση βαρέων blur
+   Σε κινητά (Safari & Chrome) το backdrop-filter:blur() σε στοιχεία
+   που είναι ΠΑΝΤΑ ορατά κοστίζει πολύ στη GPU. Τα κάνουμε αδιαφανή.
+══════════════════════════════════════════════ */
+@media (max-width: 768px) {
+    .autocomplete-items {
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+        background-color: rgba(13, 31, 60, 0.98) !important;
+    }
 }

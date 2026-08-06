@@ -6,13 +6,13 @@
     <meta name="google-adsense-account" content="ca-pub-7405954812447460">
     <title>FootQuiz - Couch Play</title>
     <link rel="icon" type="image/png" href="../global-images/logo.png">
-    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="tailwind-built.css?v=1">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=11">   
 
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7405954812447460" crossorigin="anonymous"></script>
 
@@ -87,12 +87,13 @@
         }
         @media (min-width: 768px) { .bg-ball { font-size: 46rem; } }
 
-        /* ══════════════════════════════════════════════
+       /* ══════════════════════════════════════════════
             GLASS PANELS  – override style.css
         ══════════════════════════════════════════════ */
         .glass-panel {
-            background: rgba(5,15,34,.75) !important;
-            backdrop-filter: blur(16px) !important;
+            background: rgba(5,15,34,.95) !important; /* Λίγο πιο αδιαφανές */
+            backdrop-filter: none !important; /* ΣΚΟΤΩΝΟΥΜΕ ΤΟ LAG ΤΟΥ SAFARI */
+            -webkit-backdrop-filter: none !important;
             border-radius: 1.25rem !important;
             border: 1px solid rgba(255,255,255,.07) !important;
             box-shadow: 0 8px 40px rgba(0,0,0,.5) !important;
@@ -128,6 +129,32 @@
         }
         @media (min-width: 768px) {
             .btn-points { width: 4rem !important; height: 4rem !important; font-size: 1.5rem !important; }
+        }
+        /* ══════════════════════════════════════════════
+            ⚡ MOBILE ΤΑΜΠΛΟ — όλα τα κουμπιά σε ΜΙΑ σειρά
+            Γραμμένο σε καθαρό CSS (όχι Tailwind classes) ώστε να
+            ΜΗΝ χρειάζεται rebuild του tailwind-built.css.
+        ══════════════════════════════════════════════ */
+        @media (max-width: 639px) {
+            /* Μικρότερα κουμπιά πόντων */
+            .btn-points {
+                width: 2.75rem !important;
+                height: 2.75rem !important;
+                font-size: 1.05rem !important;
+                border-radius: 0.625rem !important;
+            }
+            /* Στενότερη στήλη κατηγορίας -> περισσότερος χώρος για τα κουμπιά */
+            #quiz-table-body td:first-child  { width: 38% !important; }
+            #quiz-table-body td:last-child   { width: 62% !important; padding-left: 0.25rem !important; }
+            /* Τα κουμπιά ΔΕΝ τυλίγουν πλέον σε δεύτερη σειρά */
+            #quiz-table-body td:last-child > div {
+                flex-wrap: nowrap !important;
+                gap: 0.5rem !important;
+                justify-content: flex-start !important;
+                width: 100% !important;
+            }
+            /* Λίγο μικρότερο εικονίδιο/κείμενο κατηγορίας για να χωράει άνετα */
+            #quiz-table-body td:first-child > div { gap: 0.5rem !important; }
         }
         .btn-points:hover {
             background: var(--gold) !important;
@@ -371,11 +398,12 @@
             border-radius: 0.875rem !important;
         }
 
-        /* ── penalty board ── */
+       /* ── penalty board ── */
         #penalty-board {
-            background: linear-gradient(145deg, rgba(190,18,60,.25), rgba(100,5,30,.4)) !important;
+            background: linear-gradient(145deg, rgba(190,18,60,.9), rgba(100,5,30,.95)) !important;
             border: 2px solid rgba(251,113,133,.4) !important;
-            backdrop-filter: blur(16px) !important;
+            backdrop-filter: none !important;
+            -webkit-backdrop-filter: none !important;
         }
 
         /* ══════════════════════════════════════════════
@@ -475,6 +503,40 @@
         }
         .page-section {
             background-color: transparent !important;
+        }
+
+        /* ══════════════════════════════════════════════
+            ⚡ MOBILE PERFORMANCE FIX (Safari & Chrome σε κινητά)
+            Το blur() σε στοιχεία που είναι ΠΑΝΤΑ ορατά (nav, mute,
+            scroll-top, cookie notice, ambient blobs) κοστίζει πολύ
+            στη GPU του κινητού. Σε κινητά τα κάνουμε αδιαφανή.
+            ΜΠΑΙΝΕΙ ΤΕΛΕΥΤΑΙΟ για να νικά τους παραπάνω κανόνες.
+        ══════════════════════════════════════════════ */
+        @media (max-width: 768px) {
+            .nav-back, .nav-rules {
+                backdrop-filter: none !important;
+                -webkit-backdrop-filter: none !important;
+            }
+            .nav-back { background: rgba(5,15,34,.94) !important; }
+            .nav-rules { background: rgba(30,20,5,.94) !important; }
+
+            #globalMuteBtn {
+                backdrop-filter: none !important;
+                -webkit-backdrop-filter: none !important;
+                background: rgba(5,15,34,.95) !important;
+            }
+            #scrollToTopBtn {
+                backdrop-filter: none !important;
+                -webkit-backdrop-filter: none !important;
+                background: rgba(5,15,34,.96) !important;
+            }
+            #site-notice {
+                backdrop-filter: none !important;
+                -webkit-backdrop-filter: none !important;
+            }
+            /* Τα δύο μεγάλα ambient blobs (blur 120px) είναι από τα πιο ακριβά
+               εφέ για τη GPU. Σε κινητά δεν φαίνονται ουσιαστικά — τα σβήνουμε. */
+            .blob { display: none !important; }
         }
     </style>
 </head>
@@ -760,7 +822,7 @@
     </main>
     </div>
 
-    <div id="question-modal" class="fixed inset-0 backdrop-blur-md z-50 flex-col items-center p-3 sm:p-4 hidden overflow-y-auto" style="background:rgba(3,11,26,.88);">
+    <div id="question-modal" class="fixed inset-0 z-50 flex-col items-center p-3 sm:p-4 hidden overflow-y-auto" style="background:rgba(3,11,26,.97);">
         <div class="glass-panel-modal flex flex-col items-center text-center relative w-full my-auto shrink-0">
 
             <button id="modal-cancel-btn" onclick="cancelQuestion()" class="absolute top-3 left-3 sm:top-4 sm:left-4 nav-back text-xs">
@@ -931,8 +993,7 @@
                     <p class="text-emerald-400 font-bold uppercase text-xs tracking-widest mb-2">Η ΣΩΣΤΗ ΑΠΑΝΤΗΣΗ ΗΤΑΝ:</p>
                     <p id="auto-correct-answer" class="text-2xl sm:text-3xl font-black text-white"></p>
                 </div>
-                <button onclick="endTurn()" class="w-full font-black text-lg sm:text-2xl py-4 sm:py-5 rounded-xl transition-all" style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);color:#fff;">ΣΥΝΕΧΕΙΑ →</button>
-            </div>
+            <button onclick="endTurn()" class="w-full font-black text-lg sm:text-2xl py-4 sm:py-5 rounded-xl transition-all" style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);color:#fff;">ΣΥΝΕΧΕΙΑ →</button>            </div>
 
         </div>
     </div>
@@ -1117,6 +1178,6 @@
     </script>
 
     <script src="../sound.js"></script>
-    <script src="script-couch.js"></script>
+    <script src="script-couch.js?v=11"></script>
 </body>
 </html>
