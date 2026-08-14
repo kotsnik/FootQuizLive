@@ -506,6 +506,18 @@
         }
 
         /* ══════════════════════════════════════════════
+            🐞 FIX: το κουμπί ΑΚΥΡΟ (#modal-cancel-btn) δεν έκρυβε
+            πραγματικά κατά την αποκάλυψη αποτελέσματος. Το .nav-back
+            ορίζει display:inline-flex (χωρίς !important) ΜΕΤΑ το
+            tailwind-built.css στο <head> -> με ίδια ειδικότητα, νικούσε
+            το Tailwind .hidden{display:none}. Στοχευμένο fix μόνο σε
+            αυτό το κουμπί, δεν επηρεάζει άλλα .nav-back στοιχεία.
+        ══════════════════════════════════════════════ */
+        #modal-cancel-btn.hidden {
+            display: none !important;
+        }
+
+        /* ══════════════════════════════════════════════
             ⚡ MOBILE PERFORMANCE FIX (Safari & Chrome σε κινητά)
             Το blur() σε στοιχεία που είναι ΠΑΝΤΑ ορατά (nav, mute,
             scroll-top, cookie notice, ambient blobs) κοστίζει πολύ
@@ -609,7 +621,7 @@
 
 </div>
 
-            <div class="anim-3 w-full max-w-lg relative z-20">
+           <div class="anim-3 w-full max-w-lg relative z-20">
                 <div class="flex items-center gap-3 rounded-xl px-5 py-3.5" style="background:rgba(16,185,129,.05);border:1px solid rgba(16,185,129,.12);">
                     <span class="text-lg flex-shrink-0">🔄</span>
                     <p class="text-gray-400 text-sm leading-snug">
@@ -619,6 +631,14 @@
                 </div>
             </div>
 
+            <!-- 🔥 ΝΕΟ TEXT: Προσθήκη χωρίς να επηρεάζει κανένα άλλο στοιχείο -->
+            <div class="anim-3 mt-3 px-4 text-center max-w-lg relative z-20">
+                <p class="text-gray-400 text-[11px] sm:text-xs leading-relaxed">
+                    * Οι ερωτήσεις/απαντήσεις διαμορφώνονται με βάση την <strong class="text-white font-semibold">ημερομηνία κυκλοφορίας</strong> του κάθε quiz (αναγράφεται κάτω από τον τίτλο του).
+                </p>
+            </div>
+
+            <!-- ΑΚΡΙΒΩΣ Ο ΔΙΚΟΣ ΣΟΥ ΚΩΔΙΚΑΣ ΑΠΟ ΕΔΩ ΚΑΙ ΚΑΤΩ -->
             <div class="anim-4 mt-5 flex justify-center w-full relative z-20">
                 <a href="https://discord.gg/jRrHZ4a7sP" target="_blank"
                    class="flex items-center gap-2.5 px-6 py-3 rounded-xl font-bold text-sm transition-all"
@@ -918,9 +938,7 @@
             </div>
 
             <div id="type-who-am-i" class="w-full hidden flex-col items-center gap-4 mb-4">
-                <div class="w-full text-left mb-1 rounded-xl p-4 sm:p-6" style="background:rgba(13,31,60,.8);border:1px solid rgba(16,185,129,.2);">
-                    <ul id="who-am-i-clues" class="list-disc list-outside ml-5 text-base sm:text-xl font-bold space-y-3"></ul>
-                </div>
+                <ul id="who-am-i-clues" class="list-disc list-outside ml-5 text-base sm:text-xl font-bold space-y-3 w-full text-left"></ul>
                 <input type="text" id="whoami-input" class="input-field w-full text-center" autocomplete="off" placeholder="Απάντηση...">
                 <button onclick="checkWhoAmIAnswer()" class="btn-yellow w-full py-3.5 sm:py-4 text-lg sm:text-2xl rounded-xl">ΥΠΟΒΟΛΗ</button>
             </div>
@@ -1028,20 +1046,50 @@
     </div>
 
     <div id="top5-warning-modal" class="hidden fixed inset-0 flex items-center justify-center z-50 p-4" style="background:rgba(3,11,26,.9);backdrop-filter:blur(6px);">
-        <div class="modal-panel text-center" style="border-color:rgba(245,158,11,.3);">
-            <div class="text-4xl sm:text-5xl mb-4">⚠️</div>
-            <h3 class="font-display text-2xl sm:text-3xl text-white mb-2 tracking-wide">ΠΡΟΣΟΧΗ</h3>
-            <p class="text-gray-300 mb-6 text-sm sm:text-base leading-relaxed">Παρακαλώ να γράφετε τα ονόματα <strong class="text-white">ΜΟΝΟ στα αγγλικά</strong> και προσέξτε την ορθογραφία τους!</p>
-            <button onclick="closeTop5Warning()" class="btn-yellow w-full py-3 text-sm sm:text-base uppercase tracking-widest rounded-xl">Κατάλαβα!</button>
+    <div class="modal-panel text-center max-w-md w-full" style="border-color:rgba(245,158,11,.3);">
+        <div class="text-4xl sm:text-5xl mb-3">🔝</div>
+        <h3 class="font-display text-2xl sm:text-3xl text-white mb-4 tracking-wide">ΚΑΝΟΝΕΣ TOP 5</h3>
+        
+        <div class="space-y-3 mb-5 text-left">
+            <div class="flex items-center gap-3 p-3 rounded-xl bg-white/5 border border-white/10">
+                <span class="text-2xl shrink-0">😤</span>
+                <div>
+                    <div class="font-bold text-emerald-400 text-sm sm:text-base">4 από 5 σωστά → 1 Πόντος</div>
+                    <div class="text-xs text-gray-400">Παρηγοριά για καλή προσπάθεια</div>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-3 p-3 rounded-xl bg-white/5 border border-white/10">
+                <span class="text-2xl shrink-0">🎯</span>
+                <div>
+                    <div class="font-bold text-amber-400 text-sm sm:text-base">5 από 5 σωστά → 3 Πόντοι</div>
+                    <div class="text-xs text-gray-400">Άψογος. Πλήρης ανταμοιβή!</div>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-3 p-3 rounded-xl bg-rose-500/10 border border-rose-500/20">
+                <span class="text-2xl shrink-0">❤️‍🩹</span>
+                <div>
+                    <div class="font-bold text-rose-400 text-sm sm:text-base">Έχεις δικαίωμα 1 λάθους!</div>
+                    <div class="text-xs text-gray-400">Στο 2ο λάθος ο γύρος τελειώνει</div>
+                </div>
+            </div>
         </div>
+
+        <p class="text-gray-400 mb-6 text-xs sm:text-sm leading-relaxed">
+            * Παρακαλώ να γράφετε τις απαντήσεις <strong class="text-white">στα αγγλικά</strong>
+        </p>
+
+        <button onclick="closeTop5Warning()" class="btn-yellow w-full py-3 text-sm sm:text-base uppercase tracking-widest rounded-xl font-bold">Κατάλαβα!</button>
     </div>
+</div>
 
     <div id="threepeat-warning-modal" class="hidden fixed inset-0 z-[100] flex items-center justify-center p-4" style="background:rgba(3,11,26,.9);backdrop-filter:blur(6px);">
         <div class="modal-panel text-center" style="border-color:rgba(245,158,11,.3);">
             <div class="text-4xl sm:text-5xl mb-3">⚠️</div>
             <h3 class="font-display text-2xl sm:text-3xl tracking-wide mb-3" style="color:var(--gold);">ΠΡΟΣΟΧΗ!</h3>
             <p class="text-gray-300 text-sm leading-relaxed mb-3">Στο 3-Peat πρέπει να βρεις και τις 3 απαντήσεις.<br><br><span class="text-rose-400 font-black text-base sm:text-lg">ΔΕΝ ΕΧΕΙΣ ΠΕΡΙΘΩΡΙΟ ΛΑΘΟΥΣ!</span><br>Αν γράψεις έστω και μία λάθος απάντηση, χάνεις τη σειρά σου.</p>
-            <p class="p-3 rounded-xl text-blue-100 text-xs sm:text-sm font-bold mb-5" style="background:rgba(59,130,246,.08);border:1px solid rgba(59,130,246,.2);">Γράψτε τις απαντήσεις στα <span class="text-white font-black uppercase tracking-wider">Αγγλικά</span> και προσέξτε την ορθογραφία!</p>
+            <p class="p-3 rounded-xl text-blue-100 text-xs sm:text-sm font-bold mb-5" style="background:rgba(59,130,246,.08);border:1px solid rgba(59,130,246,.2);">Γράψτε τις απαντήσεις στα <span class="text-white font-black uppercase tracking-wider">Αγγλικά</span></p>
             <button onclick="closeThreePeatWarning()" class="btn-yellow w-full py-3 uppercase tracking-widest rounded-xl text-sm sm:text-base">ΤΟ ΚΑΤΑΛΑΒΑ</button>
         </div>
     </div>
@@ -1179,5 +1227,6 @@
 
     <script src="../sound.js"></script>
     <script src="script-couch.js?v=11"></script>
+    <script src="../announcements.js"></script>
 </body>
 </html>

@@ -40,6 +40,7 @@ model Question {
   format             String   // 'input', 'multiple_choice', 'top5', '50_50', 'higher_lower', '3peat'
   tag                String?  // 'Premier League', 'Champions League', 'Retro' (προαιρετικό)
   expectedAnswerType String?  // 'player', 'team', 'stadium', 'manager', 'year', 'country' (για τα inputs)
+  judgeMode          Boolean  @default(false) // Μόνο για format='club_combo': αν true, ο παίκτης γράφει + κρίνει ΜΟΝΟΣ (Ναι/Όχι) αντί για αυτόματο έλεγχο
   
   // ΑΠΑΝΤΗΣΕΙΣ (Καλύπτει IDs Λεξικού, Top 5 λίστες και Pools για 3-peat streak)
   correctAnswers     Int[]    // Για IDs από το FootballEntity (π.χ. [14] ή [1,2,3,4,5] ή λίστα με 10 έγκυρα IDs για το 3-peat)
@@ -76,4 +77,42 @@ model AdminUser {
   password  String
   role      String   @default("EDITOR") // 'SUPERADMIN' | 'ADMIN' | 'EDITOR'
   createdAt DateTime @default(now())
+}
+
+// 📢 ΑΝΑΚΟΙΝΩΣΕΙΣ (Popup) — διαχειρίζεται ΜΟΝΟ ο SUPERADMIN από το admin panel
+model Announcement {
+  id                 String    @id @default(uuid())
+
+  // ΠΕΡΙΕΧΟΜΕΝΟ
+  title              String?                          // Προαιρετικός τίτλος (bold heading)
+  message            String                            // Κύριο κείμενο (υποστηρίζει HTML/χρώματα, όπως τα questionText)
+  icon               String?                           // Emoji επιλογής (π.χ. 🎉) — αν κενό, μπαίνει default ανά type
+  imageUrl           String?                           // Προαιρετική εικόνα/banner πάνω από το κείμενο
+  ctaText            String?                           // Κείμενο κουμπιού CTA (προαιρετικό)
+  ctaLink            String?                           // Link του κουμπιού CTA (προαιρετικό)
+
+  // ΣΤΥΛ
+  type               String    @default("info")        // 'info' | 'warning' | 'celebration' | 'urgent'
+  displayFormat      String    @default("modal")        // 'modal' | 'banner'
+  position           String    @default("center")       // 'center' | 'top-left' | 'top-right' | 'bottom-left' | 'bottom-right' (μόνο για modal)
+
+  // ΧΡΟΝΙΣΜΟΣ
+  delaySeconds       Int       @default(0)              // Καθυστέρηση εμφάνισης μετά το load (σε δευτ.)
+  startDate          DateTime?                          // Προγραμματισμένη έναρξη (προαιρετικό)
+  endDate            DateTime?                          // Αυτόματη λήξη (προαιρετικό)
+  autoDismissSeconds Int?                                // Αυτόματο κλείσιμο μετά από Χ δευτ. (προαιρετικό)
+
+  // ΣΥΜΠΕΡΙΦΟΡΑ
+  priority           Int       @default(0)              // Σειρά εμφάνισης όταν πολλές ενεργές (μεγαλύτερο = πρώτο)
+  dismissMode        String    @default("once")          // 'once' (localStorage) | 'every' (κάθε visit) | 'interval' (κάθε Χ επισκέψεις)
+  visitInterval            Int?                           // Χ επισκέψεις ανάμεσα σε εμφανίσεις (dismissMode='interval', ΠΡΙΝ το click στο CTA)
+  visitIntervalAfterClick  Int?                           // Χ επισκέψεις ανάμεσα σε εμφανίσεις ΑΦΟΥ ο επισκέπτης έχει πατήσει το CTA (π.χ. πολύ πιο σπάνια)
+  forceShow          Boolean   @default(false)           // "Επείγον" override — αγνοεί το localStorage dismiss
+  ackButtonText      String?                              // Κείμενο κουμπιού "Κατάλαβα" (μόνο center modal). Κενό = ΔΕΝ εμφανίζεται καθόλου (μένει μόνο το Χ)
+
+  // ΚΑΤΑΣΤΑΣΗ / ΣΤΟΧΕΥΣΗ
+  isActive           Boolean   @default(true)            // On/Off
+  targetPage         String    @default("all")           // 'all' | 'home' | 'couch-play'
+
+  createdAt          DateTime  @default(now())
 }

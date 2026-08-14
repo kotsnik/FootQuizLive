@@ -77,6 +77,10 @@ function applyRoleRestrictions() {
     const staffBtn = document.getElementById('btn-tab-staff');
     if (staffBtn) staffBtn.classList.toggle('hidden', role !== 'SUPERADMIN');
 
+    // Announcements: ορατό ΜΟΝΟ σε SUPERADMIN
+    const annBtn = document.getElementById('btn-tab-announcements');
+    if (annBtn) annBtn.classList.toggle('hidden', role !== 'SUPERADMIN');
+
     // Publish/Delete: επιτρέπονται σε SUPERADMIN & ADMIN — κρύβονται ΜΟΝΟ στον EDITOR
     if (role !== 'SUPERADMIN' && role !== 'ADMIN') {
         // Κρύψε publish toggle
@@ -169,6 +173,9 @@ function switchTab(tabId) {
     }
     if (tabId === 'tab-staff') {
         loadStaffList();
+    }
+    if (tabId === 'tab-announcements') {
+        loadAnnouncementsList();
     }
 }
 
@@ -340,6 +347,10 @@ function openQModal(cat, editIndex = -1) {
         document.getElementById('modal-text').value = "";
         document.getElementById('modal-image-url').value = "";
         document.getElementById('modal-ans-image-url').value = "";
+        const cluesElNew = document.getElementById('modal-clues');
+        if (cluesElNew) cluesElNew.value = "";
+        const judgeElNew = document.getElementById('modal-judgemode');
+        if (judgeElNew) judgeElNew.checked = false;
         
         renderModalAnswerFields(); 
     } else {
@@ -377,11 +388,37 @@ function renderModalAnswerFields(existingData = null) {
     container.innerHTML = "";
     if (extraBtn) extraBtn.classList.add('hidden');
 
-    const needsDictionary = ['standard', 'club_combo', 'who_am_i', 'top5', 'three_peat'].includes(format);
+    // 🔎 CLUES (μόνο για Who Am I) — εμφάνιση/απόκρυψη + γέμισμα από τα αποθηκευμένα hints
+    const cluesWrapper = document.getElementById('modal-clues-wrapper');
+    const cluesInput = document.getElementById('modal-clues');
+    if (cluesWrapper && cluesInput) {
+        if (format === 'who_am_i') {
+            cluesWrapper.classList.remove('hidden');
+            if (existingData && Array.isArray(existingData.hints)) {
+                cluesInput.value = existingData.hints.join('\n');
+            }
+        } else {
+            cluesWrapper.classList.add('hidden');
+        }
+    }
+
+    // 🧑‍⚖️ JUDGE MODE (μόνο για Club Combo) — εμφάνιση/απόκρυψη + γέμισμα από την αποθηκευμένη τιμή
+    const judgeWrapper = document.getElementById('modal-judgemode-wrapper');
+    const judgeCheckbox = document.getElementById('modal-judgemode');
+    if (judgeWrapper && judgeCheckbox) {
+        if (format === 'club_combo') {
+            judgeWrapper.classList.remove('hidden');
+            judgeCheckbox.checked = existingData ? !!existingData.judgeMode : false;
+        } else {
+            judgeWrapper.classList.add('hidden');
+        }
+    }
+
+    const needsDictionary = ['standard', 'club_combo', 'judge', 'who_am_i', 'top5', 'three_peat'].includes(format);
     const needsMultipleChoice = ['multiple_choice', '50_50'].includes(format);
 
     if (needsDictionary) {
-        const supportsAlternatives = ['standard', 'club_combo', 'who_am_i'].includes(format);
+        const supportsAlternatives = ['standard', 'club_combo', 'judge', 'who_am_i'].includes(format);
         const supportsSecondRequired = format === 'standard';
 
         const existingRequired = (existingData?.uiAnswers || []).filter(a => a.role !== 'alternative');
@@ -611,7 +648,17 @@ function saveQuestionToBoard() {
     let optionExtras = [];
     let correctIndex = 0;
 
-    const needsDictionary = ['standard', 'club_combo', 'who_am_i', 'top5', 'three_peat'].includes(format);
+    // 🔎 CLUES (μόνο για Who Am I): ένα ανά γραμμή -> array
+    let hints = [];
+    if (format === 'who_am_i') {
+        const cluesRaw = document.getElementById('modal-clues')?.value || '';
+        hints = cluesRaw.split('\n').map(s => s.trim()).filter(s => s.length > 0);
+    }
+
+    // 🧑‍⚖️ JUDGE MODE (μόνο για Club Combo)
+    const judgeMode = (format === 'club_combo') ? !!document.getElementById('modal-judgemode')?.checked : false;
+
+    const needsDictionary = ['standard', 'club_combo', 'judge', 'who_am_i', 'top5', 'three_peat'].includes(format);
     const needsMultipleChoice = ['multiple_choice', '50_50'].includes(format);
 
     if (needsDictionary) {
@@ -668,7 +715,9 @@ function saveQuestionToBoard() {
         uiAnswers: uiAnswers,
         options: options,
         optionExtras: optionExtras,
-        correctIndex: correctIndex
+        correctIndex: correctIndex,
+        hints: hints,
+        judgeMode: judgeMode
     };
 
     if (editIndex === -1) {
@@ -1390,4 +1439,265 @@ async function deleteStaff(id, username) {
     } catch (e) {
         alert('Σφάλμα σύνδεσης.');
     }
+}
+// ==========================================
+// 📢 ANNOUNCEMENTS / POPUP-BANNER (μόνο SUPERADMIN)
+// Διαχείριση των ανακοινώσεων του site
+// ==========================================
+const TARGET_PAGE_LABELS = { all: '🌐 Παντού', home: '🏠 Αρχική', 'couch-play': '🛋️ Couch Play' };
+const DISMISS_MODE_LABELS = { once: '👁️ Μία φορά', every: '🔁 Κάθε φορά', interval: '🔢 Κάθε Χ επισκέψεις' };
+const ANN_TYPE_META = {
+    info:        { icon: '🔵', label: 'Info',        accent: '#3b82f6' },
+    warning:     { icon: '🟡', label: 'Προσοχή',      accent: '#f59e0b' },
+    celebration: { icon: '🟢', label: 'Πανηγυρικό',   accent: '#10b981' },
+    urgent:      { icon: '🔴', label: 'Επείγον',      accent: '#e11d48' }
+};
+const ANN_FORMAT_LABELS = { modal: '🪟 Modal', banner: '📏 Banner' };
+const ANN_POSITION_LABELS = { center: 'Κέντρο', 'top-left': 'Πάνω-Αρ.', 'top-right': 'Πάνω-Δεξ.', 'bottom-left': 'Κάτω-Αρ.', 'bottom-right': 'Κάτω-Δεξ.' };
+
+let currentAnnouncementsList = []; // κρατάμε το τελευταίο fetch για edit/duplicate/preview χωρίς re-fetch
+
+function isoToLocalInputValue(iso) {
+    if (!iso) return '';
+    const d = new Date(iso);
+    if (isNaN(d.getTime())) return '';
+    const pad = n => String(n).padStart(2, '0');
+    return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+}
+
+function toggleAnnPositionField() {
+    const format = document.getElementById('ann-format').value;
+    const wrapper = document.getElementById('ann-position-wrapper');
+    if (!wrapper) return;
+    wrapper.classList.toggle('hidden', format === 'banner');
+}
+
+function toggleAnnIntervalFields() {
+    const mode = document.getElementById('ann-dismiss').value;
+    const wrapper = document.getElementById('ann-interval-wrapper');
+    if (!wrapper) return;
+    wrapper.classList.toggle('hidden', mode !== 'interval');
+}
+
+async function loadAnnouncementsList() {
+    const container = document.getElementById('announcements-list');
+    if (!container) return;
+    container.innerHTML = "<p class='text-gray-500 text-sm animate-pulse'>Φόρτωση...</p>";
+    try {
+        const res = await authFetch(`${API}/api/admin/announcements`);
+        if (!res.ok) {
+            const d = await res.json().catch(() => ({}));
+            container.innerHTML = `<p class='text-rose-400 text-sm'>${d.error || 'Σφάλμα φόρτωσης.'}</p>`;
+            return;
+        }
+        const list = await res.json();
+        currentAnnouncementsList = list;
+        renderAnnouncementsList(list);
+    } catch (e) {
+        container.innerHTML = "<p class='text-rose-400 text-sm'>Σφάλμα σύνδεσης.</p>";
+    }
+}
+
+function renderAnnouncementsList(list) {
+    const container = document.getElementById('announcements-list');
+    if (!container) return;
+
+    if (!list || list.length === 0) {
+        container.innerHTML = "<p class='text-gray-500 text-sm'>Δεν υπάρχουν ανακοινώσεις.</p>";
+        return;
+    }
+
+    container.innerHTML = list.map(a => {
+        const meta = ANN_TYPE_META[a.type] || ANN_TYPE_META.info;
+        const statusBadge = a.isActive
+            ? `<span class="text-[10px] font-black uppercase tracking-widest px-2 py-0.5 rounded-full" style="background:rgba(16,185,129,.15);color:#10b981;border:1px solid rgba(16,185,129,.3);">✅ ΕΝΕΡΓΗ</span>`
+            : `<span class="text-[10px] font-black uppercase tracking-widest px-2 py-0.5 rounded-full" style="background:rgba(100,116,139,.15);color:#94a3b8;border:1px solid rgba(100,116,139,.3);">⚫ ΑΝΕΝΕΡΓΗ</span>`;
+        const typeBadge = `<span class="text-[10px] font-bold uppercase tracking-widest px-2 py-0.5 rounded-full bg-slate-800 text-gray-300 border border-white/10">${meta.icon} ${meta.label}</span>`;
+        const formatBadge = `<span class="text-[10px] font-bold uppercase tracking-widest px-2 py-0.5 rounded-full bg-slate-800 text-gray-400 border border-white/10">${ANN_FORMAT_LABELS[a.displayFormat] || a.displayFormat}</span>`;
+        const targetBadge = `<span class="text-[10px] font-bold uppercase tracking-widest px-2 py-0.5 rounded-full bg-slate-800 text-gray-400 border border-white/10">${TARGET_PAGE_LABELS[a.targetPage] || a.targetPage}</span>`;
+        const dismissBadge = `<span class="text-[10px] font-bold uppercase tracking-widest px-2 py-0.5 rounded-full bg-slate-800 text-gray-400 border border-white/10">${DISMISS_MODE_LABELS[a.dismissMode] || a.dismissMode}</span>`;
+        const urgentBadge = a.forceShow ? `<span class="text-[10px] font-black uppercase tracking-widest px-2 py-0.5 rounded-full" style="background:rgba(225,29,72,.15);color:#fb7185;border:1px solid rgba(225,29,72,.3);">🚨 FORCE</span>` : '';
+        const priorityBadge = a.priority ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-800 text-amber-400 border border-white/10">⭐ P${a.priority}</span>` : '';
+
+        return `
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-slate-900/60 border border-white/10 rounded-xl p-4">
+                <div class="flex-1 min-w-0">
+                    <div class="flex items-center gap-2 flex-wrap mb-1.5">
+                        ${statusBadge}${typeBadge}${formatBadge}${targetBadge}${dismissBadge}${urgentBadge}${priorityBadge}
+                    </div>
+                    ${a.title ? `<p class="text-white font-bold text-sm truncate">${a.title}</p>` : ''}
+                    <p class="text-gray-400 text-xs truncate">${a.message}</p>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                    <button onclick="duplicateAnnouncement('${a.id}')" class="px-3 py-1.5 rounded-lg font-bold bg-slate-800 text-gray-300 hover:text-white text-xs transition" title="Αντιγραφή">📋</button>
+                    <button onclick="editAnnouncement('${a.id}')" class="px-3 py-1.5 rounded-lg font-bold bg-slate-800 text-gray-300 hover:text-white text-xs transition">✏️ Edit</button>
+                    <button onclick="deleteAnnouncement('${a.id}')" class="px-3 py-1.5 rounded-lg font-bold bg-rose-900/50 text-rose-400 hover:bg-rose-600 hover:text-white text-xs transition border border-rose-500/30">🗑️</button>
+                </div>
+            </div>
+        `;
+    }).join('');
+}
+
+function findAnnouncementById(id) {
+    return currentAnnouncementsList.find(a => a.id === id) || null;
+}
+
+function fillAnnouncementForm(a) {
+    document.getElementById('ann-title').value = a.title || '';
+    document.getElementById('ann-icon').value = a.icon || '';
+    document.getElementById('ann-message').value = a.message || '';
+    document.getElementById('ann-image-url').value = a.imageUrl || '';
+    document.getElementById('ann-cta-text').value = a.ctaText || '';
+    document.getElementById('ann-cta-link').value = a.ctaLink || '';
+    document.getElementById('ann-type').value = a.type || 'info';
+    document.getElementById('ann-format').value = a.displayFormat || 'modal';
+    document.getElementById('ann-position').value = a.position || 'center';
+    document.getElementById('ann-delay').value = (a.delaySeconds ?? 0);
+    document.getElementById('ann-auto-dismiss').value = a.autoDismissSeconds || '';
+    document.getElementById('ann-priority').value = (a.priority ?? 0);
+    document.getElementById('ann-start-date').value = isoToLocalInputValue(a.startDate);
+    document.getElementById('ann-end-date').value = isoToLocalInputValue(a.endDate);
+    document.getElementById('ann-target').value = a.targetPage || 'all';
+    document.getElementById('ann-dismiss').value = a.dismissMode || 'once';
+    document.getElementById('ann-visit-interval').value = a.visitInterval || '';
+    document.getElementById('ann-visit-interval-after-click').value = a.visitIntervalAfterClick || '';
+    document.getElementById('ann-active').checked = a.isActive !== false;
+    document.getElementById('ann-force-show').checked = !!a.forceShow;
+    document.getElementById('ann-ack-text').value = a.ackButtonText || '';
+    toggleAnnPositionField();
+    toggleAnnIntervalFields();
+}
+
+function editAnnouncement(id) {
+    const a = findAnnouncementById(id);
+    if (!a) return;
+    document.getElementById('ann-id').value = a.id;
+    fillAnnouncementForm(a);
+    document.getElementById('ann-form-title').innerText = '✏️ ΕΠΕΞΕΡΓΑΣΙΑ ΑΝΑΚΟΙΝΩΣΗΣ';
+    document.getElementById('ann-form-title').classList.replace('text-emerald-400', 'text-amber-400');
+    document.getElementById('ann-message').scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+function duplicateAnnouncement(id) {
+    const a = findAnnouncementById(id);
+    if (!a) return;
+    document.getElementById('ann-id').value = ''; // κενό id -> θα δημιουργηθεί ΝΕΑ εγγραφή
+    fillAnnouncementForm(a);
+    document.getElementById('ann-form-title').innerText = '📋 ΑΝΤΙΓΡΑΦΟ ΑΝΑΚΟΙΝΩΣΗΣ';
+    document.getElementById('ann-form-title').classList.replace('text-emerald-400', 'text-amber-400');
+    document.getElementById('ann-message').scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+function clearAnnouncementForm() {
+    document.getElementById('ann-id').value = '';
+    fillAnnouncementForm({});
+    document.getElementById('ann-form-title').innerText = '➕ ΝΕΑ ΑΝΑΚΟΙΝΩΣΗ';
+    document.getElementById('ann-form-title').classList.replace('text-amber-400', 'text-emerald-400');
+}
+
+function getAnnouncementFormData() {
+    return {
+        id: document.getElementById('ann-id').value || null,
+        title: document.getElementById('ann-title').value.trim(),
+        message: document.getElementById('ann-message').value.trim(),
+        icon: document.getElementById('ann-icon').value.trim(),
+        imageUrl: document.getElementById('ann-image-url').value.trim(),
+        ctaText: document.getElementById('ann-cta-text').value.trim(),
+        ctaLink: document.getElementById('ann-cta-link').value.trim(),
+        type: document.getElementById('ann-type').value,
+        displayFormat: document.getElementById('ann-format').value,
+        position: document.getElementById('ann-position').value,
+        delaySeconds: document.getElementById('ann-delay').value,
+        autoDismissSeconds: document.getElementById('ann-auto-dismiss').value || null,
+        priority: document.getElementById('ann-priority').value,
+        startDate: document.getElementById('ann-start-date').value ? new Date(document.getElementById('ann-start-date').value).toISOString() : null,
+        endDate: document.getElementById('ann-end-date').value ? new Date(document.getElementById('ann-end-date').value).toISOString() : null,
+        dismissMode: document.getElementById('ann-dismiss').value,
+        visitInterval: document.getElementById('ann-visit-interval').value || null,
+        visitIntervalAfterClick: document.getElementById('ann-visit-interval-after-click').value || null,
+        forceShow: document.getElementById('ann-force-show').checked,
+        ackButtonText: document.getElementById('ann-ack-text').value.trim(),
+        isActive: document.getElementById('ann-active').checked,
+        targetPage: document.getElementById('ann-target').value
+    };
+}
+
+async function saveAnnouncement() {
+    const payload = getAnnouncementFormData();
+    if (!payload.message) return alert('Γράψε το κείμενο της ανακοίνωσης!');
+
+    try {
+        const res = await authFetch(`${API}/api/admin/announcements/save`, {
+            method: 'POST',
+            body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (!res.ok) { alert(data.error || 'Σφάλμα αποθήκευσης.'); return; }
+        clearAnnouncementForm();
+        loadAnnouncementsList();
+    } catch (e) {
+        alert('Σφάλμα σύνδεσης.');
+    }
+}
+
+async function deleteAnnouncement(id) {
+    if (!confirm('⚠️ Σίγουρα θέλεις να διαγράψεις οριστικά αυτή την ανακοίνωση;')) return;
+    try {
+        const res = await authFetch(`${API}/api/admin/announcements/delete/${id}`, { method: 'DELETE' });
+        const data = await res.json();
+        if (!res.ok) { alert(data.error || 'Σφάλμα διαγραφής.'); return; }
+        loadAnnouncementsList();
+    } catch (e) {
+        alert('Σφάλμα σύνδεσης.');
+    }
+}
+
+// ── PREVIEW (χρησιμοποιεί ΤΙΣ ΤΡΕΧΟΥΣΕΣ τιμές της φόρμας, χωρίς να τις αποθηκεύει) ──
+function previewAnnouncement() {
+    const d = getAnnouncementFormData();
+    if (!d.message) { alert('Γράψε πρώτα κείμενο για να δεις preview!'); return; }
+    const meta = ANN_TYPE_META[d.type] || ANN_TYPE_META.info;
+    const icon = d.icon || meta.icon;
+
+    const ctaHtml = (d.ctaText && d.ctaLink)
+        ? `<a href="${d.ctaLink}" target="_blank" style="display:block;margin-top:.75rem;padding:.65rem 1rem;background:${meta.accent};color:#fff;font-weight:800;font-size:.8rem;text-align:center;border-radius:.6rem;text-decoration:none;">${d.ctaText}</a>`
+        : '';
+    const imgHtml = d.imageUrl
+        ? `<img src="${d.imageUrl}" style="width:100%;border-radius:.6rem;margin-bottom:.75rem;max-height:160px;object-fit:cover;">`
+        : '';
+    const titleHtml = d.title ? `<div style="font-weight:900;font-size:1.05rem;color:#fff;margin-bottom:.35rem;">${d.title}</div>` : '';
+    const isCornerPos = d.position && d.position !== 'center';
+    const ackHtml = (!isCornerPos && d.ackButtonText)
+        ? `<button type="button" style="width:100%;margin-top:1rem;padding:.65rem 1rem;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);color:#fff;font-weight:800;font-size:.75rem;text-transform:uppercase;letter-spacing:.04em;border-radius:.6rem;cursor:default;">${d.ackButtonText}</button>`
+        : '';
+
+    let html;
+    if (d.displayFormat === 'banner') {
+        html = `
+            <div style="background:rgba(5,15,34,.98);border:1px solid ${meta.accent}55;border-radius:.9rem;padding:1rem 1.25rem;display:flex;align-items:center;gap:.75rem;box-shadow:0 10px 40px rgba(0,0,0,.5);">
+                <span style="font-size:1.4rem;">${icon}</span>
+                <div style="flex:1;color:#fff;font-size:.9rem;">${titleHtml}${d.message}</div>
+            </div>
+            <p style="text-align:center;color:#64748b;font-size:.7rem;margin-top:.5rem;text-transform:uppercase;letter-spacing:.05em;">Banner — εμφανίζεται πάνω στη σελίδα</p>
+        `;
+    } else {
+        html = `
+            <div style="background:rgba(5,15,34,.98);border:1px solid ${meta.accent}66;border-radius:1.1rem;padding:1.5rem;text-align:center;box-shadow:0 0 40px ${meta.accent}22, 0 20px 50px rgba(0,0,0,.6);">
+                <div style="font-size:2.2rem;margin-bottom:.5rem;">${icon}</div>
+                ${imgHtml}
+                ${titleHtml}
+                <div style="color:#e5e7eb;font-size:.9rem;line-height:1.5;">${d.message}</div>
+                ${ctaHtml}
+                ${ackHtml}
+                <div style="margin-top:1rem;padding-top:.4rem;border-top:1px solid rgba(255,255,255,.08);color:#64748b;font-size:.65rem;text-transform:uppercase;letter-spacing:.05em;">Θέση: ${ANN_POSITION_LABELS[d.position] || d.position}${(!isCornerPos && !d.ackButtonText) ? ' · Μόνο το Χ (χωρίς κουμπί)' : ''}</div>
+            </div>
+        `;
+    }
+
+    document.getElementById('ann-preview-content').innerHTML = html;
+    document.getElementById('ann-preview-modal').classList.replace('hidden', 'flex');
+}
+
+function closeAnnPreview() {
+    document.getElementById('ann-preview-modal').classList.replace('flex', 'hidden');
 }

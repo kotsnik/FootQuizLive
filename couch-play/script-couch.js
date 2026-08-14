@@ -461,6 +461,13 @@ async function openQ(btn, catName, index) {
         document.getElementById('type-standard').classList.replace('hidden', 'flex');
         document.getElementById('clubcombo-warning-modal').classList.replace('hidden', 'flex');            
     }
+    else if (currentQuestion.type === 'judge') {
+        // 🧑‍⚖️ JUDGE: ο παίκτης ΓΡΑΦΕΙ πρώτα την απάντησή του (όπως standard).
+        // Μετά την υποβολή αποκαλύπτεται η σωστή και ο παίκτης κρίνει ΜΟΝΟΣ αν ήταν σωστός (fair play).
+        const input2judge = document.getElementById('answer-input-2');
+        if (input2judge) input2judge.classList.add('hidden');
+        document.getElementById('type-standard').classList.replace('hidden', 'flex');
+    }
     else if (currentQuestion.type === 'three_peat') { 
         resetThreePeat(); 
         document.getElementById('type-three-peat').classList.replace('hidden', 'flex'); 
@@ -518,6 +525,18 @@ async function openQ(btn, catName, index) {
         currentQuestion.answerExtras = data.answerExtras || [];
         currentQuestion.extraText = data.extraText || "";
 
+        // 🔧 FIX: το requiredCount έρχεται ΜΕΤΑ που το UI έχει ήδη στηθεί (ΑΚΑΡΙΑΙΑ εμφάνιση).
+        // Αν μόλις μάθαμε ότι η ερώτηση θέλει 2 απαντήσεις, δείξε το 2ο πεδίο ΤΩΡΑ
+        // αντί να χρειάζεται ο παίκτης να κλείσει/ξανανοίξει την ερώτηση για να το δει.
+        if (currentQuestion.type === 'standard' && currentQuestion.requiredCount > 1) {
+            const input2Fix = document.getElementById('answer-input-2');
+            if (input2Fix && input2Fix.classList.contains('hidden')) {
+                input2Fix.classList.remove('hidden');
+                input2Fix.value = '';
+                input2Fix.dataset.locked = 'false';
+            }
+        }
+
         if (data.answerImage) {
             currentQuestion.answerImage = data.answerImage;
         }
@@ -556,6 +575,18 @@ function checkStandardAnswer() {
     const ans1 = input1.value.trim().toLowerCase();
     if (!ans1) return;
     document.getElementById('type-standard').classList.replace('flex', 'hidden'); 
+
+    // 🧑‍⚖️ JUDGE: ΔΕΝ κάνουμε αυτόματο έλεγχο — αποκαλύπτουμε τη σωστή απάντηση
+    // και ο ΠΑΙΚΤΗΣ κρίνει μόνος του (ΝΑΙ/ΟΧΙ) αν αυτό που έγραψε ήταν σωστό.
+    // Ισχύει για το format 'judge', ΚΑΙ για 'club_combo' όταν έχει ενεργοποιηθεί το Judge Mode.
+    if (currentQuestion.type === 'judge' || (currentQuestion.type === 'club_combo' && currentQuestion.judgeMode)) {
+        const revealText = (currentQuestion.correctAnswers && currentQuestion.correctAnswers.length > 0)
+            ? currentQuestion.correctAnswers.join(' / ')
+            : (currentQuestion.correctAnswer || '—');
+        document.getElementById('correct-answer-text').innerText = revealText;
+        document.getElementById('judge-section').classList.replace('hidden', 'flex');
+        return;
+    }
 
     // ΤΟΠΙΚΟΣ ΕΛΕΓΧΟΣ (Ακαριαίος - Δεν περιμένει καθόλου τον Server)
     if (isDoubleAnswer && input2) {
@@ -699,8 +730,9 @@ function resetTop5() {
 
 function guessTop5() {
     const inputObj = document.getElementById('top5-input');
+    const needsLock = currentQuestion.requiresLock !== false;
     
-    if (inputObj.dataset.locked !== "true") {
+    if (needsLock && inputObj.dataset.locked !== "true") {
         inputObj.classList.add('border-rose-500', 'bg-rose-900/30'); 
         setTimeout(() => inputObj.classList.remove('border-rose-500', 'bg-rose-900/30'), 500);
         return; 
@@ -1088,8 +1120,9 @@ function resetThreePeat() {
 
 function guessThreePeat() {
     const inputObj = document.getElementById('tp-input');
+    const needsLock = currentQuestion.requiresLock !== false;
     
-    if (inputObj.dataset.locked !== "true") {
+    if (needsLock && inputObj.dataset.locked !== "true") {
         inputObj.classList.add('border-rose-500', 'bg-rose-900/30'); 
         setTimeout(() => inputObj.classList.remove('border-rose-500', 'bg-rose-900/30'), 500);
         return; 

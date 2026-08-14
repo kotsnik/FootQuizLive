@@ -241,6 +241,130 @@ app.delete('/api/admin/staff/delete/:id', authenticateAdmin, async (req, res) =>
   }
 });
 
+// ==========================================
+// 📢 ANNOUNCEMENTS (Popup/Banner) — Διαχείριση ΜΟΝΟ από SUPERADMIN
+// ==========================================
+const VALID_TARGET_PAGES = ['all', 'home', 'couch-play'];
+const VALID_DISMISS_MODES = ['once', 'every', 'interval'];
+const VALID_TYPES = ['info', 'warning', 'celebration', 'urgent'];
+const VALID_FORMATS = ['modal', 'banner'];
+const VALID_POSITIONS = ['center', 'top-left', 'top-right', 'bottom-left', 'bottom-right'];
+
+// LIST — όλες οι ανακοινώσεις (admin panel)
+app.get('/api/admin/announcements', authenticateAdmin, async (req, res) => {
+  if (!requireSuperAdmin(req, res)) return;
+  try {
+    const list = await prisma.announcement.findMany({ orderBy: { createdAt: 'desc' } });
+    res.json(list);
+  } catch (error) {
+    console.error('Σφάλμα announcements list:', error);
+    res.status(500).json({ error: 'Σφάλμα κατά τη λήψη των ανακοινώσεων.' });
+  }
+});
+
+// CREATE / UPDATE — ένα endpoint, όπως στα penalties (id null = νέο)
+app.post('/api/admin/announcements/save', authenticateAdmin, async (req, res) => {
+  if (!requireSuperAdmin(req, res)) return;
+  const {
+    id, title, message, icon, imageUrl, ctaText, ctaLink,
+    type, displayFormat, position,
+    delaySeconds, startDate, endDate, autoDismissSeconds,
+    priority, dismissMode, visitInterval, visitIntervalAfterClick, forceShow, ackButtonText,
+    isActive, targetPage
+  } = req.body;
+
+  if (!message || !message.trim()) return res.status(400).json({ error: 'Γράψε το κείμενο της ανακοίνωσης.' });
+
+  const data = {
+    title: (title && title.trim()) ? title.trim() : null,
+    message: message.trim(),
+    icon: (icon && icon.trim()) ? icon.trim() : null,
+    imageUrl: (imageUrl && imageUrl.trim()) ? imageUrl.trim() : null,
+    ctaText: (ctaText && ctaText.trim()) ? ctaText.trim() : null,
+    ctaLink: (ctaLink && ctaLink.trim()) ? ctaLink.trim() : null,
+
+    type: VALID_TYPES.includes(type) ? type : 'info',
+    displayFormat: VALID_FORMATS.includes(displayFormat) ? displayFormat : 'modal',
+    position: VALID_POSITIONS.includes(position) ? position : 'center',
+
+    delaySeconds: Number.isFinite(parseInt(delaySeconds)) ? Math.max(0, parseInt(delaySeconds)) : 0,
+    startDate: startDate ? new Date(startDate) : null,
+    endDate: endDate ? new Date(endDate) : null,
+    autoDismissSeconds: (autoDismissSeconds !== undefined && autoDismissSeconds !== null && autoDismissSeconds !== '')
+      ? Math.max(1, parseInt(autoDismissSeconds)) : null,
+
+    priority: Number.isFinite(parseInt(priority)) ? parseInt(priority) : 0,
+    dismissMode: VALID_DISMISS_MODES.includes(dismissMode) ? dismissMode : 'once',
+    visitInterval: (visitInterval !== undefined && visitInterval !== null && visitInterval !== '')
+      ? Math.max(1, parseInt(visitInterval)) : null,
+    visitIntervalAfterClick: (visitIntervalAfterClick !== undefined && visitIntervalAfterClick !== null && visitIntervalAfterClick !== '')
+      ? Math.max(1, parseInt(visitIntervalAfterClick)) : null,
+    forceShow: !!forceShow,
+    ackButtonText: (ackButtonText && ackButtonText.trim()) ? ackButtonText.trim() : null,
+
+    isActive: !!isActive,
+    targetPage: VALID_TARGET_PAGES.includes(targetPage) ? targetPage : 'all'
+  };
+
+  try {
+    let saved;
+    if (id) {
+      saved = await prisma.announcement.update({ where: { id }, data });
+    } else {
+      saved = await prisma.announcement.create({ data });
+    }
+    res.json({ message: '✅ Η ανακοίνωση αποθηκεύτηκε.', announcement: saved });
+  } catch (error) {
+    console.error('Σφάλμα announcement save:', error);
+    res.status(500).json({ error: 'Σφάλμα κατά την αποθήκευση.' });
+  }
+});
+
+// DELETE
+app.delete('/api/admin/announcements/delete/:id', authenticateAdmin, async (req, res) => {
+  if (!requireSuperAdmin(req, res)) return;
+  const { id } = req.params;
+  try {
+    await prisma.announcement.delete({ where: { id } });
+    res.json({ message: '🗑️ Η ανακοίνωση διαγράφηκε.' });
+  } catch (error) {
+    console.error('Σφάλμα announcement delete:', error);
+    res.status(500).json({ error: 'Σφάλμα κατά τη διαγραφή.' });
+  }
+});
+
+// PUBLIC — φέρνει τις ΕΝΕΡΓΕΣ ανακοινώσεις για μια σελίδα (καλείται από το site, χωρίς login)
+// ?page=home | couch-play  -> επιστρέφει όσες έχουν targetPage='all' ΜΑΖΙ με τις ειδικές για τη σελίδα
+// Λαμβάνει υπόψη isActive + startDate/endDate (αν υπάρχουν), ταξινομημένες κατά priority (μεγαλύτερο πρώτο)
+app.get('/api/announcements', async (req, res) => {
+  const requestedPage = ['home', 'couch-play'].includes(req.query.page) ? req.query.page : null;
+  const now = new Date();
+  try {
+    const list = await prisma.announcement.findMany({
+      where: {
+        isActive: true,
+        // Χωρίς συγκεκριμένη έγκυρη σελίδα -> δείξε ΜΟΝΟ τις γενικές (ασφαλές default)
+        targetPage: requestedPage ? { in: ['all', requestedPage] } : 'all',
+        AND: [
+          { OR: [{ startDate: null }, { startDate: { lte: now } }] },
+          { OR: [{ endDate: null }, { endDate: { gte: now } }] }
+        ]
+      },
+      orderBy: [{ priority: 'desc' }, { createdAt: 'desc' }],
+      select: {
+        id: true, title: true, message: true, icon: true, imageUrl: true,
+        ctaText: true, ctaLink: true, type: true, displayFormat: true, position: true,
+        delaySeconds: true, autoDismissSeconds: true, dismissMode: true,
+        visitInterval: true, visitIntervalAfterClick: true, forceShow: true, ackButtonText: true
+      }
+    });
+    res.json(list);
+  } catch (error) {
+    console.error('Σφάλμα public announcements:', error);
+    res.status(500).json({ error: 'Σφάλμα φόρτωσης ανακοινώσεων.' });
+  }
+});
+
 // 🔥 Η DYNAMIC ΛΙΣΤΑ ΚΑΤΗΓΟΡΙΩΝ ΠΟΥ ΜΠΟΡΕΙ ΝΑ ΜΕΓΑΛΩΝΕΙ/ΜΙΚΡΑΙΝΕΙ Live
 let dbCategories = [
     "📖ΙΣΤΟΡΙΑ",
@@ -311,6 +435,7 @@ app.get('/api/quiz/:slug', async (req, res) => {
         points: q.points,
         type: q.format,
         answerType: q.expectedAnswerType || null,
+        judgeMode: !!q.judgeMode,
         questionText: q.questionText,
         image: q.imageUrl || null,
         options: q.options || [],
@@ -448,20 +573,23 @@ app.get('/api/dictionary/search', async (req, res) => {
             results = await prisma.$queryRaw`
                 SELECT * FROM "FootballEntity"
                 WHERE (
-                    name ILIKE ${startPattern}
-                    OR name ILIKE ${wordPattern}
-                    OR EXISTS (SELECT 1 FROM unnest(aliases) AS a WHERE a ILIKE ${startPattern})
+                    unaccent(name) ILIKE unaccent(${startPattern})
+                    OR unaccent(name) ILIKE unaccent(${wordPattern})
+                    OR EXISTS (SELECT 1 FROM unnest(aliases) AS a WHERE unaccent(a) ILIKE unaccent(${startPattern}))
                 )
                 AND type = ${type}
+                ORDER BY "isPopular" DESC, name ASC
                 LIMIT 30
             `;
         } else {
             results = await prisma.$queryRaw`
                 SELECT * FROM "FootballEntity"
-                WHERE
-                    name ILIKE ${startPattern}
-                    OR name ILIKE ${wordPattern}
-                    OR EXISTS (SELECT 1 FROM unnest(aliases) AS a WHERE a ILIKE ${startPattern})
+                WHERE (
+                    unaccent(name) ILIKE unaccent(${startPattern})
+                    OR unaccent(name) ILIKE unaccent(${wordPattern})
+                    OR EXISTS (SELECT 1 FROM unnest(aliases) AS a WHERE unaccent(a) ILIKE unaccent(${startPattern}))
+                )
+                ORDER BY "isPopular" DESC, name ASC
                 LIMIT 30
             `;
         }
@@ -767,6 +895,7 @@ app.post('/api/admin/quiz/save', authenticateAdmin, async (req, res) => {
             points: parseInt(q.points),
             format: q.format,
             expectedAnswerType: expectedAnswerType,
+            judgeMode: q.format === 'club_combo' ? !!q.judgeMode : false,
             questionText: q.questionText,
             imageUrl: q.imageUrl || null,
             revealedImageUrl: q.revealedImageUrl || null,
