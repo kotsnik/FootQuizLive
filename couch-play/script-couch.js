@@ -98,15 +98,9 @@ async function loadQuizMenu() {
 function updateCategoryBadges() {
     const cats = ['classic', 'thematic', 'mini', 'logo'];
 
-    let newestCategory = null;
-    let newestTime = -1;
-    (window.allQuizzes || []).forEach(q => {
-        const t = q.createdAt ? new Date(q.createdAt).getTime() : 0;
-        if (t > newestTime) {
-            newestTime = t;
-            newestCategory = (q.category || 'classic').toString().toLowerCase().trim();
-        }
-    });
+    const newestSlug = getNewestPublishedQuizSlug();
+    const newestQuiz = (window.allQuizzes || []).find(q => q.slug === newestSlug);
+    const newestCategory = newestQuiz ? (newestQuiz.category || 'classic').toString().toLowerCase().trim() : null;
 
     const newBadge = `<span class="absolute -top-2 -right-2 bg-rose-500 text-white text-[9px] font-black px-2 py-0.5 rounded-full shadow-lg uppercase tracking-wider animate-pulse">NEW</span>`;
 
@@ -116,6 +110,23 @@ function updateCategoryBadges() {
     });
 }
 
+// 🔥 Βρίσκει το slug του πιο πρόσφατα ΔΗΜΟΣΙΕΥΜΕΝΟΥ quiz (με βάση publishedAt).
+// Fallback σε createdAt μόνο αν λείπει publishedAt (π.χ. πριν τρέξει το one-time migration).
+function getNewestPublishedQuizSlug() {
+    let newestSlug = null;
+    let newestTime = -1;
+    (window.allQuizzes || []).forEach(q => {
+        if (q.isPublished === false) return; // Το NEW αφορά μόνο δημοσιευμένα quiz
+        const t = q.publishedAt ? new Date(q.publishedAt).getTime()
+                : (q.createdAt ? new Date(q.createdAt).getTime() : 0);
+        if (t > newestTime) {
+            newestTime = t;
+            newestSlug = q.slug;
+        }
+    });
+    return newestSlug;
+}
+
 function renderMenuUI() {
     const container = document.getElementById('menu-container');
     if (!container) return;
@@ -123,15 +134,9 @@ function renderMenuUI() {
     const inactiveBase = "glass-panel text-gray-400";
     const baseClass = "p-4 rounded-xl text-center flex flex-col items-center justify-center gap-2 transition-all duration-300 relative";
 
-    let newestCategory = null;
-    let newestTime = -1;
-    (window.allQuizzes || []).forEach(q => {
-        const t = q.createdAt ? new Date(q.createdAt).getTime() : 0;
-        if (t > newestTime) {
-            newestTime = t;
-            newestCategory = (q.category || 'classic').toString().toLowerCase().trim();
-        }
-    });
+    const newestSlug = getNewestPublishedQuizSlug();
+    const newestQuiz = (window.allQuizzes || []).find(q => q.slug === newestSlug);
+    const newestCategory = newestQuiz ? (newestQuiz.category || 'classic').toString().toLowerCase().trim() : null;
 
     const newBadge = `<span class="absolute -top-2 -right-2 bg-rose-500 text-white text-[9px] font-black px-1.5 py-0.5 rounded-full shadow-lg uppercase tracking-wider animate-pulse">NEW</span>`;
     const badgeFor = (cat) => (newestCategory === cat ? newBadge : '');
@@ -216,11 +221,16 @@ function renderFilteredQuizzes() {
         white:   { border: "!border-white/20 hover:!border-white/60",       text: "text-white",      glow: "!shadow-[0_0_10px_rgba(255,255,255,0.05)] hover:!shadow-[0_0_25px_rgba(255,255,255,0.3)]", bgIcon: "bg-white/5 border-white/10" }
     };
 
+    const newestSlug = getNewestPublishedQuizSlug();
+
     let html = "";
     filtered.forEach(quiz => {
         const displayTitle = quiz.title || quiz.slug.replace(/-/g, ' ').toUpperCase();
         const draftBadge = (quiz.isPublished === false)
             ? ` <span class="inline-block ml-1 align-middle text-[10px] font-black uppercase tracking-widest text-gray-400 bg-gray-500/15 border border-gray-500/40 px-1.5 py-0.5 rounded">DRAFT</span>`
+            : '';
+        const newQuizBadge = (quiz.slug === newestSlug)
+            ? ` <span class="inline-block ml-1 align-middle text-[10px] font-black uppercase tracking-widest text-white bg-rose-500 px-1.5 py-0.5 rounded-full shadow-lg animate-pulse">NEW</span>`
             : '';
         const theme = colorThemes[quiz.color] || colorThemes.emerald;
         
@@ -237,7 +247,7 @@ function renderFilteredQuizzes() {
                         ${iconHtml}
                     </div>
                     <div class="flex flex-col">
-                        <span class="text-xl font-bold text-white leading-tight">${displayTitle}${draftBadge}</span>
+                        <span class="text-xl font-bold text-white leading-tight">${displayTitle}${draftBadge}${newQuizBadge}</span>
                         <span class="text-[11px] text-gray-400 mt-1 font-bold uppercase tracking-widest">${quiz.releaseDate || 'ΝΕΟ QUIZ'}</span>
                     </div>
                 </div>

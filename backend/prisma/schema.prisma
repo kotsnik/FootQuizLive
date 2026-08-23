@@ -19,6 +19,7 @@ model Quiz {
   releaseDate  String?
   isPublished Boolean  @default(false)     // Draft ή Published
   createdAt   DateTime @default(now())
+  publishedAt DateTime?                    // 🔥 Ημερομηνία ΠΡΩΤΗΣ δημοσίευσης (για το "NEW" badge) — δεν ξαναγράφεται σε επόμενα saves/republish
 }
 
 model FootballEntity {
@@ -80,6 +81,13 @@ model AdminUser {
 }
 
 // 📢 ΑΝΑΚΟΙΝΩΣΕΙΣ (Popup) — διαχειρίζεται ΜΟΝΟ ο SUPERADMIN από το admin panel
+// 🔥 Μόνιμη αποθήκευση των κατηγοριών του couch-play ταμπλό (πριν ήταν μόνο in-memory array και χανόταν σε κάθε restart)
+model Category {
+  id    Int    @id @default(autoincrement())
+  name  String @unique
+  order Int    @default(0)
+}
+
 model Announcement {
   id                 String    @id @default(uuid())
 

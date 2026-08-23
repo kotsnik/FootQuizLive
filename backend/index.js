@@ -365,26 +365,7 @@ app.get('/api/announcements', async (req, res) => {
   }
 });
 
-// 🔥 Η DYNAMIC ΛΙΣΤΑ ΚΑΤΗΓΟΡΙΩΝ ΠΟΥ ΜΠΟΡΕΙ ΝΑ ΜΕΓΑΛΩΝΕΙ/ΜΙΚΡΑΙΝΕΙ Live
-let dbCategories = [
-    "📖ΙΣΤΟΡΙΑ",
-    "🌍ΓΕΩΓΡΑΦΙΑ",
-    "🔝TOP 5",
-    "🏆3-PEAT",
-    "👤WHO AM I?",
-    "🔢MULTIPLE CHOICE",
-    "👥TEAMATES WEB",
-    "📊HIGHER/LOWER",
-    "📅GUESS THE YEAR",
-    "🧩MISSING XI",
-    "🛫CAREER PATH",
-    "🗣️GOSSIP",
-    "🧑🏻‍💼MANAGER ID",
-    "📷PHOTO QUIZ",
-    "🤹🏻50/50",
-    "🛑GUESS THE LOGO",
-    "📟GUESS THE SCORE"
-];
+// 🔥 Η λίστα κατηγοριών είναι πλέον αποθηκευμένη στη βάση (μοντέλο Category) — δες τα endpoints C1/C2/C3 παρακάτω.
 
 // 1. HEALTH CHECK ROUTE
 app.get('/api/health', (req, res) => {
@@ -708,6 +689,7 @@ app.get('/api/admin/quizzes', async (req, res) => {
         icon: q.icon,
         isPublished: q.isPublished,
         createdAt: q.createdAt,
+        publishedAt: q.publishedAt,
         totalQuestions: qCount ? qCount._count.id : 0
       };
     });
@@ -801,6 +783,17 @@ app.post('/api/admin/quiz/save', authenticateAdmin, async (req, res) => {
   if (!quizSlug) return res.status(400).json({ error: "Το slug είναι υποχρεωτικό." });
 
   try {
+    // 🔥 Βρίσκουμε αν το quiz έχει ήδη δημοσιευτεί ξανά στο παρελθόν, ώστε το publishedAt
+    // (χρησιμοποιείται για το "NEW" badge) να μπαίνει ΜΙΑ ΦΟΡΑ και να μην ξαναγράφεται
+    // σε επόμενα saves/επεξεργασίες ή σε unpublish→republish.
+    const existingQuizForPublish = await prisma.quiz.findUnique({
+      where: { slug: quizSlug },
+      select: { publishedAt: true }
+    });
+    const publishedAtValue = (!!isPublished && !existingQuizForPublish?.publishedAt)
+      ? new Date()
+      : (existingQuizForPublish?.publishedAt || null);
+
     await prisma.$transaction([
       // 1. Ενημερώνει ή Δημιουργεί την καταχώρηση στον πίνακα Quiz
       prisma.quiz.upsert({
@@ -811,7 +804,8 @@ app.post('/api/admin/quiz/save', authenticateAdmin, async (req, res) => {
             color: color || 'emerald',
             icon: icon || null,
             releaseDate: releaseDate || null,
-            isPublished: !!isPublished
+            isPublished: !!isPublished,
+            publishedAt: publishedAtValue
         },
         create: { 
             slug: quizSlug, 
@@ -820,7 +814,8 @@ app.post('/api/admin/quiz/save', authenticateAdmin, async (req, res) => {
             color: color || 'emerald',
             icon: icon || null,
             releaseDate: releaseDate || null,
-            isPublished: !!isPublished
+            isPublished: !!isPublished,
+            publishedAt: publishedAtValue
         }
       }),
       // 2. Διαγράφει τις παλιές ερωτήσεις
@@ -950,31 +945,49 @@ app.delete('/api/admin/quiz/delete/:slug', authenticateAdmin, async (req, res) =
 // ==========================================
 
 // C1. ΣΤΕΛΝΕΙ ΟΛΕΣ ΤΙΣ ΚΑΤΗΓΟΡΙΕΣ ΣΤΟ FRONTEND
-app.get('/api/admin/categories', authenticateAdmin, (req, res) => {
-  res.json(dbCategories);
+app.get('/api/admin/categories', authenticateAdmin, async (req, res) => {
+  try {
+    const categories = await prisma.category.findMany({ orderBy: { order: 'asc' } });
+    res.json(categories.map(c => c.name));
+  } catch (error) {
+    res.status(500).json({ error: 'Αποτυχία φόρτωσης κατηγοριών.' });
+  }
 });
 
 // C2. ΠΡΟΣΘΗΚΗ ΝΕΑΣ ΚΑΤΗΓΟΡΙΑΣ
-app.post('/api/admin/categories/add', authenticateAdmin, (req, res) => {
+app.post('/api/admin/categories/add', authenticateAdmin, async (req, res) => {
   const { name } = req.body;
   if (!name) return res.status(400).json({ error: 'Το όνομα είναι υποχρεωτικό.' });
-  
+
   const formattedName = name.toUpperCase().trim();
-  if (!dbCategories.includes(formattedName)) {
-    dbCategories.push(formattedName);
+
+  try {
+    const existing = await prisma.category.findUnique({ where: { name: formattedName } });
+    if (!existing) {
+      const maxOrder = await prisma.category.aggregate({ _max: { order: true } });
+      await prisma.category.create({
+        data: { name: formattedName, order: (maxOrder._max.order ?? -1) + 1 }
+      });
+    }
+    const categories = await prisma.category.findMany({ orderBy: { order: 'asc' } });
+    res.json({ message: 'Η κατηγορία προστέθηκε!', categories: categories.map(c => c.name) });
+  } catch (error) {
+    res.status(500).json({ error: 'Αποτυχία προσθήκης κατηγορίας.' });
   }
-  res.json({ message: 'Η κατηγορία προστέθηκε!', categories: dbCategories });
 });
 
 // C3. ΔΙΑΓΡΑΦΗ ΚΑΤΗΓΟΡΙΑΣ
-app.delete('/api/admin/categories/delete', authenticateAdmin, (req, res) => {
+app.delete('/api/admin/categories/delete', authenticateAdmin, async (req, res) => {
   const { name } = req.body;
   if (!name) return res.status(400).json({ error: 'Το όνομα είναι υποχρεωτικό.' });
 
-  // Αφαιρεί την κατηγορία από τον πίνακα
-  dbCategories = dbCategories.filter(cat => cat !== name);
-  
-  res.json({ message: 'Η κατηγορία διαγράφηκε!', categories: dbCategories });
+  try {
+    await prisma.category.deleteMany({ where: { name } });
+    const categories = await prisma.category.findMany({ orderBy: { order: 'asc' } });
+    res.json({ message: 'Η κατηγορία διαγράφηκε!', categories: categories.map(c => c.name) });
+  } catch (error) {
+    res.status(500).json({ error: 'Αποτυχία διαγραφής κατηγορίας.' });
+  }
 });
 
 // ==========================================
