@@ -300,7 +300,31 @@ function selectQuiz(slug) {
     selectedQuizFile = slug;
     history.pushState({ quiz: slug }, '', `?quiz=${slug}`);
     populateSEOLobby(slug);
-    goToPage('page-names');
+    
+    // 1. ΕΛΕΓΧΟΣ ΓΙΑ ΤΟ APP PROMO
+    if (slug === 'couch-footy-quiz') { 
+        const modal = document.getElementById('appModal');
+        const content = document.getElementById('appModal-content');
+        modal.classList.replace('hidden', 'flex');
+        setTimeout(() => {
+            modal.classList.add('opacity-100');
+            content.classList.add('scale-100');
+        }, 50);
+    } 
+    // 2. ΕΛΕΓΧΟΣ ΓΙΑ ΤΟ FADED BARBER
+    else if (slug === 'guess-the-haircut') { // <-- ΒΑΛΕ ΕΔΩ ΤΟ ΑΚΡΙΒΕΣ SLUG ΤΟΥ BARBER QUIZ
+        const modal = document.getElementById('barberModal');
+        const content = document.getElementById('barberModal-content');
+        modal.classList.replace('hidden', 'flex');
+        setTimeout(() => {
+            modal.classList.add('opacity-100');
+            content.classList.add('scale-100');
+        }, 50);
+    } 
+    // 3. ΟΛΑ ΤΑ ΥΠΟΛΟΙΠΑ ΚΟΥΙΖ
+    else {
+        goToPage('page-names');
+    }
 }
 
 // Καλείται από το κουμπί "START MATCH" στο page-names (χωρίς arguments)
@@ -1389,3 +1413,38 @@ window.resetGameState = function() {
     history.pushState({}, '', window.location.pathname);
     goToPage('page-quiz-list');
 };
+
+function closeAppModal(continueToGame) {
+    const modal = document.getElementById('appModal');
+    const modalContent = document.getElementById('appModal-content');
+    
+    if (modal && modalContent) {
+        modal.classList.remove('opacity-100');
+        modalContent.classList.remove('scale-100');
+        
+        setTimeout(() => {
+            modal.classList.replace('flex', 'hidden');
+            // Αν πάτησε "Συνέχεια στο κουίζ", τον πάμε στη σελίδα των ονομάτων
+            if (continueToGame) {
+                goToPage('page-names');
+            }
+        }, 300);
+    }
+}
+
+function closeBarberModal(continueToGame) {
+    const modal = document.getElementById('barberModal');
+    const modalContent = document.getElementById('barberModal-content');
+    
+    if (modal && modalContent) {
+        modal.classList.remove('opacity-100');
+        modalContent.classList.remove('scale-100');
+        
+        setTimeout(() => {
+            modal.classList.replace('flex', 'hidden');
+            if (continueToGame) {
+                goToPage('page-names');
+            }
+        }, 300);
+    }
+}
