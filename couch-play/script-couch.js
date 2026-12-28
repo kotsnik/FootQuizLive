@@ -57,7 +57,7 @@ window.addEventListener('popstate', () => {
 async function loadQuizMenu() {
     console.log("Ξεκινάει το loadQuizMenu...");
     try {
-        const adminToken = localStorage.getItem('adminToken'); 
+        const adminToken = couch.read('adminToken');
         
         let url = '/api/admin/quizzes';
         let options = { cache: 'no-store' }; // ΑΠΑΓΟΡΕΥΟΥΜΕ ΤΗΝ ΠΑΛΙΑ ΜΝΗΜΗ
@@ -98,33 +98,12 @@ async function loadQuizMenu() {
 function updateCategoryBadges() {
     const cats = ['classic', 'thematic', 'mini', 'logo'];
 
-    const newestSlug = getNewestPublishedQuizSlug();
-    const newestQuiz = (window.allQuizzes || []).find(q => q.slug === newestSlug);
-    const newestCategory = newestQuiz ? (newestQuiz.category || 'classic').toString().toLowerCase().trim() : null;
-
     const newBadge = `<span class="absolute -top-2 -right-2 bg-rose-500 text-white text-[9px] font-black px-2 py-0.5 rounded-full shadow-lg uppercase tracking-wider animate-pulse">NEW</span>`;
 
     cats.forEach(cat => {
         const el = document.getElementById('new-badge-' + cat);
-        if (el) el.innerHTML = (cat === newestCategory) ? newBadge : '';
+        if (el) el.innerHTML = couch.hasNew(cat) ? newBadge : '';
     });
-}
-
-// 🔥 Βρίσκει το slug του πιο πρόσφατα ΔΗΜΟΣΙΕΥΜΕΝΟΥ quiz (με βάση publishedAt).
-// Fallback σε createdAt μόνο αν λείπει publishedAt (π.χ. πριν τρέξει το one-time migration).
-function getNewestPublishedQuizSlug() {
-    let newestSlug = null;
-    let newestTime = -1;
-    (window.allQuizzes || []).forEach(q => {
-        if (q.isPublished === false) return; // Το NEW αφορά μόνο δημοσιευμένα quiz
-        const t = q.publishedAt ? new Date(q.publishedAt).getTime()
-                : (q.createdAt ? new Date(q.createdAt).getTime() : 0);
-        if (t > newestTime) {
-            newestTime = t;
-            newestSlug = q.slug;
-        }
-    });
-    return newestSlug;
 }
 
 function renderMenuUI() {
@@ -134,12 +113,8 @@ function renderMenuUI() {
     const inactiveBase = "glass-panel text-gray-400";
     const baseClass = "p-4 rounded-xl text-center flex flex-col items-center justify-center gap-2 transition-all duration-300 relative";
 
-    const newestSlug = getNewestPublishedQuizSlug();
-    const newestQuiz = (window.allQuizzes || []).find(q => q.slug === newestSlug);
-    const newestCategory = newestQuiz ? (newestQuiz.category || 'classic').toString().toLowerCase().trim() : null;
-
     const newBadge = `<span class="absolute -top-2 -right-2 bg-rose-500 text-white text-[9px] font-black px-1.5 py-0.5 rounded-full shadow-lg uppercase tracking-wider animate-pulse">NEW</span>`;
-    const badgeFor = (cat) => (newestCategory === cat ? newBadge : '');
+    const badgeFor = (cat) => (couch.hasNew(cat) ? newBadge : '');
 
     container.innerHTML = `
         <div class="grid grid-cols-2 gap-3 mb-8 max-w-xl mx-auto">
@@ -202,6 +177,7 @@ function renderFilteredQuizzes() {
         return qCat === sCat;
     });
 
+    couch.showProgress(filtered.filter(q=>q.isPublished));
     if (filtered.length === 0) {
         listContainer.innerHTML = `<p class='text-gray-500 text-xs text-center py-8 italic uppercase tracking-wider'>Δεν υπάρχουν επεισόδια (Category: ${selectedMenuCategory})</p>`;
         return;
@@ -221,17 +197,15 @@ function renderFilteredQuizzes() {
         white:   { border: "!border-white/20 hover:!border-white/60",       text: "text-white",      glow: "!shadow-[0_0_10px_rgba(255,255,255,0.05)] hover:!shadow-[0_0_25px_rgba(255,255,255,0.3)]", bgIcon: "bg-white/5 border-white/10" }
     };
 
-    const newestSlug = getNewestPublishedQuizSlug();
-
     let html = "";
     filtered.forEach(quiz => {
         const displayTitle = quiz.title || quiz.slug.replace(/-/g, ' ').toUpperCase();
         const draftBadge = (quiz.isPublished === false)
             ? ` <span class="inline-block ml-1 align-middle text-[10px] font-black uppercase tracking-widest text-gray-400 bg-gray-500/15 border border-gray-500/40 px-1.5 py-0.5 rounded">DRAFT</span>`
             : '';
-        const newQuizBadge = (quiz.slug === newestSlug)
-            ? ` <span class="inline-block ml-1 align-middle text-[10px] font-black uppercase tracking-widest text-white bg-rose-500 px-1.5 py-0.5 rounded-full shadow-lg animate-pulse">NEW</span>`
-            : '';
+        const newQuizBadge = couch.completed.has(quiz.slug)
+            ? ' <span class="complete-mark">Ολοκληρώθηκε</span>'
+            : couch.fresh(quiz) ? ' <span class="fresh-mark">NEW</span>' : '';
         const theme = colorThemes[quiz.color] || colorThemes.emerald;
         
         let iconHtml = `<span class="text-2xl drop-shadow-md">🏆</span>`;
@@ -241,21 +215,24 @@ function renderFilteredQuizzes() {
         }
 
         html += `
-            <button onclick="selectQuiz('${quiz.slug}')" class="flex justify-between items-center glass-panel ${theme.border} ${theme.glow} transition-all duration-300 p-4 w-full transform hover:scale-[1.02]">
+            <div class="episode"><button onclick="selectQuiz('${quiz.slug}')" class="flex justify-between items-center glass-panel ${theme.border} ${theme.glow} transition-all duration-300 p-4 w-full transform hover:scale-[1.02]">
                 <div class="flex items-center text-left flex-1 pr-4">
                     <div class="w-12 h-12 rounded-xl ${theme.bgIcon} flex items-center justify-center mr-4 shrink-0 shadow-inner">
                         ${iconHtml}
                     </div>
                     <div class="flex flex-col">
                         <span class="text-xl font-bold text-white leading-tight">${displayTitle}${draftBadge}${newQuizBadge}</span>
-                        <span class="text-[11px] text-gray-400 mt-1 font-bold uppercase tracking-widest">${quiz.releaseDate || 'ΝΕΟ QUIZ'}</span>
+                        <span class="text-[11px] text-gray-400 mt-1 font-bold uppercase tracking-widest">${quiz.releaseDate ? quiz.releaseDate+' • ' : ''}${quiz.totalQuestions} ερωτήσεις</span>
                     </div>
                 </div>
                 <span class="${theme.text} font-black shrink-0 text-sm tracking-wider transition-transform duration-300 group-hover:translate-x-1">PLAY →</span>
             </button>
+            <button type="button" class="mark-quiz" aria-pressed="${couch.completed.has(quiz.slug)}"><span aria-hidden="true">✓</span></button>
+            </div>
         `;
     });
     listContainer.innerHTML = html;
+    couch.attachMarks(listContainer, filtered);
 }
 
 function goToPage(pageId) {
@@ -263,7 +240,10 @@ function goToPage(pageId) {
         sfxWin.pause();
         sfxWin.currentTime = 0;
     }
-    window.location.hash = pageId;
+    history.replaceState(history.state, '', '#' + pageId);
+    if (pageId === 'page-names') couch.resetFlip();
+    if (pageId === 'page-select') history.replaceState(null, '', location.pathname + '#page-select');
+    window.scrollTo(0,0);
 
     document.querySelectorAll('.page-section').forEach(s => s.classList.remove('active'));
     
@@ -346,7 +326,7 @@ async function initGame() {
     document.getElementById('score-1').innerText = "0";
     document.getElementById('score-2').innerText = "0";
 
-    currentTurn = 'p1'; answeredQuestions = 0; isPenaltyMode = false; penaltyIndex = 0;
+    currentTurn = couch.firstTurn(); answeredQuestions = 0; isPenaltyMode = false; penaltyIndex = 0;
     players.p1.x2Used = false;
     players.p2.x2Used = false;
     isX2Active = false;
@@ -684,11 +664,11 @@ async function checkWhoAmIAnswer() {
 function answerQuestion(isCorrect) { 
     if (isCorrect) { 
         sfxCorrect.currentTime = 0;
-        if (localStorage.getItem("footQuiz_muted") !== "true") sfxCorrect.play().catch(e => console.log(e));
+        if (couch.read("footQuiz_muted") !== "true") sfxCorrect.play().catch(e => console.log(e));
         updateScore(currentQuestion.points); 
     } else {
         sfxWrong.currentTime = 0;
-        if (localStorage.getItem("footQuiz_muted") !== "true") sfxWrong.play().catch(e => console.log(e));
+        if (couch.read("footQuiz_muted") !== "true") sfxWrong.play().catch(e => console.log(e));
     }
     endTurn(); 
 }        
@@ -721,13 +701,13 @@ function showAutoResult(isCorrect, correctAnswerText, extraText) {
     document.getElementById('auto-correct-answer').innerHTML = (correctAnswerText || "") + extraSpanHTML(extra);
     
     if (isCorrect) {
-        if (localStorage.getItem("footQuiz_muted") !== "true") sfxCorrect.play();
+        if (couch.read("footQuiz_muted") !== "true") sfxCorrect.play();
         document.getElementById('auto-result-message').innerText = "ΣΩΣΤΟ! ✅"; 
         document.getElementById('auto-result-message').className = "text-4xl font-black mb-4 text-emerald-400";
         if(!isPenaltyMode) updateScore(currentQuestion.points); 
         else { if(currentTurn === 'p1') penaltyP1Correct = true; else penaltyP2Correct = true; }
     } else {
-        if (localStorage.getItem("footQuiz_muted") !== "true") sfxWrong.play();
+        if (couch.read("footQuiz_muted") !== "true") sfxWrong.play();
         document.getElementById('auto-result-message').innerText = "ΛΑΘΟΣ! ❌"; 
         document.getElementById('auto-result-message').className = "text-4xl font-black mb-4 text-rose-500";
         if(isPenaltyMode) { if(currentTurn === 'p1') penaltyP1Correct = false; else penaltyP2Correct = false; }
@@ -810,7 +790,7 @@ function guessTop5() {
         slotText.classList.add('block', 'text-emerald-400'); 
         
         sfxCorrect.currentTime = 0;
-        if (localStorage.getItem("footQuiz_muted") !== "true") sfxCorrect.play().catch(e => console.log(e));
+        if (couch.read("footQuiz_muted") !== "true") sfxCorrect.play().catch(e => console.log(e));
         
         if(top5CorrectCount === 5) endGameTop5();
     } else {
@@ -825,7 +805,7 @@ function guessTop5() {
         }
 
         sfxWrong.currentTime = 0;
-        if (localStorage.getItem("footQuiz_muted") !== "true") sfxWrong.play().catch(e => console.log(e));
+        if (couch.read("footQuiz_muted") !== "true") sfxWrong.play().catch(e => console.log(e));
         
         if(top5Mistakes > 1) endGameTop5();
     }
@@ -1016,12 +996,13 @@ function endTurn() {
 function showWinner(name, finalScoreText) {
     removeBeforeUnload();
     sfxWin.currentTime = 0;
-    if (localStorage.getItem("footQuiz_muted") !== "true") sfxWin.play().catch(e => console.log(e));
+    if (couch.read("footQuiz_muted") !== "true") sfxWin.play().catch(e => console.log(e));
 
     document.getElementById('winner-name-display').innerText = name;
     document.getElementById('winner-score-display').innerText = finalScoreText;
     
     goToPage('page-winner');
+    couch.finish(selectedQuizFile);
 
     setTimeout(() => {
         const modal = document.getElementById('donate-modal');
@@ -1068,7 +1049,7 @@ document.getElementById('tp-input').addEventListener('keypress', function (e) {
     // Το cloneNode δημιουργούσε δεκάδες audio elements στη μνήμη -> βάρος στο κινητό.
     document.addEventListener('click', function(event) {
     if (event.target.closest('button') || event.target.closest('a')) {
-        if (localStorage.getItem("footQuiz_muted") !== "true") {
+        if (couch.read("footQuiz_muted") !== "true") {
             sfxClick.currentTime = 0;
             sfxClick.play().catch(e => console.log("Αναμονή για ήχο..."));
         }
@@ -1082,12 +1063,12 @@ function activateX2() {
 
     if (!isX2Active) {
         isX2Active = true;
-        if (localStorage.getItem("footQuiz_muted") !== "true") sfxX2.play();
+        if (couch.read("footQuiz_muted") !== "true") sfxX2.play();
         btnX2.classList.replace('bg-purple-600', 'bg-yellow-500');
         btnX2.classList.replace('border-purple-800', 'border-yellow-700');
     } else {
         isX2Active = false;
-        if (localStorage.getItem("footQuiz_muted") !== "true") sfxClick.play(); 
+        if (couch.read("footQuiz_muted") !== "true") sfxClick.play();
         btnX2.classList.replace('bg-yellow-500', 'bg-purple-600');
         btnX2.classList.replace('border-yellow-700', 'border-purple-800');
     }
@@ -1183,7 +1164,7 @@ function guessThreePeat() {
             
             tpFoundCount++;
             sfxCorrect.currentTime = 0;
-            if (localStorage.getItem("footQuiz_muted") !== "true") sfxCorrect.play().catch(e=>console.log(e));
+            if (couch.read("footQuiz_muted") !== "true") sfxCorrect.play().catch(e=>console.log(e));
 
             if (tpFoundCount === 3) {
                 document.getElementById('modal-cancel-btn').classList.add('hidden');
@@ -1202,7 +1183,7 @@ function guessThreePeat() {
 
 function triggerThreePeatError() {
     sfxWrong.currentTime = 0;
-    if (localStorage.getItem("footQuiz_muted") !== "true") sfxWrong.play().catch(e=>console.log(e));
+    if (couch.read("footQuiz_muted") !== "true") sfxWrong.play().catch(e=>console.log(e));
     
     document.getElementById('modal-cancel-btn').classList.add('hidden');
     document.getElementById('tp-input-area').classList.add('hidden');
@@ -1385,6 +1366,12 @@ function openCategory(categorySlug, titleText, colorHex) {
     console.log("Testing button: openCategory clicked for " + categorySlug); 
     
     selectedMenuCategory = categorySlug;
+    document.getElementById('category-copy').textContent = {
+        classic:'Η κλασική μονομαχία του FootQuiz. Δοκίμασε τις γνώσεις σου σε παίκτες, μεταγραφές, στατιστικά και ιστορικές στιγμές του ελληνικού και παγκόσμιου ποδοσφαίρου.',
+        thematic:'Κάθε κουίζ και μια διαφορετική πρόκληση! Διάλεξε ομάδα, διοργάνωση ή μία από τις special editions που φτιάξαμε μαζί με εφαρμογές, καταστήματα και δημιουργούς.',
+        mini:'Λιγότερες ερωτήσεις, ίδιος ανταγωνισμός! Παίξτε μια γρήγορη ποδοσφαιρική μονομαχία όσο περιμένετε να αρχίσει το δεύτερο ημίχρονο.',
+        logo:'Πόσα εμβλήματα αναγνωρίζεις; Από διάσημους συλλόγους μέχρι ομάδες που θυμούνται μόνο οι μυημένοι, κάθε λεπτομέρεια στο σήμα μετράει.'
+    }[categorySlug];
     
     const titleEl = document.getElementById('category-title-ui');
     if (titleEl) {
@@ -1448,3 +1435,112 @@ function closeBarberModal(continueToGame) {
         }, 300);
     }
 }
+
+// Couch Play — η πρόοδος αφορά τον συγκεκριμένο browser και μοιράζεται από τους δύο παίκτες.
+const couch = (() => {
+const key='footquiz.couch.completed.v1';
+function read(k){
+ try { return localStorage.getItem(k); } catch { return null; }
+}
+let records=[];
+try { records=JSON.parse(read(key)); } catch {}
+const completed=new Set(Array.isArray(records)?records.filter(x=>typeof x==='string'):[]);
+function saveProgress(){
+ try {localStorage.setItem(key,JSON.stringify([...completed]));} catch {}
+}
+function finish(slug){
+ if(!window.allQuizzes?.some(q=>q.slug===slug && q.isPublished))return;
+ completed.add(slug);
+ saveProgress();
+ updateCategoryBadges();
+ renderFilteredQuizzes();
+}
+function hasNew(cat){
+ return (window.allQuizzes||[]).some(q=>(q.category||'classic').trim().toLowerCase()===cat && fresh(q));
+}
+const el=id=>document.getElementById(id);
+const coin=el('coin'), flip=el('flip'), start=el('start'), result=el('winner'), label=el('flip-label');
+let draw=null, busy=false, spin, audioCtx;
+const inputs=[el('p1-input'),el('p2-input')], hues=['#65afff','#ff7186'];
+const player=i=>inputs[i].value.trim()||'Player '+(i+1);
+for(let z=-1;z<=1;z++){
+ const layer=document.createElement('span'); layer.className='edge';layer.style.transform='translateZ('+z+'px)';coin.prepend(layer);
+}
+function ping(freq){
+ if(read('footQuiz_muted')==='true'||!window.AudioContext)return;
+ try{
+ audioCtx??=new AudioContext();audioCtx.resume();
+ for(const multiple of [1,1.52,2.38]){
+ const o=audioCtx.createOscillator(),g=audioCtx.createGain();
+ o.frequency.value=freq*multiple;
+ g.gain.setValueAtTime(.043/multiple,audioCtx.currentTime);
+ g.gain.exponentialRampToValueAtTime(.0001,audioCtx.currentTime+.36);
+ o.connect(g).connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+.4);
+ }
+ }catch{}
+}
+function resetFlip(){
+ spin?.cancel();draw=null;busy=false;
+ flip.disabled=start.disabled=false;label.textContent='COIN FLIP';
+ result.style.color='';result.textContent='Χωρίς κλήρωση ξεκινά ο Player 1.';
+ inputs.forEach(n=>{n.readOnly=false;n.closest('.glass-panel').classList.remove('winner-box')});
+}
+flip.onclick=async()=>{
+ if(busy||draw!==null)return;
+ for(const i of inputs)if(!i.value.trim()){result.textContent='Συμπληρώστε και τα δύο ονόματα για την κλήρωση.';i.focus();return}
+ busy=flip.disabled=start.disabled=true;inputs.forEach(n=>n.readOnly=true);
+ draw=crypto.getRandomValues(new Uint8Array(1))[0]%2;
+ ping(1510);label.textContent='ΚΛΗΡΩΣΗ…';result.textContent='Μπλε για Player 1 · Κόκκινο για Player 2';
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const frames=Array.from({length:101},(_,i)=>{
+ const t=i/100,turn=1-(1-t)**1.35;
+ return {transform:'translateY('+(-4*t*(1-t)*(reduced?0:47))+'px) scale('+(reduced?1:1+0.78*Math.sin(Math.PI*t))+') rotateX('+(-12+12*t+Math.sin(2*Math.PI*t)*17)+'deg) rotateY('+turn*((reduced?0:1800)+180*draw)+'deg)'};
+ });
+ spin=coin.animate(frames,{duration:reduced?200:1950,fill:'forwards'});
+ try{await spin.finished}catch{return}
+ ping(1020);busy=start.disabled=false;label.textContent='P'+(draw+1)+' ✓';
+ result.textContent=player(draw)+' · Παίζει πρώτος!';result.style.color=hues[draw];
+
+ const box=inputs[draw].closest('.glass-panel');box.style.setProperty('--p',hues[draw]);box.classList.add('winner-box');
+};
+
+start.onclick=()=>{if(!busy)initGame()};
+function fresh(q){
+ const age=Date.now()-Date.parse(q.publishedAt||q.createdAt);
+ return q.isPublished && !completed.has(q.slug) && age>=0 && age<7*86400000;
+}
+function showProgress(list){
+ const count=list.filter(q=>completed.has(q.slug)).length;
+ const total=list.length;
+ el('completion').innerHTML=total?`<div><span>Πρόοδος κατηγορίας</span><strong>${count}/${total} <span>ολοκληρωμένα</span></strong></div>
+ <div role="progressbar" aria-label="Ολοκληρωμένα quiz" aria-valuenow="${count}" aria-valuemin="0" aria-valuemax="${total}">${list.map((_,i)=>i<count?'<i class="filled"></i>':'<i></i>').join('')}</div>`:'';
+}
+
+const tip=el('mark-tip');
+const tipKey=key+'.tip';
+let seenTip=false;
+try {seenTip=localStorage.getItem(tipKey)==='1'} catch {}
+tip.querySelector('button').onclick=()=>{tip.hidden=true};
+function attachMarks(list,quizzes){
+ if(!seenTip && el('category-copy').textContent.trim()){
+   tip.hidden=false;
+   seenTip=true;
+   try {localStorage.setItem(tipKey,'1')}catch{}
+ }
+ list.querySelectorAll('.mark-quiz').forEach((button,index)=>{
+   const q=quizzes[index];
+   if(!q.isPublished){button.hidden=true;button.style.display="none";return}
+   button.setAttribute('aria-label',(q.title||q.slug)+' · Ολοκληρωμένο');
+   button.title=completed.has(q.slug)?'Αναίρεση ολοκλήρωσης':'Σημείωση ως ολοκληρωμένο';
+   button.onclick=()=>{
+     if(!completed.delete(q.slug))completed.add(q.slug);
+     saveProgress();
+     renderFilteredQuizzes();
+     updateCategoryBadges();
+     list.querySelectorAll('.mark-quiz')[index].focus({preventScroll:true});
+   };
+ });
+}
+
+return {read, completed, finish, fresh, hasNew, showProgress, attachMarks, resetFlip, firstTurn:()=>draw===1?'p2':'p1'};
+})();
