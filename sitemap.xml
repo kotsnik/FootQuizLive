@@ -83,8 +83,4 @@
     <loc>https://footquiz.gr/privacy.html</loc>
     <priority>0.4</priority>
   </url>
-  <url>
-    <loc>https://footquiz.gr/coming-soon.html</loc>
-    <priority>0.3</priority>
-  </url>
 </urlset>

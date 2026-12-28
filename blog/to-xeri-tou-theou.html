@@ -2,6 +2,7 @@
 <html lang="el">
 <head>
     <meta charset="UTF-8">
+    <script src="/consent.js"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Το Χέρι του Θεού και το Γκολ του Αιώνα (1986) | FootQuiz Blog</title>
     <meta name="description" content="Μέσα σε τέσσερα λεπτά, ο Ντιέγκο Μαραντόνα σκόραρε το πιο αμφιλεγόμενο και το πιο θαυμαστό γκολ στην ιστορία των Παγκοσμίων Κυπέλλων, στο ίδιο ματς, κόντρα στην Αγγλία.">
@@ -35,21 +36,7 @@
     }
     </script>
 
-    <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.10.0/firebase-app.js";
-    import { getAnalytics } from "https://www.gstatic.com/firebasejs/10.10.0/firebase-analytics.js";
-    const firebaseConfig = {
-        apiKey: "AIzaSyDEt-TuNH1BGbtd4dPqmXhDmrv0OCweenk",
-        authDomain: "foot-quiz-1602c.firebaseapp.com",
-        projectId: "foot-quiz-1602c",
-        storageBucket: "foot-quiz-1602c.firebasestorage.app",
-        messagingSenderId: "420880908240",
-        appId: "1:420880908240:web:9d9f5d6eec1626f39b03d5",
-        measurementId: "G-T3LMGB6YFP"
-    };
-    const app = initializeApp(firebaseConfig);
-    const analytics = getAnalytics(app);
-    </script>
+    
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -284,13 +271,14 @@
         </div>
         <p class="text-gray-700 text-xs">&copy; 2026 FootQuiz. All rights reserved.</p>
         <p class="text-gray-800 text-[10px] mt-1 max-w-xl mx-auto">All logos and brands are property of their respective owners and are used for identification purposes only.</p>
+        <button type="button" id="analytics-settings" aria-controls="site-notice" style="display:block;margin:12px auto;color:#6ee7b7;text-decoration:underline;font-size:14px;cursor:pointer">Ρυθμίσεις Analytics</button>
     </footer>
 
-    <div id="site-notice"
+    <div id="site-notice" role="region" aria-label="Στατιστικά επισκεψιμότητας" hidden
          class="fixed left-1/2 w-[92%] max-w-3xl p-4 sm:p-5 rounded-2xl z-[9999] flex flex-col md:flex-row justify-between items-center gap-4 shadow-2xl transform -translate-x-1/2 translate-y-32 opacity-0 pointer-events-none transition-all duration-700 ease-out"
          style="bottom:20px;backdrop-filter:blur(16px);">
         <div class="text-xs sm:text-sm text-gray-400 text-center md:text-left leading-relaxed">
-            Χρησιμοποιούμε cookies για να βελτιώσουμε την εμπειρία σας και να προβάλλουμε προσωποποιημένες διαφημίσεις.
+            Να χρησιμοποιήσουμε cookies του Google Analytics για να μετράμε επισκέψεις και χρήση των κουίζ; Μπορείς να παίξεις και με απόρριψη.
             Διαβάστε την <a href="../privacy.html" class="text-emerald-400 hover:underline font-semibold transition-colors">Πολιτική Απορρήτου</a>.
         </div>
         <div class="flex items-center gap-3 w-full md:w-auto justify-center flex-shrink-0">
@@ -304,26 +292,7 @@
     </div>
 
     <script>
-        document.addEventListener("DOMContentLoaded", function () {
-            var noticeBox  = document.getElementById("site-notice");
-            var acceptBtn  = document.getElementById("accept-btn");
-            var declineBtn = document.getElementById("decline-btn");
-            if (!localStorage.getItem("userConsented")) {
-                setTimeout(function () {
-                    noticeBox.classList.remove("translate-y-32", "opacity-0", "pointer-events-none");
-                    noticeBox.classList.add("translate-y-0", "opacity-100");
-                }, 800);
-            } else {
-                noticeBox.style.display = "none";
-            }
-            function closeNotice() {
-                noticeBox.classList.remove("translate-y-0", "opacity-100");
-                noticeBox.classList.add("translate-y-32", "opacity-0", "pointer-events-none");
-                setTimeout(function () { noticeBox.style.display = "none"; }, 700);
-            }
-            if (acceptBtn)  acceptBtn.addEventListener("click",  function () { localStorage.setItem("userConsented", "yes"); closeNotice(); });
-            if (declineBtn) declineBtn.addEventListener("click", function () { localStorage.setItem("userConsented", "no");  closeNotice(); });
-        });
+        
 
         var menuBtn = document.getElementById('menu-btn');
         var closeMenuBtn = document.getElementById('close-menu-btn');
