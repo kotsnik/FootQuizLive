@@ -29,69 +29,70 @@ sfxClick.volume = 0.4;
 
 
 // ─── ΑΡΧΙΚΟΠΟΙΗΣΗ ─────────────────────────────────────────────────────────
-document.addEventListener("DOMContentLoaded", async () => {
-    await loadQuizMenu();
+let menuReady = false;
+let donationTimer;
 
-    const urlParams = new URLSearchParams(window.location.search);
-    const quizSlug = urlParams.get('quiz');
-    if (quizSlug) {
-        selectedQuizFile = quizSlug;
-        populateSEOLobby(quizSlug);
-        goToPage('page-names');
-    }
-});
-
-window.addEventListener('popstate', () => {
-    const urlParams = new URLSearchParams(window.location.search);
-    const slug = urlParams.get('quiz');
-    if (slug) {
+function restoreMenu() {
+    if (!menuReady) return;
+    const slug = new URLSearchParams(location.search).get('quiz');
+    if (slug && allQuizzes.some(q => q.slug === slug)) {
         selectedQuizFile = slug;
         populateSEOLobby(slug);
         goToPage('page-names');
     } else {
         goToPage('page-select');
     }
-});
+}
 
-// 🔥 ΑΝΑΒΑΘΜΙΣΜΕΝΟ: ΦΟΡΤΩΝΕΙ ΤΑ ΚΟΥΙΖ (ΜΕ ADMIN TOKEN ΓΙΑ ΤΑ DRAFTS)
-async function loadQuizMenu() {
-    console.log("Ξεκινάει το loadQuizMenu...");
+window.addEventListener('popstate', restoreMenu);
+
+async function fetchMenu() {
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 6500);
     try {
-        const adminToken = couch.read('adminToken');
-        
-        let url = '/api/admin/quizzes';
-        let options = { cache: 'no-store' }; // ΑΠΑΓΟΡΕΥΟΥΜΕ ΤΗΝ ΠΑΛΙΑ ΜΝΗΜΗ
-
-        if (adminToken) {
-            url = '/api/admin/quizzes?admin=true';
-            options = {
-                headers: { 'Authorization': `Bearer ${adminToken}` },
-                cache: 'no-store' // ΕΠΙΣΗΣ ΑΠΑΓΟΡΕΥΟΥΜΕ ΤΗΝ ΠΑΛΙΑ ΜΝΗΜΗ
-            };
-        }
-
-        let response = await fetch(url, options);
-        
-        if (response.status === 401 && adminToken) {
-            console.log("Το Admin token έληξε, φορτώνω μόνο τα public...");
-            response = await fetch('/api/admin/quizzes', { cache: 'no-store' });
-        }
-
-        if (!response.ok) {
-            console.error("Το fetch απέτυχε! Status:", response.status);
-            return;
-        }
-
-        const quizList = await response.json();
-        window.allQuizzes = quizList || []; 
-        
-        console.log("ΕΠΙΤΥΧΙΑ! Τα κουίζ φορτώθηκαν:", window.allQuizzes);
-        renderMenuUI(); 
-        updateCategoryBadges(); 
-
-    } catch (error) { 
-        console.error("Σφάλμα σύνδεσης με server:", error); 
+        const token = couch.read('adminToken');
+        const options = {cache:'no-store', signal:controller.signal};
+        const url = '/api/admin/quizzes';
+        let response = token
+            ? await fetch(url + '?admin=true', {...options, headers:{Authorization:'Bearer ' + token}})
+            : await fetch(url, options);
+        if (token && response.status === 401) response = await fetch(url, options);
+        if (!response.ok) throw Error('HTTP ' + response.status);
+        const data = await response.json();
+        if (!Array.isArray(data)) throw Error('Invalid quiz list');
+        return data;
+    } finally {
+        clearTimeout(timeout);
     }
+}
+
+async function loadQuizMenu() {
+    clearTimeout(window.quizWatch);
+    const box = document.getElementById('quiz-loading');
+    const label = box.querySelector('span');
+    const retry = box.querySelector('button');
+    retry.hidden = true;
+    for (let attempt = 0; attempt < 3; attempt++) {
+        label.textContent = attempt ? 'Νέα προσπάθεια…' : 'Φόρτωση quiz…';
+        try {
+            window.allQuizzes = await fetchMenu();
+            menuReady = true;
+            break;
+        } catch (error) {
+            if (attempt === 2) {
+                label.textContent = 'Δεν φορτώθηκαν τα quiz.';
+                retry.onclick = loadQuizMenu;
+                retry.hidden = false;
+                return;
+            }
+            await new Promise(resolve => setTimeout(resolve, 600 * (attempt + 1)));
+        }
+    }
+    renderMenuUI();
+    updateCategoryBadges();
+    box.hidden = true;
+    document.querySelectorAll('#choices button').forEach(button => button.disabled = false);
+    if (location.search) restoreMenu();
 }
 
 // 🔥 "NEW" BADGE
@@ -237,11 +238,16 @@ function renderFilteredQuizzes() {
 
 function goToPage(pageId) {
     if (pageId !== 'page-winner') {
+        clearTimeout(donationTimer);
         sfxWin.pause();
         sfxWin.currentTime = 0;
     }
     history.replaceState(history.state, '', '#' + pageId);
     if (pageId === 'page-names') couch.resetFlip();
+    if (pageId === 'page-quiz-list') {
+        history.replaceState(null, '', location.pathname);
+        renderFilteredQuizzes();
+    }
     if (pageId === 'page-select') history.replaceState(null, '', location.pathname + '#page-select');
     window.scrollTo(0,0);
 
@@ -258,12 +264,16 @@ function populateSEOLobby(slug) {
     const quiz = (window.allQuizzes || []).find(q => q.slug === slug);
     const title = quiz?.title || slug.replace(/-/g, ' ').toUpperCase();
     const category = quiz?.category || 'classic';
+    const colors = {classic:'#10b981', thematic:'#3b82f6', mini:'#a855f7', logo:'#f59e0b'};
     const categoryLabels = {
         classic:  'Classic Football Quiz',
         thematic: 'Θεματικό Football Quiz',
         mini:     'Mini Football Quiz',
         logo:     'Logo Football Quiz'
     };
+    prepareCategory(category, category === 'thematic' ? 'ΘΕΜΑΤΙΚΑ QUIZ' : category.toUpperCase() + ' QUIZ', colors[category]);
+    const label = categoryLabels[category] || 'Football Quiz';
+    document.getElementById('lobby-meta').textContent = quiz ? label + ' · ' + quiz.totalQuestions + ' ερωτήσεις' : label;
     const titleEl = document.getElementById('lobby-quiz-title');
     const descEl  = document.getElementById('seo-description');
     if (titleEl) titleEl.innerText = title;
@@ -999,12 +1009,16 @@ function showWinner(name, finalScoreText) {
     if (couch.read("footQuiz_muted") !== "true") sfxWin.play().catch(e => console.log(e));
 
     document.getElementById('winner-name-display').innerText = name;
-    document.getElementById('winner-score-display').innerText = finalScoreText;
+    document.getElementById('winner-score-display').textContent = players.p1.score + ' – ' + players.p2.score;
+    document.getElementById('penalty-result').hidden = !isPenaltyMode;
+    document.getElementById('final-p1').textContent = players.p1.name;
+    document.getElementById('final-p2').textContent = players.p2.name;
     
     goToPage('page-winner');
     couch.finish(selectedQuizFile);
+    suggestQuizzes();
 
-    setTimeout(() => {
+    donationTimer = setTimeout(() => {
         const modal = document.getElementById('donate-modal');
         const modalContent = document.getElementById('donate-modal-content');
         
@@ -1363,6 +1377,12 @@ setupAutocomplete('tp-input');
 
 // 🔥 ΒΑΛΕ ΑΥΤΟ ΣΤΟ ΤΕΛΟΣ ΤΟΥ ΑΡΧΕΙΟΥ, ΕΞΩ ΑΠΟ ΟΛΕΣ ΤΙΣ ΑΛΛΕΣ ΣΥΝΑΡΤΗΣΕΙΣ
 function openCategory(categorySlug, titleText, colorHex) {
+    if (!menuReady) return;
+    prepareCategory(categorySlug, titleText, colorHex);
+    goToPage('page-quiz-list');
+}
+
+function prepareCategory(categorySlug, titleText, colorHex) {
     console.log("Testing button: openCategory clicked for " + categorySlug); 
     
     selectedMenuCategory = categorySlug;
@@ -1379,8 +1399,7 @@ function openCategory(categorySlug, titleText, colorHex) {
         titleEl.style.color = colorHex;
     }
 
-    renderFilteredQuizzes();
-    goToPage('page-quiz-list');
+
 }
 
 // beforeunload handler — ενεργό μόνο κατά τη διάρκεια παιχνιδιού
@@ -1544,3 +1563,30 @@ function attachMarks(list,quizzes){
 
 return {read, completed, finish, fresh, hasNew, showProgress, attachMarks, resetFlip, firstTurn:()=>draw===1?'p2':'p1'};
 })();
+
+
+function suggestQuizzes() {
+    const current = allQuizzes.find(q => q.slug === selectedQuizFile);
+    document.getElementById('finished-title').textContent = current?.title || quizData.quizTitle;
+    const list = document.getElementById('next');
+    list.replaceChildren();
+    const rank = q => 2 * Number(!couch.completed.has(q.slug)) + Number(q.category === current?.category);
+    const date = q => Date.parse(q.publishedAt || q.createdAt) || 0;
+    const picks = allQuizzes.filter(q => q.isPublished && q.slug !== selectedQuizFile)
+        .sort((a,b) => rank(b) - rank(a) || date(b) - date(a)).slice(0,3);
+    document.getElementById('next-heading').hidden = !picks.length;
+    for (const q of picks) {
+        const card = document.createElement('button');
+        card.innerHTML = '<i>🏆</i><div><b></b><small></small></div><span>PLAY →</span>';
+        card.querySelector('b').textContent = q.title || q.slug;
+        card.querySelector('small').textContent = q.totalQuestions + ' ερωτήσεις';
+        card.onclick = () => {
+            clearTimeout(donationTimer);
+            for (const id of ['p1','p2']) document.getElementById(id+'-input').value = players[id].name;
+            selectQuiz(q.slug);
+        };
+        list.append(card);
+    }
+}
+
+loadQuizMenu();

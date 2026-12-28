@@ -553,7 +553,7 @@
             .blob { display: none !important; }
         }
     </style>
-    <link rel="stylesheet" href="couch-progress.css?v=1">
+    <link rel="stylesheet" href="couch-progress.css?v=2">
 </head>
 
 <body class="min-h-screen relative pb-40 overflow-x-hidden">
@@ -596,27 +596,38 @@
                 </h2>
             </div>
 
-           <div class="grid grid-cols-2 gap-4 sm:gap-6 w-full max-w-lg relative z-20 mb-8 anim-2">
+           <div id="quiz-loading" role="status" aria-live="polite">
+               <span>Φόρτωση quiz…</span>
+               <button hidden onclick="location.reload()">Δοκιμάστε ξανά</button>
+           </div>
+           <script>
+               window.quizWatch = setTimeout(() => {
+                   const box = document.getElementById('quiz-loading');
+                   box.querySelector('span').textContent = 'Η φόρτωση καθυστερεί.';
+                   box.querySelector('button').hidden = false;
+               }, 10000);
+           </script>
+           <div id="choices" class="grid grid-cols-2 gap-4 sm:gap-6 w-full max-w-lg relative z-20 mb-8 anim-2">
     
-    <button onclick="openCategory('classic', 'CLASSIC QUIZ', '#10b981')" class="glass-panel p-6 sm:p-8 flex flex-col items-center justify-center gap-3 transition-all duration-300 transform hover:!border-emerald-500 hover:text-white hover:!shadow-[0_0_25px_rgba(16,185,129,0.5)] hover:scale-[1.02] relative">
+    <button disabled onclick="openCategory('classic', 'CLASSIC QUIZ', '#10b981')" class="glass-panel p-6 sm:p-8 flex flex-col items-center justify-center gap-3 transition-all duration-300 transform hover:!border-emerald-500 hover:text-white hover:!shadow-[0_0_25px_rgba(16,185,129,0.5)] hover:scale-[1.02] relative">
         <span id="new-badge-classic"></span>
         <span class="text-4xl sm:text-5xl drop-shadow-md">⚽</span>
         <span class="text-xs sm:text-sm font-black tracking-widest uppercase text-white mt-1">CLASSIC QUIZ</span>
     </button>
 
-    <button onclick="openCategory('thematic', 'ΘΕΜΑΤΙΚΑ QUIZ', '#3b82f6')" class="glass-panel p-6 sm:p-8 flex flex-col items-center justify-center gap-3 transition-all duration-300 transform hover:!border-blue-500 hover:text-white hover:!shadow-[0_0_25px_rgba(59,130,246,0.5)] hover:scale-[1.02] relative">
+    <button disabled onclick="openCategory('thematic', 'ΘΕΜΑΤΙΚΑ QUIZ', '#3b82f6')" class="glass-panel p-6 sm:p-8 flex flex-col items-center justify-center gap-3 transition-all duration-300 transform hover:!border-blue-500 hover:text-white hover:!shadow-[0_0_25px_rgba(59,130,246,0.5)] hover:scale-[1.02] relative">
         <span id="new-badge-thematic"></span>
         <span class="text-4xl sm:text-5xl drop-shadow-md">🎨</span>
         <span class="text-xs sm:text-sm font-black tracking-widest uppercase text-white mt-1">THEMED QUIZ</span>
     </button>
 
-    <button onclick="openCategory('mini', 'MINI QUIZ', '#a855f7')" class="glass-panel p-6 sm:p-8 flex flex-col items-center justify-center gap-3 transition-all duration-300 transform hover:!border-purple-500 hover:text-white hover:!shadow-[0_0_25px_rgba(168,85,247,0.5)] hover:scale-[1.02] relative">
+    <button disabled onclick="openCategory('mini', 'MINI QUIZ', '#a855f7')" class="glass-panel p-6 sm:p-8 flex flex-col items-center justify-center gap-3 transition-all duration-300 transform hover:!border-purple-500 hover:text-white hover:!shadow-[0_0_25px_rgba(168,85,247,0.5)] hover:scale-[1.02] relative">
         <span id="new-badge-mini"></span>
         <span class="text-4xl sm:text-5xl drop-shadow-md">⏱️</span>
         <span class="text-xs sm:text-sm font-black tracking-widest uppercase text-white mt-1">MINI QUIZ</span>
     </button>
 
-    <button onclick="openCategory('logo', 'LOGO QUIZ', '#f59e0b')" class="glass-panel p-6 sm:p-8 flex flex-col items-center justify-center gap-3 transition-all duration-300 transform hover:!border-amber-500 hover:text-white hover:!shadow-[0_0_25px_rgba(245,158,11,0.5)] hover:scale-[1.02] relative">
+    <button disabled onclick="openCategory('logo', 'LOGO QUIZ', '#f59e0b')" class="glass-panel p-6 sm:p-8 flex flex-col items-center justify-center gap-3 transition-all duration-300 transform hover:!border-amber-500 hover:text-white hover:!shadow-[0_0_25px_rgba(245,158,11,0.5)] hover:scale-[1.02] relative">
         <span id="new-badge-logo"></span>
         <span class="text-4xl sm:text-5xl drop-shadow-md">🛡️</span>
         <span class="text-xs sm:text-sm font-black tracking-widest uppercase text-white mt-1">LOGO QUIZ</span>
@@ -715,10 +726,10 @@
             <div class="text-center mb-8 sm:mb-10">
                 <div class="flex items-center gap-2 justify-center mb-2">
                     <span class="block h-px w-8 bg-emerald-500/30"></span>
-                    <span class="text-emerald-400 text-xs uppercase tracking-widest font-semibold"><span id="lobby-quiz-title">Couch Play</span></span>
+                    <span class="text-emerald-400 text-xs uppercase tracking-widest font-semibold"><span id="lobby-meta">Couch Play</span></span>
                     <span class="block h-px w-8 bg-emerald-500/30"></span>
                 </div>
-                <h2 class="font-display text-3xl sm:text-4xl md:text-5xl text-white tracking-wide">ΕΙΣΑΓΕΤΕ NICKNAMES</h2>
+                <h2 id="lobby-quiz-title" class="text-3xl sm:text-4xl md:text-5xl text-white">Couch Play</h2>
             </div>
 
             <div class="flex flex-col md:flex-row gap-4 sm:gap-6 mb-10 w-full max-w-3xl">
@@ -823,34 +834,20 @@
 
         </section>
 
-        <section id="page-winner" class="page-section hidden flex-col items-center justify-center min-h-screen p-6 relative z-50 w-full"
-                 style="background: radial-gradient(circle at center, rgba(245, 158, 11, 0.15) 0%, transparent 60%) !important;">
-            
-            <div class="absolute inset-0 pointer-events-none z-0" style="background-image: radial-gradient(rgba(245,158,11,0.08) 2px, transparent 2px); background-size: 30px 30px; opacity: 0.5;"></div>
-
-            <div class="text-center relative z-10 w-full">
-                <div class="font-display text-7xl sm:text-8xl md:text-[10rem] mb-2 winner-trophy" style="color:var(--gold);">🏆</div>
-                
-                <div class="flex items-center gap-3 justify-center mb-4">
-                    <span class="block h-px w-16 bg-yellow-500/50"></span>
-                    <span class="text-yellow-500 text-sm md:text-base uppercase tracking-[0.3em] font-bold">The Champion</span>
-                    <span class="block h-px w-16 bg-yellow-500/50"></span>
-                </div>
-                
-                <h2 id="winner-name-display" class="font-display text-6xl sm:text-7xl md:text-9xl text-white mb-10 sm:mb-12 tracking-wide winner-glow uppercase">PLAYER 1</h2>
-
-                <div class="glass-panel p-6 sm:p-10 mb-10 sm:mb-12 inline-block min-w-[250px] sm:min-w-[320px] transform transition-transform hover:scale-105"
-                     style="border: 2px solid rgba(245,158,11,.4) !important; box-shadow: 0 0 40px rgba(245, 158, 11, 0.15) !important; background: rgba(5,15,34,.6) !important;">
-                    <p class="text-emerald-400 font-bold uppercase text-xs sm:text-sm tracking-widest mb-4">Τελικό Αποτέλεσμα</p>
-                    <p id="winner-score-display" class="font-display text-6xl sm:text-7xl text-white tracking-wider" style="color: var(--gold);">12 - 10</p>
-                </div>
-
-                <div class="flex justify-center">
-                    <button onclick="goToPage('page-select')" class="btn-yellow text-lg sm:text-2xl px-12 sm:px-16 py-4 sm:py-5 rounded-xl shadow-[0_0_30px_rgba(245,158,11,0.3)]">
-                        ΕΠΙΣΤΡΟΦΗ ΣΤΟ ΜΕΝΟΥ
-                    </button>
-                </div>
+        <section id="page-winner" class="page-section hidden relative z-10">
+            <header>COUCH PLAY &nbsp; / &nbsp; <span id="finished-title"></span></header>
+            <div class="cup winner-trophy">🏆</div>
+            <b>THE CHAMPION</b>
+            <h2 id="winner-name-display"></h2>
+            <div class="score">
+                <strong id="final-p1"></strong>
+                <em id="winner-score-display"></em>
+                <strong id="final-p2"></strong>
             </div>
+            <p id="penalty-result" hidden>Νίκη στα πέναλτι</p>
+            <button class="menu" onclick="goToPage('page-select')">ΕΠΙΣΤΡΟΦΗ ΣΤΟ ΜΕΝΟΥ</button>
+            <h3 id="next-heading">Πάμε για άλλο ένα;</h3>
+            <div id="next"></div>
         </section>
     </main>
     </div>
@@ -1305,7 +1302,7 @@
     </script>
 
     <script src="../sound.js"></script>
-    <script src="script-couch.js?v=13"></script>
+    <script src="script-couch.js?v=14"></script>
     <script src="../announcements.js"></script>
 </body>
 </html>
