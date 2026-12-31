@@ -9,7 +9,10 @@ require('dotenv').config();
 const app = express();
 const prisma = new PrismaClient();
 const PORT = process.env.PORT || 5000;
-const JWT_SECRET = process.env.JWT_SECRET || 'footquiz-admin-secret-2024';
+const JWT_SECRET = process.env.JWT_SECRET;
+if (!JWT_SECRET || JWT_SECRET.trim().length < 32) {
+  throw new Error('JWT_SECRET missing or too short. Check backend/.env before starting.');
+}
 
 // Middleware
 app.use(cors({
@@ -18,6 +21,16 @@ app.use(cors({
   allowedHeaders: ['Content-Type', 'Authorization']
 }));
 app.use(express.json());
+
+require('./public-pages')(app, prisma);
+
+// Public game endpoints only expose published quizzes. Editors can still preview drafts.
+function mayPreview(req) {
+  const match = /^Bearer (.+)$/.exec(req.get('Authorization') || '');
+  if (!match) return false;
+  try { jwt.verify(match[1], JWT_SECRET); return true; }
+  catch { return false; }
+}
 
 // TEST ROUTE
 app.get('/api/test', (req, res) => {
@@ -375,7 +388,8 @@ app.get('/api/health', (req, res) => {
 // 2. GET RANDOM QUESTION
 app.get('/api/questions/random', async (req, res) => {
   try {
-    const questions = await prisma.question.findMany();
+    const published = await prisma.quiz.findMany({where:{isPublished:true},select:{slug:true}});
+    const questions = await prisma.question.findMany({where:{quizSlug:{in:published.map(q=>q.slug)}}});
     if (questions.length === 0) return res.status(404).json({ error: 'Δεν βρέθηκαν ερωτήσεις στη βάση.' });
 
     const randomIndex = Math.floor(Math.random() * questions.length);
@@ -393,6 +407,11 @@ app.get('/api/questions/random', async (req, res) => {
 app.get('/api/quiz/:slug', async (req, res) => {
   try {
     const slug = req.params.slug;
+    res.set('Cache-Control', 'private, no-store');
+    const quizInfo = await prisma.quiz.findUnique({where:{slug}});
+    if (!quizInfo || (!quizInfo.isPublished && !mayPreview(req))) {
+      return res.status(404).json({error:'Το quiz δεν βρέθηκε.'});
+    }
     const questions = await prisma.question.findMany({ 
         where: { quizSlug: slug },
         orderBy: { boardOrder: 'asc' }
@@ -401,7 +420,7 @@ app.get('/api/quiz/:slug', async (req, res) => {
     if (questions.length === 0) return res.status(404).json({ error: 'Το επεισόδιο δεν βρέθηκε.' });
 
     // Φέρνουμε το πραγματικό title του quiz από τον πίνακα Quiz
-    const quizInfo = await prisma.quiz.findUnique({ where: { slug: slug } });
+
 
     const categoriesMap = {};
     questions.forEach(q => {
@@ -442,6 +461,10 @@ app.post('/api/quiz/validate', async (req, res) => {
 
   try {
     const question = await prisma.question.findUnique({ where: { id: parseInt(questionId) } });
+    if (question?.quizSlug && !mayPreview(req)) {
+      const published = await prisma.quiz.findFirst({where:{slug:question.quizSlug,isPublished:true},select:{id:true}});
+      if (!published) return res.status(404).json({error:'Η ερώτηση δεν βρέθηκε.'});
+    }
     if (!question) return res.status(404).json({ error: 'Η ερώτηση δεν βρέθηκε.' });
     // Πρόσθεσε αυτό για να δούμε τι ακριβώς έχουμε στα χέρια μας
     console.log("--- FULL QUESTION OBJECT FROM DB ---");

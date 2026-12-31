@@ -10,7 +10,7 @@
 // ==========================================
 
 (function () {
-    const CURRENT_PAGE = window.location.pathname.includes('/couch-play/') ? 'couch-play' : 'home';
+    const CURRENT_PAGE = /^\/(couch-play|quiz)\//.test(window.location.pathname) ? 'couch-play' : 'home';
     const STORAGE_PREFIX = 'fq_announcement_dismissed_';
 
     const TYPE_META = {

@@ -16,11 +16,11 @@ let playedPenaltyIds = [];
 window.allQuizzes = [];
 let selectedMenuCategory = 'classic'; // classic, thematic, mini, logo
 
-const sfxClick = new Audio('sounds/click.mp3');
-const sfxCorrect = new Audio('sounds/correct.MP3'); 
-const sfxWrong = new Audio('sounds/wrong.mp3');
-const sfxX2 = new Audio('sounds/x2.wav');
-const sfxWin = new Audio('sounds/win.mp3');
+const sfxClick = new Audio('/couch-play/sounds/click.mp3');
+const sfxCorrect = new Audio('/couch-play/sounds/correct.MP3');
+const sfxWrong = new Audio('/couch-play/sounds/wrong.mp3');
+const sfxX2 = new Audio('/couch-play/sounds/x2.wav');
+const sfxWin = new Audio('/couch-play/sounds/win.mp3');
 
 sfxCorrect.volume = 0.4;
 sfxWrong.volume = 0.4;
@@ -32,10 +32,22 @@ sfxClick.volume = 0.4;
 let menuReady = false;
 let donationTimer;
 
+const quizPath = slug => '/quiz/' + encodeURIComponent(slug) + '/';
+function currentSlug() {
+    const match = location.pathname.match(/^\/quiz\/([^/]+)\/?$/);
+    return match ? decodeURIComponent(match[1]) : new URLSearchParams(location.search).get('quiz');
+}
+function previewHeaders() {
+    const token = couch.read('adminToken');
+    return token && allQuizzes.some(q => q.slug === selectedQuizFile && !q.isPublished)
+        ? {Authorization:'Bearer ' + token} : {};
+}
 function restoreMenu() {
     if (!menuReady) return;
-    const slug = new URLSearchParams(location.search).get('quiz');
+    const slug = currentSlug();
     if (slug && allQuizzes.some(q => q.slug === slug)) {
+        if (allQuizzes.some(q=>q.slug===slug && q.isPublished) && location.pathname !== quizPath(slug))
+            history.replaceState({quiz:slug}, '', quizPath(slug));
         selectedQuizFile = slug;
         populateSEOLobby(slug);
         goToPage('page-names');
@@ -92,7 +104,7 @@ async function loadQuizMenu() {
     updateCategoryBadges();
     box.hidden = true;
     document.querySelectorAll('#choices button').forEach(button => button.disabled = false);
-    if (location.search) restoreMenu();
+    if (currentSlug()) restoreMenu();
 }
 
 // 🔥 "NEW" BADGE
@@ -216,7 +228,7 @@ function renderFilteredQuizzes() {
         }
 
         html += `
-            <div class="episode"><button onclick="selectQuiz('${quiz.slug}')" class="flex justify-between items-center glass-panel ${theme.border} ${theme.glow} transition-all duration-300 p-4 w-full transform hover:scale-[1.02]">
+            <div class="episode"><a href="${quiz.isPublished ? quizPath(quiz.slug) : '/couch-play/?quiz='+encodeURIComponent(quiz.slug)}" class="flex justify-between items-center glass-panel ${theme.border} ${theme.glow} transition-all duration-300 p-4 w-full transform hover:scale-[1.02]">
                 <div class="flex items-center text-left flex-1 pr-4">
                     <div class="w-12 h-12 rounded-xl ${theme.bgIcon} flex items-center justify-center mr-4 shrink-0 shadow-inner">
                         ${iconHtml}
@@ -227,12 +239,19 @@ function renderFilteredQuizzes() {
                     </div>
                 </div>
                 <span class="${theme.text} font-black shrink-0 text-sm tracking-wider transition-transform duration-300 group-hover:translate-x-1">PLAY →</span>
-            </button>
+            </a>
             <button type="button" class="mark-quiz" aria-pressed="${couch.completed.has(quiz.slug)}"><span aria-hidden="true">✓</span></button>
             </div>
         `;
     });
     listContainer.innerHTML = html;
+    listContainer.querySelectorAll('.episode > a').forEach((a,i)=>{
+        a.onclick = event => {
+            if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+            event.preventDefault();
+            selectQuiz(filtered[i].slug);
+        };
+    });
     couch.attachMarks(listContainer, filtered);
 }
 
@@ -242,13 +261,18 @@ function goToPage(pageId) {
         sfxWin.pause();
         sfxWin.currentTime = 0;
     }
-    history.replaceState(history.state, '', '#' + pageId);
+    if (pageId !== 'page-names') history.replaceState(history.state, '', '#' + pageId);
     if (pageId === 'page-names') couch.resetFlip();
     if (pageId === 'page-quiz-list') {
-        history.replaceState(null, '', location.pathname);
+        history.replaceState(null, '', '/couch-play/');
         renderFilteredQuizzes();
     }
-    if (pageId === 'page-select') history.replaceState(null, '', location.pathname + '#page-select');
+    if (pageId === 'page-select' || pageId === 'page-quiz-list') {
+        document.title = 'FootQuiz - Couch Play';
+        if (pageId === 'page-select') history.replaceState(null, '', '/couch-play/');
+    }
+    const canonical = document.querySelector('link[rel="canonical"]');
+    if (canonical) canonical.href = 'https://footquiz.gr' + location.pathname;
     window.scrollTo(0,0);
 
     document.querySelectorAll('.page-section').forEach(s => s.classList.remove('active'));
@@ -288,7 +312,8 @@ function populateSEOLobby(slug) {
 // ─── ΕΠΙΛΟΓΗ ΚΟΥΙΖ ─────────────────────────────────────────────────────────
 function selectQuiz(slug) {
     selectedQuizFile = slug;
-    history.pushState({ quiz: slug }, '', `?quiz=${slug}`);
+    const published = allQuizzes.some(q=>q.slug===slug && q.isPublished);
+    history.pushState({quiz:slug}, '', published ? quizPath(slug) : '/couch-play/?quiz='+encodeURIComponent(slug));
     populateSEOLobby(slug);
     
     // 1. ΕΛΕΓΧΟΣ ΓΙΑ ΤΟ APP PROMO
@@ -347,7 +372,7 @@ async function initGame() {
     document.getElementById('penalty-board').classList.add('hidden');
 
     try {
-        const response = await fetch(`/api/quiz/${selectedQuizFile}`);
+        const response = await fetch(`/api/quiz/${encodeURIComponent(selectedQuizFile)}`, {headers:previewHeaders()});
         if (!response.ok) throw new Error(`Server returned ${response.status}`);
         quizData = await response.json();
         document.getElementById('quiz-main-title').innerText = quizData.quizTitle;
@@ -530,7 +555,7 @@ async function openQ(btn, catName, index) {
     try {
         const response = await fetch('/api/quiz/validate', {
             method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
+            headers: { ...previewHeaders(), 'Content-Type': 'application/json' },
             body: JSON.stringify({ questionId: currentQuestion.id, playerAnswer: "INIT" })
         });
         const data = await response.json();
@@ -662,7 +687,7 @@ async function checkWhoAmIAnswer() {
     try {
         const response = await fetch('/api/quiz/validate', {
             method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
+            headers: { ...previewHeaders(), 'Content-Type': 'application/json' },
             body: JSON.stringify({ questionId: currentQuestion.id, playerAnswer: playerAns })
         });
         const data = await response.json();
@@ -920,7 +945,7 @@ async function checkGuessScore() {
     try {
         const response = await fetch('/api/quiz/validate', {
             method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
+            headers: { ...previewHeaders(), 'Content-Type': 'application/json' },
             body: JSON.stringify({ questionId: currentQuestion.id, playerAnswer })
         });
         const data = await response.json();
@@ -949,7 +974,7 @@ async function guess5050(idx) {
     try {
         const response = await fetch('/api/quiz/validate', {
             method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
+            headers: { ...previewHeaders(), 'Content-Type': 'application/json' },
             body: JSON.stringify({ questionId: currentQuestion.id, playerAnswer: chosen })
         });
         const data = await response.json();

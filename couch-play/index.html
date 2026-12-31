@@ -1,19 +1,19 @@
 <!DOCTYPE html>
-<html lang="el">
+<html lang="el" data-quiz-template>
 <head>
     <meta charset="UTF-8">
     <script src="/consent.js"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="google-adsense-account" content="ca-pub-7405954812447460">
     <title>FootQuiz - Couch Play</title>
-    <link rel="icon" type="image/png" href="../global-images/logo.png">
-    <link rel="stylesheet" href="tailwind-built.css?v=1">
+    <link rel="icon" type="image/png" href="/global-images/logo.png">
+    <link rel="stylesheet" href="/couch-play/tailwind-built.css?v=1">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="style.css?v=11">   
+    <link rel="stylesheet" href="/couch-play/style.css?v=11">
 
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7405954812447460" crossorigin="anonymous"></script>
     
@@ -553,7 +553,7 @@
             .blob { display: none !important; }
         }
     </style>
-    <link rel="stylesheet" href="couch-progress.css?v=2">
+    <link rel="stylesheet" href="/couch-play/couch-progress.css?v=3">
 </head>
 
 <body class="min-h-screen relative pb-40 overflow-x-hidden">
@@ -563,16 +563,27 @@
     <div class="bg-ball">⚽</div>
 
     <div class="w-full max-w-[1600px] mx-auto min-h-screen flex justify-center px-2 lg:px-4">
+               <div id="quiz-loading" role="status" aria-live="polite">
+               <span>Φόρτωση quiz…</span>
+               <button hidden onclick="location.reload()">Δοκιμάστε ξανά</button>
+           </div>
+           <script>
+               window.quizWatch = setTimeout(() => {
+                   const box = document.getElementById('quiz-loading');
+                   box.querySelector('span').textContent = 'Η φόρτωση καθυστερεί.';
+                   box.querySelector('button').hidden = false;
+               }, 10000);
+           </script>
     <main class="w-full max-w-5xl mx-auto flex flex-col items-center relative z-10">
 
         <section id="page-select" class="page-section active flex-col items-center justify-center min-h-screen p-5 relative z-10 w-full">
 
             <div class="fixed top-4 left-4 lg:left-6 flex items-center gap-2 z-[100]">
-                <a href="../index.html" class="nav-back">
+                <a href="/index.html" class="nav-back">
                     <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"/></svg>
                     Πίσω
                 </a>
-                <a href="rules.html" class="nav-rules">
+                <a href="/couch-play/rules.html" class="nav-rules">
                     📖 Rules
                 </a>
             </div>
@@ -580,7 +591,7 @@
             <div class="anim-1 flex flex-col items-center mb-6 -mt-4">
                 <div class="relative">
                     <div class="absolute inset-0" style="filter:blur(70px);background:radial-gradient(circle,rgba(16,185,129,.22),transparent 70%);transform:scale(1.3);"></div>
-                    <img src="../global-images/logov1-removebg-preview3.png" alt="FootQuiz Logo"
+                    <img src="/global-images/logov1-removebg-preview3.png" alt="FootQuiz Logo"
                          class="relative w-[200px] sm:w-[260px] md:w-[320px] h-auto brightness-0 invert object-contain drop-shadow-2xl">
                 </div>
                 <div class="flex items-center gap-2 -mt-1 mb-1">
@@ -596,17 +607,6 @@
                 </h2>
             </div>
 
-           <div id="quiz-loading" role="status" aria-live="polite">
-               <span>Φόρτωση quiz…</span>
-               <button hidden onclick="location.reload()">Δοκιμάστε ξανά</button>
-           </div>
-           <script>
-               window.quizWatch = setTimeout(() => {
-                   const box = document.getElementById('quiz-loading');
-                   box.querySelector('span').textContent = 'Η φόρτωση καθυστερεί.';
-                   box.querySelector('button').hidden = false;
-               }, 10000);
-           </script>
            <div id="choices" class="grid grid-cols-2 gap-4 sm:gap-6 w-full max-w-lg relative z-20 mb-8 anim-2">
     
     <button disabled onclick="openCategory('classic', 'CLASSIC QUIZ', '#10b981')" class="glass-panel p-6 sm:p-8 flex flex-col items-center justify-center gap-3 transition-all duration-300 transform hover:!border-emerald-500 hover:text-white hover:!shadow-[0_0_25px_rgba(16,185,129,0.5)] hover:scale-[1.02] relative">
@@ -763,16 +763,16 @@
             </div>
 
             <div class="toss">
-                <button id="flip" type="button" aria-describedby="winner">
+                <button disabled id="flip" type="button" aria-describedby="winner">
                     <span class="stage" aria-hidden="true"><span id="coin">
-                        <span class="side"><img src="../global-images/logov1-removebg-preview3.png" alt=""><b>P1</b></span>
-                        <span class="side red"><img src="../global-images/logov1-removebg-preview3.png" alt=""><b>P2</b></span>
+                        <span class="side"><img src="/global-images/logov1-removebg-preview3.png" alt=""><b>P1</b></span>
+                        <span class="side red"><img src="/global-images/logov1-removebg-preview3.png" alt=""><b>P2</b></span>
                     </span></span>
                     <span id="flip-label">COIN FLIP</span>
                 </button>
                 <p id="winner" role="status">Χωρίς κλήρωση ξεκινά ο Player 1.</p>
             </div>
-            <button id="start" class="btn-yellow text-xl sm:text-2xl px-12 sm:px-16 py-4 sm:py-5 rounded-xl w-full max-w-xs">⚽ START MATCH</button>
+            <button disabled id="start" class="btn-yellow text-xl sm:text-2xl px-12 sm:px-16 py-4 sm:py-5 rounded-xl w-full max-w-xs">⚽ START MATCH</button>
         </section>
 
         <section id="page-game" class="page-section hidden flex-col items-center min-h-screen p-2 sm:p-4 md:p-8 relative z-10 pt-14 sm:pt-16 w-full">
@@ -1219,11 +1219,11 @@
 
     <footer class="absolute bottom-0 left-0 z-10 w-full text-center py-8 px-5" style="border-top:1px solid rgba(255,255,255,.05);background:rgba(10,25,49,.7);">
         <div class="flex flex-wrap justify-center gap-3 sm:gap-5 mb-4 text-xs font-semibold uppercase tracking-widest text-gray-600">
-            <a href="../how-to-play.html" class="hover:text-emerald-400 transition-colors">How to Play</a>
-            <a href="../about.html"       class="hover:text-emerald-400 transition-colors">About Us</a>
-            <a href="../blog.html"        class="hover:text-emerald-400 transition-colors">Blog</a>
-            <a href="../privacy.html"     class="hover:text-emerald-400 transition-colors">Privacy Policy</a>
-            <a href="../faq.html"         class="hover:text-emerald-400 transition-colors">FAQ</a>
+            <a href="/how-to-play.html" class="hover:text-emerald-400 transition-colors">How to Play</a>
+            <a href="/about.html"       class="hover:text-emerald-400 transition-colors">About Us</a>
+            <a href="/blog.html"        class="hover:text-emerald-400 transition-colors">Blog</a>
+            <a href="/privacy.html"     class="hover:text-emerald-400 transition-colors">Privacy Policy</a>
+            <a href="/faq.html"         class="hover:text-emerald-400 transition-colors">FAQ</a>
         </div>
         <p class="text-gray-700 text-xs">&copy; 2026 FootQuiz. All rights reserved.</p>
         <p class="text-gray-800 text-[10px] mt-1 max-w-xl mx-auto">All logos and brands are property of their respective owners and are used for identification purposes only.</p>
@@ -1231,7 +1231,7 @@
     </footer>
 
     <div id="site-notice" role="region" aria-label="Στατιστικά επισκεψιμότητας" hidden class="fixed left-1/2 w-[92%] max-w-3xl p-4 sm:p-5 rounded-2xl z-[9999] flex flex-col md:flex-row justify-between items-center gap-4 shadow-2xl transform -translate-x-1/2 translate-y-32 opacity-0 pointer-events-none transition-all duration-700 ease-out" style="bottom:20px;backdrop-filter:blur(16px);">
-        <div class="text-xs sm:text-sm text-gray-400 text-center md:text-left leading-relaxed">Να χρησιμοποιήσουμε cookies του Google Analytics για να μετράμε επισκέψεις και χρήση των κουίζ; Μπορείς να παίξεις και με απόρριψη. <a href="../privacy.html" class="text-emerald-400 hover:underline font-semibold">Πολιτική Απορρήτου</a>.</div>
+        <div class="text-xs sm:text-sm text-gray-400 text-center md:text-left leading-relaxed">Να χρησιμοποιήσουμε cookies του Google Analytics για να μετράμε επισκέψεις και χρήση των κουίζ; Μπορείς να παίξεις και με απόρριψη. <a href="/privacy.html" class="text-emerald-400 hover:underline font-semibold">Πολιτική Απορρήτου</a>.</div>
         <div class="flex items-center gap-3 w-full md:w-auto justify-center flex-shrink-0">
             <button id="decline-btn" class="px-5 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider text-gray-400 hover:text-white transition-colors cursor-pointer" style="border:1px solid rgba(255,255,255,.08);">ΑΠΟΡΡΙΨΗ</button>
             <button id="accept-btn" class="px-6 py-2.5 rounded-xl text-xs font-black uppercase tracking-wider text-black cursor-pointer transition-transform hover:scale-105 active:scale-95" style="background:var(--emerald);box-shadow:0 0 20px rgba(16,185,129,.3);">ΑΠΟΔΟΧΗ</button>
@@ -1301,8 +1301,8 @@
         };
     </script>
 
-    <script src="../sound.js"></script>
-    <script src="script-couch.js?v=14"></script>
-    <script src="../announcements.js"></script>
+    <script src="/sound.js"></script>
+    <script src="/couch-play/script-couch.js?v=15"></script>
+    <script src="/announcements.js?v=32"></script>
 </body>
 </html>
