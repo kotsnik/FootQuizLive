@@ -101,3 +101,32 @@
 @media(max-width:640px){#next{grid-template-columns:1fr;gap:9px}#next button{grid-template-columns:auto 1fr auto;text-align:left;align-items:center;justify-items:start;padding:12px}#page-winner .cup{font-size:54px}#page-winner .menu{margin:18px auto 27px}}
 
 #quiz-loading:not([hidden]){position:fixed;top:76px;left:50%;transform:translateX(-50%);z-index:110;background:#071428;padding:10px 18px;border-radius:12px;width:max-content;max-width:92%;box-shadow:0 6px 24px #0005}
+
+/* Release date context for the quiz list and the match setup. */
+.quiz-date-note {
+    display:flex;
+    align-items:baseline;
+    gap:8px;
+    max-width:435px;
+    margin:17px auto 0;
+    color:#b1c2d7;
+    font-size:13px;
+    line-height:1.55;
+    text-align:left;
+    text-wrap:pretty;
+}
+.quiz-date-note i {
+    flex:none;
+    width:15px;
+    height:15px;
+    border:1.3px solid currentColor;
+    border-radius:50%;
+    color:#49dbb4;
+    font:bold 11px/13px Arial,sans-serif;
+    text-align:center;
+}
+#page-names .quiz-date-note { max-width:min(100%,365px); }
+#quiz-date-reference.has-date { font-weight:700; color:#d9e7f8; white-space:nowrap; }
+@media (max-width:500px) {
+    .quiz-date-note { font-size:12.5px; }
+}

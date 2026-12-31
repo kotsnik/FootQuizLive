@@ -298,6 +298,20 @@ function populateSEOLobby(slug) {
     prepareCategory(category, category === 'thematic' ? 'ΘΕΜΑΤΙΚΑ QUIZ' : category.toUpperCase() + ' QUIZ', colors[category]);
     const label = categoryLabels[category] || 'Football Quiz';
     document.getElementById('lobby-meta').textContent = quiz ? label + ' · ' + quiz.totalQuestions + ' ερωτήσεις' : label;
+    // Some special quizzes use releaseDate for a partner credit.
+    const reference = document.getElementById('quiz-date-reference');
+    if (reference) {
+        const date = String(quiz?.releaseDate || '').trim();
+        const match = /^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(date);
+        let valid = false;
+        if (match) {
+            const [, day, month, year] = match.map(Number);
+            const parsed = new Date(Date.UTC(year, month - 1, day));
+            valid = parsed.getUTCFullYear() === year && parsed.getUTCMonth() === month - 1 && parsed.getUTCDate() === day;
+        }
+        reference.textContent = valid ? 'στις ' + date : 'όταν κυκλοφόρησε το quiz';
+        reference.classList.toggle('has-date', valid);
+    }
     const titleEl = document.getElementById('lobby-quiz-title');
     const descEl  = document.getElementById('seo-description');
     if (titleEl) titleEl.innerText = title;

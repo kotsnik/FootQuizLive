@@ -553,7 +553,7 @@
             .blob { display: none !important; }
         }
     </style>
-    <link rel="stylesheet" href="/couch-play/couch-progress.css?v=3">
+    <link rel="stylesheet" href="/couch-play/couch-progress.css?v=4">
 </head>
 
 <body class="min-h-screen relative pb-40 overflow-x-hidden">
@@ -710,6 +710,7 @@
             <div class="text-center mb-8">
                 <h2 id="category-title-ui" class="font-display text-4xl sm:text-5xl tracking-wide text-emerald-400">CLASSIC QUIZ</h2>
                 <p id="category-copy"></p>
+                <p class="quiz-date-note"><i aria-hidden="true">i</i><span>Οι ερωτήσεις και οι απαντήσεις βασίζονται στα δεδομένα που ίσχυαν όταν κυκλοφόρησε το κάθε quiz.</span></p>
             </div>
 
             <div id="completion" class="w-full max-w-xl mx-auto"></div>
@@ -773,6 +774,7 @@
                 <p id="winner" role="status">Χωρίς κλήρωση ξεκινά ο Player 1.</p>
             </div>
             <button disabled id="start" class="btn-yellow text-xl sm:text-2xl px-12 sm:px-16 py-4 sm:py-5 rounded-xl w-full max-w-xs">⚽ START MATCH</button>
+            <p class="quiz-date-note"><i aria-hidden="true">i</i><span>Οι ερωτήσεις και οι απαντήσεις βασίζονται στα δεδομένα που ίσχυαν <span id="quiz-date-reference">όταν κυκλοφόρησε το quiz</span>.</span></p>
         </section>
 
         <section id="page-game" class="page-section hidden flex-col items-center min-h-screen p-2 sm:p-4 md:p-8 relative z-10 pt-14 sm:pt-16 w-full">
@@ -1302,7 +1304,7 @@
     </script>
 
     <script src="/sound.js"></script>
-    <script src="/couch-play/script-couch.js?v=15"></script>
+    <script src="/couch-play/script-couch.js?v=16"></script>
     <script src="/announcements.js?v=32"></script>
 </body>
 </html>
