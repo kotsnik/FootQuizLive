@@ -54,6 +54,7 @@ module.exports = function register(app, db, root = '/var/www/footquiz') {
     <meta property="og:image" content="${origin}/global-images/logo.png">`;
             if (!template.includes('data-quiz-template')) throw Error('Missing 3.2 template');
             const html = template
+                .replace(/<!-- couch-meta -->[\s\S]*?<!-- \/couch-meta -->/, '')
                 .replace('<!--quiz-brief-->',()=>renderQuizBrief({...quiz,totalQuestions:count},published))
                 .replace('id="page-select" class="page-section active','id="page-select" class="page-section hidden')
                 .replace('id="page-names" class="page-section hidden','id="page-names" class="page-section active')
@@ -78,6 +79,10 @@ module.exports = function register(app, db, root = '/var/www/footquiz') {
                 else if (!loc.startsWith(origin+'/quiz/')) entries.push(entry);
             }
             if (!entries.length) throw Error('Invalid sitemap template');
+            const rules = origin + '/couch-play/rules.html';
+            if (!entries.some(entry => entry.includes('<loc>'+rules+'</loc>'))) {
+                entries.push('<url><loc>'+rules+'</loc><priority>0.7</priority></url>');
+            }
             entries.push(...await articleEntries(root,articles));
             const quizzes = await db.quiz.findMany({where:{isPublished:true},select:{slug:true},orderBy:{slug:'asc'}});
             for (const q of quizzes) entries.push('<url><loc>'+escape(origin+routes(q.slug))+'</loc></url>');
