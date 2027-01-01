@@ -385,9 +385,19 @@
         ::-webkit-scrollbar { width: 5px; }
         ::-webkit-scrollbar-track { background: var(--navy-900); }
         ::-webkit-scrollbar-thumb { background: rgba(16,185,129,.25); border-radius: 3px; }
-    </style>
-</head>
+    
 
+.section-divider span{color:#a7c3d6!important}main header p, .step-body,.qt-body,.notes p,.more{color:#c1cfdf!important;font-size:16px;line-height:1.6}
+.step-title,.qt-title,.notes h2{line-height:1.2;font-weight:700;letter-spacing:0;margin-bottom:10px}
+.qt-title{font-size:20px}.qt-body{font-size:15px}b,.more a{color:#52e2b4}
+.notes{margin-top:32px;padding:24px;border-radius:20px;background:#102441;border:1px solid #ffffff17}
+.notes h2{font-size:22px}.notes p,.more{margin-top:16px}.more{text-align:center;font-size:14px}.more a{display:inline-block;margin-top:8px;text-decoration:underline}
+main{padding-bottom:54px!important}footer p{color:#94a3b8!important}
+@media(max-width:540px){.step-title{font-size:20px}.step-body,.notes p{font-size:15px}.step-card{padding:16px}main header p{max-width:320px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+
+</style>
+</head>
 <body class="min-h-screen flex flex-col relative overflow-x-hidden">
 
     <!-- ── AMBIENT BACKGROUND ── -->
@@ -398,7 +408,7 @@
     <!-- ════════════════════════════════════════════
          HAMBURGER  (ID preserved)
     ════════════════════════════════════════════ -->
-    <button id="menu-btn" class="fixed top-4 left-4 z-[100] p-2.5 cursor-pointer shadow-lg">
+    <button aria-label="Μενού" id="menu-btn" class="fixed top-4 left-4 z-[100] p-2.5 cursor-pointer shadow-lg">
         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 6h16M4 12h16M4 18h16"/>
         </svg>
@@ -413,22 +423,22 @@
     <div id="side-menu" class="fixed inset-y-0 left-0 w-72 z-[101] transform -translate-x-full transition-transform duration-300 ease-in-out shadow-2xl flex flex-col text-left">
         <div class="flex items-center justify-between px-6 py-5" style="border-bottom:1px solid rgba(16,185,129,.1);">
             <span class="font-display text-2xl tracking-widest text-white">FOOT<span style="color:var(--emerald)">QUIZ</span></span>
-            <button id="close-menu-btn" class="text-gray-500 hover:text-emerald-400 transition-colors p-1 cursor-pointer">
+            <button aria-label="Κλείσιμο μενού" id="close-menu-btn" class="text-gray-500 hover:text-emerald-400 transition-colors p-1 cursor-pointer">
                 <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"/>
                 </svg>
             </button>
         </div>
         <nav class="flex flex-col p-4 gap-1 mt-3 flex-1">
-            <a href="index.html"            class="flex items-center gap-3 px-4 py-3 rounded-xl font-semibold text-sm uppercase tracking-wider text-gray-400 hover:text-white hover:bg-white/5 transition-all"><span>🏠</span> Main Menu</a>
-            <a href="couch-play/index.html" class="flex items-center gap-3 px-4 py-3 rounded-xl font-semibold text-sm uppercase tracking-wider text-gray-400 hover:text-white hover:bg-white/5 transition-all"><span>🛋️</span> Couch Play</a>
-            <a href="blog.html"             class="flex items-center gap-3 px-4 py-3 rounded-xl font-semibold text-sm uppercase tracking-wider transition-all" style="background:rgba(16,185,129,.08);color:var(--emerald);border:1px solid rgba(16,185,129,.15);"><span>⚽</span> Blog</a>
-          <!--  <a href="coming-soon.html"      class="flex items-center gap-3 px-4 py-3 rounded-xl font-semibold text-sm uppercase tracking-wider text-gray-400 hover:text-white hover:bg-white/5 transition-all"><span>🌍</span> Multiplayer</a> -->
-            <a href="how-to-play.html"      class="flex items-center gap-3 px-4 py-3 rounded-xl font-semibold text-sm uppercase tracking-wider text-gray-400 hover:text-white hover:bg-white/5 transition-all"><span>📖</span> How to Play</a>
-            <a href="about.html"            class="flex items-center gap-3 px-4 py-3 rounded-xl font-semibold text-sm uppercase tracking-wider text-gray-400 hover:text-white hover:bg-white/5 transition-all"><span>📝</span> About Us</a>
-            <a href="faq.html"              class="flex items-center gap-3 px-4 py-3 rounded-xl font-semibold text-sm uppercase tracking-wider text-gray-400 hover:text-white hover:bg-white/5 transition-all"><span>❓</span> FAQ</a>
+            <a href="/"            class="flex items-center gap-3 px-4 py-3 rounded-xl font-semibold text-sm uppercase tracking-wider text-gray-400 hover:text-white hover:bg-white/5 transition-all"><span>🏠</span> Main Menu</a>
+            <a href="/couch-play/" class="flex items-center gap-3 px-4 py-3 rounded-xl font-semibold text-sm uppercase tracking-wider text-gray-400 hover:text-white hover:bg-white/5 transition-all"><span>🛋️</span> Couch Play</a>
+            <a href="/blog.html"             class="flex items-center gap-3 px-4 py-3 rounded-xl font-semibold text-sm uppercase tracking-wider text-gray-400"><span>⚽</span> Blog</a>
+          <!--  <a href="/coming-soon.html"      class="flex items-center gap-3 px-4 py-3 rounded-xl font-semibold text-sm uppercase tracking-wider text-gray-400 hover:text-white hover:bg-white/5 transition-all"><span>🌍</span> Multiplayer</a> -->
+            <a style="color:#34d399" href="/how-to-play.html"      class="flex items-center gap-3 px-4 py-3 rounded-xl font-semibold text-sm uppercase tracking-wider text-gray-400 hover:text-white hover:bg-white/5 transition-all"><span>📖</span> How to Play</a>
+            <a href="/about.html"            class="flex items-center gap-3 px-4 py-3 rounded-xl font-semibold text-sm uppercase tracking-wider text-gray-400 hover:text-white hover:bg-white/5 transition-all"><span>📝</span> About Us</a>
+            <a href="/faq.html"              class="flex items-center gap-3 px-4 py-3 rounded-xl font-semibold text-sm uppercase tracking-wider text-gray-400 hover:text-white hover:bg-white/5 transition-all"><span>❓</span> FAQ</a>
             <div class="mt-auto pt-4" style="border-top:1px solid rgba(255,255,255,.05);">
-                <a href="privacy.html"     class="flex items-center gap-3 px-4 py-3 rounded-xl font-semibold text-sm uppercase tracking-wider text-gray-500 hover:text-gray-300 hover:bg-white/5 transition-all"><span>🔒</span> Privacy Policy</a>
+                <a href="/privacy.html"     class="flex items-center gap-3 px-4 py-3 rounded-xl font-semibold text-sm uppercase tracking-wider text-gray-500 hover:text-gray-300 hover:bg-white/5 transition-all"><span>🔒</span> Privacy Policy</a>
             </div>
         </nav>
     </div>
@@ -445,7 +455,7 @@
                 ΠΩΣ ΝΑ<br><span style="color:var(--emerald);">ΠΑΙΞΕΤΕ</span>
             </h1>
             <p class="text-gray-500 text-sm sm:text-base font-medium max-w-sm mx-auto leading-relaxed anim-2">
-                Ο απόλυτος οδηγός για να ξεκινήσετε το πρώτο σας ματς γνώσεων. Διαβάστε πριν την πρώτη σέντρα!
+                Δύο παίκτες ή δύο ομάδες, μία συσκευή. Στο Couch Play παίζετε χωρίς εγγραφή και χωρίς χρονόμετρο.
             </p>
         </header>
 
@@ -454,7 +464,7 @@
         ════════════════════════════════════════ -->
         <div class="section-divider anim-2">
             <div class="line"></div>
-            <span>🛋️ &nbsp; Couch Play — Βήμα Βήμα</span>
+            <span>🛋️ &nbsp; Το πρώτο σας ματς</span>
             <div class="line"></div>
         </div>
 
@@ -464,11 +474,8 @@
             <div class="timeline-step">
                 <div class="step-bubble">1</div>
                 <div class="step-card">
-                    <span class="step-icon">👥</span>
-                    <h3 class="step-title">Διαλέξτε Ομάδες & Quiz</h3>
-                    <p class="step-body">
-                        Χωριστείτε σε δύο ομάδες (ή παίξτε ένας εναντίον ενός). Στην αρχή, επιλέξτε το Quiz που θέλετε από το μενού — κάθε Quiz έχει διαφορετικό θέμα και δυσκολία. Μετά εισάγετε τα nicknames σας και το ματς αρχίζει!
-                    </p>
+                    <span class="step-icon">⚽</span>
+                    <h3 class="step-title">Διαλέξτε quiz</h3><p class="step-body">Για ερωτήσεις γύρω από το παγκόσμιο ποδόσφαιρο, ξεκινήστε με ένα <b>Classic</b>. Αν προτιμάτε μια συγκεκριμένη ομάδα ή διοργάνωση, διαλέξτε ένα θεματικό quiz.</p>
                 </div>
             </div>
 
@@ -476,11 +483,8 @@
             <div class="timeline-step">
                 <div class="step-bubble">2</div>
                 <div class="step-card">
-                    <span class="step-icon">📋</span>
-                    <h3 class="step-title">Επιλέξτε Ερώτηση από το Ταμπλό</h3>
-                    <p class="step-body">
-                        Παίζετε <strong class="text-white">εναλλάξ</strong>. Η ομάδα που έχει τη σειρά επιλέγει μια κατηγορία και έναν αριθμό πόντων (1, 2 ή 3). Όσο πιο ψηλά ο αριθμός, τόσο πιο δύσκολη η ερώτηση — και τόσο μεγαλύτερη η ανταμοιβή!
-                    </p>
+                    <span class="step-icon">🪙</span>
+                    <h3 class="step-title">Ποιος ξεκινάει;</h3><p class="step-body">Γράψτε τα ονόματά σας. Αν θέλετε κλήρωση, πατήστε <b>Coin Flip</b>. Διαφορετικά, ξεκινά ο Player 1. Πατήστε <b>Start Match</b> για να ανοίξει το ταμπλό.</p>
                 </div>
             </div>
 
@@ -488,11 +492,8 @@
             <div class="timeline-step">
                 <div class="step-bubble">3</div>
                 <div class="step-card">
-                    <span class="step-icon">⏳</span>
-                    <h3 class="step-title">Απαντήστε — Χωρίς Πίεση Χρόνου</h3>
-                    <p class="step-body">
-                        <strong class="text-white">Δεν υπάρχει χρονόμετρο.</strong> Έχετε όση ώρα χρειάζεστε για να σκεφτείτε και να συζητήσετε με την παρέα σας. Ανάλογα με τον τύπο ερώτησης, θα πληκτρολογήσετε την απάντηση ή θα επιλέξετε ανάμεσα σε επιλογές.
-                    </p>
+                    <span class="step-icon">📋</span>
+                    <h3 class="step-title">Διαλέξτε ερώτηση στο ταμπλό</h3><p class="step-body">Παίζετε εναλλάξ. Στη σειρά σας, επιλέξτε κατηγορία και πατήστε έναν αριθμό. Δείχνει πόσους πόντους αξίζει η ερώτηση. Με λάθος απάντηση το σκορ σας μένει ίδιο και παίζει η άλλη ομάδα.</p>
                 </div>
             </div>
 
@@ -501,10 +502,7 @@
                 <div class="step-bubble">4</div>
                 <div class="step-card">
                     <span class="step-icon">🔥</span>
-                    <h3 class="step-title">Χρησιμοποιήστε το x2 Στρατηγικά</h3>
-                    <p class="step-body">
-                        Κάθε ομάδα έχει <strong class="text-white">ΜΙΑ ΜΟΝΟ φορά</strong> την ευκαιρία να χρησιμοποιήσει το κουμπί <strong class="text-white">x2</strong>. Πατήστε το <em>πριν</em> επιλέξετε ερώτηση. Αν απαντήσετε σωστά → διπλάσιοι πόντοι! Χρησιμοποιήστε το με σύνεση.
-                    </p>
+                    <h3 class="step-title">Πότε πατάτε το x2;</h3><p class="step-body">Μία φορά στο ματς, κάθε ομάδα μπορεί να πατήσει <b>x2 πριν διαλέξει ερώτηση</b>. Αν η ερώτηση αξίζει 3 πόντους και απαντήσετε σωστά, παίρνετε 6. Αν κάνετε λάθος, το x2 χάνεται.</p>
                 </div>
             </div>
 
@@ -513,10 +511,7 @@
                 <div class="step-bubble">5</div>
                 <div class="step-card">
                     <span class="step-icon">🏁</span>
-                    <h3 class="step-title">Τέλος & Πέναλτι</h3>
-                    <p class="step-body">
-                        Το παιχνίδι τελειώνει όταν απαντηθούν όλες οι ερωτήσεις του ταμπλό. Αν υπάρξει <strong class="text-white">ισοπαλία</strong>, μπαίνουμε σε <strong class="text-white">Πέναλτι Ξαφνικού Θανάτου</strong> — ερωτήσεις 50/50 εναλλάξ, μέχρι να βγει νικητής!
-                    </p>
+                    <h3 class="step-title">Πώς βγαίνει ο νικητής;</h3><p class="step-body">Όταν τελειώσουν οι ερωτήσεις, κερδίζει η ομάδα με τους περισσότερους πόντους. Σε ισοπαλία πάτε στα <b>πέναλτι</b>. Κάθε ομάδα απαντά σε μία ερώτηση 50/50 ανά γύρο. Αν μόνο η μία απαντήσει σωστά, κερδίζει. Αν και οι δύο απαντήσουν σωστά ή και οι δύο κάνουν λάθος, συνεχίζετε στον επόμενο γύρο.</p>
                 </div>
             </div>
 
@@ -533,106 +528,38 @@
 
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
 
-            <!-- Multiple Choice -->
             <div class="qtype-card qt-emerald">
                 <div class="qt-icon" style="background:rgba(16,185,129,.1);border:1px solid rgba(16,185,129,.2);">📝</div>
-                <h3 class="qt-title text-white">Πολλαπλής Επιλογής</h3>
-                <span class="qt-points" style="color:var(--emerald);">1 – 2 Πόντοι</span>
-                <p class="qt-body">Η κλασική δοκιμασία. Επιλέξτε τη σωστή απάντηση ανάμεσα σε 4 επιλογές. Ιδανική για ζέσταμα!</p>
-            </div>
-
-            <!-- Standard / Open answer -->
-            <div class="qtype-card qt-gold">
+                <h3 class="qt-title text-white">Πολλαπλής επιλογής</h3><p class="qt-body">Διαλέξτε μία από τις τέσσερις απαντήσεις που βλέπετε στην οθόνη.</p></div><div class="qtype-card qt-gold">
                 <div class="qt-icon" style="background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.2);">⌨️</div>
-                <h3 class="qt-title text-white">Ανοιχτή Απάντηση</h3>
-                <span class="qt-points" style="color:var(--gold);">1 – 3 Πόντοι</span>
-                <p class="qt-body">Πληκτρολογήστε ελεύθερα την απάντησή σας. Το σύστημα εμφανίζει τη σωστή και εσείς κρίνετε αν αξίζει πόντο — απαιτεί ειλικρίνεια!</p>
-            </div>
-
-            <!-- Top 5 -->
-            <div class="qtype-card qt-blue">
+                <h3 class="qt-title text-white">Ανοιχτή απάντηση</h3><p class="qt-body">Γράψτε την απάντησή σας. Αν εμφανιστούν δύο πεδία, συμπληρώστε και τα δύο.</p></div><div class="qtype-card qt-blue">
                 <div class="qt-icon" style="background:rgba(59,130,246,.1);border:1px solid rgba(59,130,246,.2);">🏅</div>
-                <h3 class="qt-title text-white">Top 5</h3>
-                <span class="qt-points" style="color:#60a5fa;">1 ή 3 Πόντοι</span>
-                <p class="qt-body">Βρείτε 5 σωστές απαντήσεις. 4/5 → 1 πόντος παρηγοριάς. Και τα 5/5 → 3 πόντοι πλήρης ανταμοιβή!</p>
-            </div>
-
-            <!-- 3-Peat -->
-            <div class="qtype-card qt-purple">
+                <h3 class="qt-title text-white">Top 5</h3><p class="qt-body">Βρείτε πέντε απαντήσεις. Στο δεύτερο λάθος σταματάτε. Με 4/5 παίρνετε 1 πόντο, με 5/5 όλους τους πόντους της ερώτησης.</p></div><div class="qtype-card qt-purple">
                 <div class="qt-icon" style="background:rgba(139,92,246,.1);border:1px solid rgba(139,92,246,.2);">🏆</div>
-                <h3 class="qt-title text-white">3-Peat Mode</h3>
-                <span class="qt-points" style="color:#a78bfa;">3 Πόντοι</span>
-                <p class="qt-body">Συνδέστε 3 κοινά στοιχεία και βρείτε ποιος κρύβεται πίσω τους. Καμία επιλογή — μόνο πληκτρολόγιο και γνώσεις!</p>
-            </div>
-
-            <!-- Higher / Lower -->
-            <div class="qtype-card qt-rose">
+                <h3 class="qt-title text-white">3-Peat</h3><p class="qt-body">Βρείτε τρεις διαφορετικές σωστές απαντήσεις στη σειρά. Ένα λάθος ή μια επανάληψη τερματίζει την προσπάθεια χωρίς πόντους.</p></div><div class="qtype-card qt-rose">
                 <div class="qt-icon" style="background:rgba(244,63,94,.1);border:1px solid rgba(244,63,94,.2);">📈</div>
-                <h3 class="qt-title text-white">Higher / Lower</h3>
-                <span class="qt-points" style="color:#fb7185;">1 – 2 Πόντοι</span>
-                <p class="qt-body">Σας δίνεται ένας αριθμός και πρέπει να μαντέψετε αν η σωστή τιμή είναι ψηλότερα ⬆️ ή χαμηλότερα ⬇️. Στατιστικά γνώσεων στο έπακρο!</p>
-            </div>
-
-            <!-- Who Am I -->
-            <div class="qtype-card qt-cyan">
+                <h3 class="qt-title text-white">Higher / Lower</h3><p class="qt-body">Συγκρίνετε το στατιστικό που ζητά η ερώτηση με τον αριθμό που βλέπετε. Είναι μεγαλύτερο ή μικρότερο;</p></div><div class="qtype-card qt-cyan">
                 <div class="qt-icon" style="background:rgba(6,182,212,.1);border:1px solid rgba(6,182,212,.2);">🕵️</div>
-                <h3 class="qt-title text-white">Who Am I?</h3>
-                <span class="qt-points" style="color:#22d3ee;">1 – 3 Πόντοι</span>
-                <p class="qt-body">Αποκαλύπτονται υπαινιγμοί ένας ένας. Όσο πιο νωρίς μαντέψετε τον παίκτη ή προπονητή, τόσο καλύτερα!</p>
-            </div>
-
-        </div>
-
-        <!-- ════════════════════════════════════════
-             SECTION 3 — MULTIPLAYER COMING SOON
-        ════════════════════════════════════════ -->
-        <div class="section-divider">
-            <div class="line"></div>
-            <span>🌍 &nbsp; Online Multiplayer</span>
-            <div class="line"></div>
-        </div>
-
-        <div class="coming-soon-card">
-            <div class="flex flex-col sm:flex-row sm:items-start gap-5">
-                <!-- Left: text -->
-                <div class="flex-1">
-                    <div class="flex items-center gap-3 mb-3">
-                        <span class="text-3xl">🌍</span>
-                        <div>
-                            <h2 class="font-display text-2xl sm:text-3xl text-white tracking-wide leading-none">ONLINE MULTIPLAYER</h2>
-                            <span class="inline-block mt-1 px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-widest" style="background:rgba(59,130,246,.15);border:1px solid rgba(59,130,246,.25);color:#60a5fa;">Υπό Κατασκευή</span>
-                        </div>
-                    </div>
-                    <p class="text-gray-400 text-sm sm:text-base leading-relaxed mb-5">
-                        Πολύ σύντομα το FootQuiz περνάει στη νέα εποχή. Δημιουργήστε ιδιωτικά <strong class="text-white">Lobbies</strong>, προσκαλέστε φίλους με μοναδικό κωδικό δωματίου και απαντήστε ταυτόχρονα από τις οθόνες των κινητών σας σε πραγματικό χρόνο. Ετοιμαστείτε για το απόλυτο online τουρνουά!
-                    </p>
-                    <!-- Feature pills -->
-                    <div class="flex flex-wrap gap-2">
-                        <span class="text-[11px] font-semibold px-3 py-1 rounded-full" style="background:rgba(59,130,246,.08);border:1px solid rgba(59,130,246,.15);color:rgba(147,197,253,.8);">🔗 Private Rooms</span>
-                        <span class="text-[11px] font-semibold px-3 py-1 rounded-full" style="background:rgba(59,130,246,.08);border:1px solid rgba(59,130,246,.15);color:rgba(147,197,253,.8);">⚡ Real-Time</span>
-                        <span class="text-[11px] font-semibold px-3 py-1 rounded-full" style="background:rgba(59,130,246,.08);border:1px solid rgba(59,130,246,.15);color:rgba(147,197,253,.8);">📱 Mobile First</span>
-                        <span class="text-[11px] font-semibold px-3 py-1 rounded-full" style="background:rgba(59,130,246,.08);border:1px solid rgba(59,130,246,.15);color:rgba(147,197,253,.8);">🏆 Leaderboards</span>
-                    </div>
-                </div>
-                <!-- Right: large emoji -->
-                <div class="text-6xl sm:text-7xl opacity-30 flex-shrink-0 self-center hidden sm:block">🔒</div>
-            </div>
-        </div>
-
-        <!-- ── CTA ── -->
-        <div class="text-center mt-14 sm:mt-16">
-            <p class="text-gray-600 text-xs uppercase tracking-widest mb-5 font-semibold">Τώρα ξέρεις τα πάντα. Ώρα για δράση.</p>
-            <a href="couch-play/index.html" class="cta-btn">
-                ⚽ ΠΑΙΞΕ ΤΩΡΑ
-            </a>
-        </div>
-
-    </main>
+                <h3 class="qt-title text-white">Who Am I?</h3><p class="qt-body">Διαβάστε όλα τα στοιχεία και βρείτε ποιο πρόσωπο περιγράφουν. Γράψτε το όνομα και επιλέξτε το από τη λίστα.</p></div><div class="qtype-card qt-emerald">
+                <div class="qt-icon" style="background:rgba(16,185,129,.1);border:1px solid rgba(16,185,129,.2);">🥅</div>
+                <h3 class="qt-title text-white">Guess the Score</h3><p class="qt-body">Συμπληρώστε τα γκολ κάθε ομάδας στο αντίστοιχο πεδίο. Προσέξτε τη σειρά των ομάδων.</p></div><div class="qtype-card qt-gold">
+                <div class="qt-icon" style="background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.2);">🛡️</div>
+                <h3 class="qt-title text-white">Club Combo</h3><p class="qt-body">Βρείτε έναν ποδοσφαιριστή που έχει παίξει σε όλες τις ομάδες που βλέπετε. Η απάντηση που εμφανίζεται μπορεί να είναι μία από πολλές σωστές.</p></div><div class="qtype-card qt-blue">
+                <div class="qt-icon" style="background:rgba(59,130,246,.1);border:1px solid rgba(59,130,246,.2);">⚖️</div>
+                <h3 class="qt-title text-white">50/50</h3><p class="qt-body">Επιλέξτε μία από δύο απαντήσεις. Τέτοιες ερωτήσεις θα βρείτε και στα πέναλτι, αν το ματς λήξει ισόπαλο.</p></div></div>
+<section class="notes"><h2>Πώς υποβάλλετε την απάντησή σας;</h2>
+<p><b>Όταν εμφανίζεται λίστα</b>, πατήστε το όνομα που θέλετε πριν υποβάλετε την απάντηση. Για παράδειγμα, γράψτε «Messi» και επιλέξτε τον Lionel Messi από τις προτάσεις.</p>
+<p><b>Όταν εμφανίζονται τα κουμπιά «Ναι» και «Όχι»</b>, ελέγχετε εσείς την απάντηση. Συγκρίνετε αυτό που γράψατε με τη λύση που εμφανίστηκε και δηλώστε αν το βρήκατε.</p>
+</section>
+<p class="more">Τα στατιστικά κάθε quiz ισχύουν για την ημερομηνία κυκλοφορίας του.<br><a href="/couch-play/rules.html">Δείτε τους κανόνες του Couch Play →</a></p>
+<p class="more">Το Online Multiplayer βρίσκεται ακόμη σε ανάπτυξη.</p>
+<div class="text-center mt-8"><a href="/couch-play/" class="cta-btn">⚽ ΠΑΙΞΤΕ ΤΩΡΑ</a></div>
+</main>
 
     <!-- ════════════════════════════════════════════
          MUTE BUTTON
     ════════════════════════════════════════════ -->
-    <button id="globalMuteBtn" class="fixed top-4 right-4 z-[100] flex items-center justify-center text-lg shadow-lg cursor-pointer">🔊</button>
+    <button aria-label="Ήχος" id="globalMuteBtn" class="fixed top-4 right-4 z-[100] flex items-center justify-center text-lg shadow-lg cursor-pointer">🔊</button>
 
     <!-- ════════════════════════════════════════════
          SCROLL TO TOP  (global element)
@@ -652,11 +579,11 @@
     <footer class="relative z-10 w-full text-center py-8 px-5 mt-auto"
             style="border-top:1px solid rgba(255,255,255,.05);background:rgba(10,25,49,.7);">
         <div class="flex flex-wrap justify-center gap-3 sm:gap-5 mb-4 text-xs font-semibold uppercase tracking-widest text-gray-600">
-            <a href="how-to-play.html" class="hover:text-emerald-400 transition-colors">How to Play</a>
-            <a href="about.html"       class="hover:text-emerald-400 transition-colors">About Us</a>
-            <a href="blog.html"        class="hover:text-emerald-400 transition-colors">Blog</a>
-            <a href="privacy.html"     class="hover:text-emerald-400 transition-colors">Privacy Policy</a>
-            <a href="faq.html"         class="hover:text-emerald-400 transition-colors">FAQ</a>
+            <a href="/how-to-play.html" class="hover:text-emerald-400 transition-colors">How to Play</a>
+            <a href="/about.html"       class="hover:text-emerald-400 transition-colors">About Us</a>
+            <a href="/blog.html"        class="hover:text-emerald-400 transition-colors">Blog</a>
+            <a href="/privacy.html"     class="hover:text-emerald-400 transition-colors">Privacy Policy</a>
+            <a href="/faq.html"         class="hover:text-emerald-400 transition-colors">FAQ</a>
         </div>
         <p class="text-gray-700 text-xs">&copy; 2026 FootQuiz. All rights reserved.</p>
         <p class="text-gray-800 text-[10px] mt-1 max-w-xl mx-auto">All logos and brands are property of their respective owners and are used for identification purposes only.</p>
@@ -671,7 +598,7 @@
          style="bottom:20px;backdrop-filter:blur(16px);">
         <div class="text-xs sm:text-sm text-gray-400 text-center md:text-left leading-relaxed">
             Να χρησιμοποιήσουμε cookies του Google Analytics για να μετράμε επισκέψεις και χρήση των κουίζ; Μπορείς να παίξεις και με απόρριψη.
-            Διαβάστε την <a href="privacy.html" class="text-emerald-400 hover:underline font-semibold transition-colors">Πολιτική Απορρήτου</a>.
+            Διαβάστε την <a href="/privacy.html" class="text-emerald-400 hover:underline font-semibold transition-colors">Πολιτική Απορρήτου</a>.
         </div>
         <div class="flex items-center gap-3 w-full md:w-auto justify-center flex-shrink-0">
             <button id="decline-btn"
@@ -720,7 +647,8 @@
         })();
     </script>
 
-    <script src="global.js"></script>
+    <script src="/sound.js"></script>
+    <script src="/global.js"></script>
 
 </body>
 </html>
