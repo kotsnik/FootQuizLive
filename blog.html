@@ -2,7 +2,6 @@
 <html lang="el">
 <head>
     <meta charset="UTF-8">
-    <script src="/consent.js"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>FootQuiz Blog - Ιστορίες Ποδοσφαίρου &amp; Trivia</title>
     <meta name="description" content="Ιστορικές στιγμές, θρύλοι και ανεπανάληπτα ματς του ποδοσφαίρου. Διάβασε τα άρθρα του FootQuiz Blog και δοκίμασε τις γνώσεις σου στο παιχνίδι.">
@@ -11,7 +10,21 @@
     <meta name="google-adsense-account" content="ca-pub-7405954812447460">
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7405954812447460" crossorigin="anonymous"></script>
     <script src="https://cdn.tailwindcss.com"></script>
-    
+    <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.10.0/firebase-app.js";
+    import { getAnalytics } from "https://www.gstatic.com/firebasejs/10.10.0/firebase-analytics.js";
+    const firebaseConfig = {
+        apiKey: "AIzaSyDEt-TuNH1BGbtd4dPqmXhDmrv0OCweenk",
+        authDomain: "foot-quiz-1602c.firebaseapp.com",
+        projectId: "foot-quiz-1602c",
+        storageBucket: "foot-quiz-1602c.firebasestorage.app",
+        messagingSenderId: "420880908240",
+        appId: "1:420880908240:web:9d9f5d6eec1626f39b03d5",
+        measurementId: "G-T3LMGB6YFP"
+    };
+    const app = initializeApp(firebaseConfig);
+    const analytics = getAnalytics(app);
+    </script>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -173,7 +186,7 @@
             <article class="article-card article-featured">
                 <a href="blog/to-thavma-tis-konstantinoupolis.html" style="display:block;">
                 <div class="article-img-wrap">
-                    <img src="https://res.cloudinary.com/dg3b99cgq/image/upload/q_auto/f_auto/v1776854282/steven_gerrard_liverpool_fc_2005__hgf5f0.webp" alt="Ο Στίβεν Τζέραρντ πανηγυρίζει με το τρόπαιο του Champions League το 2005" class="article-img">
+                    <img src="blog/photos/to-thavma-tis-konstantinoupolis.jpg" alt="Η παρέλαση των πρωταθλητών Ευρώπης στο Λίβερπουλ το 2005." title="Φωτογραφία — Jprw · Πηγή και άδεια στο άρθρο" style="object-position:center center" class="article-img">
                 </div>
                 </a>
                 <div class="article-body relative">
@@ -200,7 +213,7 @@
             <article class="article-card">
                 <a href="blog/to-marakanazo.html" style="display:block;">
                 <div class="article-img-wrap">
-                    <img src="https://res.cloudinary.com/dg3b99cgq/image/upload/q_auto/f_auto/v1776854727/maracana_w4gjlt.jpg" alt="Το γήπεδο Μαρακανά το 1950" class="article-img">
+                    <img src="blog/photos/to-marakanazo.jpg" alt="Το Μαρακανά από ψηλά τον Φεβρουάριο του 2022." title="Φωτογραφία — Arne Müseler / www.arne-mueseler.com · Πηγή και άδεια στο άρθρο" style="object-position:center center" class="article-img">
                 </div>
                 </a>
                 <div class="article-body relative">
@@ -227,7 +240,7 @@
             <article class="article-card">
                 <a href="blog/euro-2004.html" style="display:block;">
                 <div class="article-img-wrap">
-                    <img src="https://res.cloudinary.com/dg3b99cgq/image/upload/q_auto/f_auto/v1776854466/greece_celebrate_with_the_henri_delaunay_trophy_after_defeating_portugal_in_the_uefa_euro_2004_final_zsjszs.webp" alt="Η Εθνική Ελλάδος σηκώνει το τρόπαιο του Euro 2004" class="article-img">
+                    <img src="blog/photos/euro-2004.jpg" alt="Η Εθνική Ελλάδας στην απονομή του EURO 2004." title="Φωτογραφία — Fritz Duras / Austria Aktuell · Πηγή και άδεια στο άρθρο" style="object-position:center center" class="article-img">
                 </div>
                 </a>
                 <div class="article-body relative">
@@ -254,7 +267,7 @@
             <article class="article-card">
                 <a href="blog/to-paramythi-tis-lester.html" style="display:block;">
                 <div class="article-img-wrap">
-                    <img src="https://res.cloudinary.com/dg3b99cgq/image/upload/q_auto/f_auto/v1776854603/uncropped-leicester-city-v-everton-premier-league-5ccab7054c5ba4dd15000001_fr3pyh.webp" alt="Η Λέστερ πανηγυρίζει τον τίτλο της Αγγλίας" class="article-img">
+                    <img src="blog/photos/to-paramythi-tis-lester.jpg" alt="Η Λέστερ σηκώνει το τρόπαιο της Premier League στις 7 Μαΐου 2016." title="Φωτογραφία — Peter Woodentop · Πηγή και άδεια στο άρθρο" style="object-position:center center" class="article-img">
                 </div>
                 </a>
                 <div class="article-body relative">
@@ -281,7 +294,7 @@
             <article class="article-card">
                 <a href="blog/to-xeri-tou-theou.html" style="display:block;">
                 <div class="article-img-wrap">
-                    <img src="https://res.cloudinary.com/dg3b99cgq/image/upload/q_auto/f_auto/v1776854665/h0610206_d3blqe.jpg" alt="Ο Ντιέγκο Μαραντόνα στο Παγκόσμιο Κύπελλο του 1986" class="article-img">
+                    <img src="blog/photos/to-xeri-tou-theou.jpg" alt="Αντίγραφο της φανέλας της Αργεντινής για τον αγώνα με την Αγγλία το 1986. Φωτογραφία του 2025." title="Φωτογραφία — Fernando Martello · Πηγή και άδεια στο άρθρο" style="object-position:center center" class="article-img">
                 </div>
                 </a>
                 <div class="article-body relative">
@@ -308,7 +321,7 @@
             <article class="article-card">
                 <a href="blog/aguerooo.html" style="display:block;">
                 <div class="article-img-wrap">
-                    <img src="https://res.cloudinary.com/dg3b99cgq/image/upload/q_auto/f_auto/v1777233511/skysports-sergio-aguero-aguero_6190027_xfrccd.jpg" alt="Ο Σέρχιο Αγουέρο πανηγυρίζει το ιστορικό γκολ του 2012" class="article-img">
+                    <img src="blog/photos/aguerooo.jpg" alt="Ο Νασρί και ο Αγουέρο στην παρέλαση της Σίτι στις 14 Μαΐου 2012." title="Φωτογραφία — Oldelpaso · Πηγή και άδεια στο άρθρο" style="object-position:center center" class="article-img">
                 </div>
                 </a>
                 <div class="article-body relative">
@@ -335,7 +348,7 @@
             <article class="article-card">
                 <a href="blog/xrysi-mpala.html" style="display:block;">
                 <div class="article-img-wrap">
-                    <img src="https://res.cloudinary.com/dg3b99cgq/image/upload/q_auto/f_auto/v1777987332/Balon_de_Oro_trlztk.webp" alt="Το τρόπαιο της Χρυσής Μπάλας" class="article-img">
+                    <img src="blog/photos/xrysi-mpala.jpg" alt="Η Χρυσή Μπάλα του 2016 στο μουσείο CR7 στη Μαδέρα, το 2024." title="Φωτογραφία — Tkotw12 · Πηγή και άδεια στο άρθρο" style="object-position:center center" class="article-img">
                 </div>
                 </a>
                 <div class="article-body relative">
@@ -363,7 +376,7 @@
             <article class="article-card">
                 <a href="blog/euro-1992.html" style="display:block;">
                 <div class="article-img-wrap">
-                    <img src="https://res.cloudinary.com/dg3b99cgq/image/upload/v1789390878/images_jqszwc.jpg" alt="Η Εθνική Δανίας με το τρόπαιο του Euro 1992" class="article-img">
+                    <img src="blog/photos/euro-1992.jpg" alt="Ο Πέτερ Σμάιχελ τον Ιούλιο του 1991, έναν χρόνο πριν από τον θρίαμβο της Δανίας." title="Φωτογραφία — Øyvind Vik · Πηγή και άδεια στο άρθρο" style="object-position:center 23%" class="article-img">
                 </div>
                 </a>
                 <div class="article-body relative">
@@ -392,7 +405,7 @@
             <article class="article-card">
                 <a href="blog/roberto-carlos-1997.html" style="display:block;">
                 <div class="article-img-wrap">
-                    <img src="https://res.cloudinary.com/dg3b99cgq/image/upload/v1789390757/images_gj04p0.jpg" alt="Ο Ρομπέρτο Κάρλος εκτελεί το ιστορικό φάουλ" class="article-img">
+                    <img src="blog/photos/roberto-carlos-1997.jpg" alt="Ο Ρομπέρτο Κάρλος τον Ιούνιο του 2006." title="Φωτογραφία — Florian K · Πηγή και άδεια στο άρθρο" style="object-position:center 23%" class="article-img">
                 </div>
                 </a>
                 <div class="article-body relative">
@@ -421,7 +434,7 @@
             <article class="article-card">
                 <a href="blog/arsenal-invincibles.html" style="display:block;">
                 <div class="article-img-wrap">
-                    <img src="https://res.cloudinary.com/dg3b99cgq/image/upload/v1789390977/images_xazfzm.jpg" alt="Οι Invincibles της Άρσεναλ με το τρόπαιο" class="article-img">
+                    <img src="blog/photos/arsenal-invincibles.jpg" alt="Η Άρσεναλ παραλαμβάνει το τρόπαιο στο Χάιμπουρι το 2004." title="Φωτογραφία — Mr. Alexander Ottesen · Πηγή και άδεια στο άρθρο" style="object-position:center center" class="article-img">
                 </div>
                 </a>
                 <div class="article-body relative">
@@ -472,13 +485,12 @@
         </div>
         <p class="text-gray-700 text-xs">&copy; 2026 FootQuiz. All rights reserved.</p>
         <p class="text-gray-800 text-[10px] mt-1 max-w-xl mx-auto">All logos and brands are property of their respective owners and are used for identification purposes only.</p>
-        <button type="button" id="analytics-settings" aria-controls="site-notice" style="display:block;margin:12px auto;color:#6ee7b7;text-decoration:underline;font-size:14px;cursor:pointer">Ρυθμίσεις Analytics</button>
     </footer>
-    <div id="site-notice" role="region" aria-label="Στατιστικά επισκεψιμότητας" hidden
+    <div id="site-notice"
          class="fixed left-1/2 w-[92%] max-w-3xl p-4 sm:p-5 rounded-2xl z-[9999] flex flex-col md:flex-row justify-between items-center gap-4 shadow-2xl transform -translate-x-1/2 translate-y-32 opacity-0 pointer-events-none transition-all duration-700 ease-out"
          style="bottom:20px;backdrop-filter:blur(16px);">
         <div class="text-xs sm:text-sm text-gray-400 text-center md:text-left leading-relaxed">
-            Να χρησιμοποιήσουμε cookies του Google Analytics για να μετράμε επισκέψεις και χρήση των κουίζ; Μπορείς να παίξεις και με απόρριψη.
+            Χρησιμοποιούμε cookies για να βελτιώσουμε την εμπειρία σας και να προβάλλουμε προσωποποιημένες διαφημίσεις.
             Διαβάστε την <a href="privacy.html" class="text-emerald-400 hover:underline font-semibold transition-colors">Πολιτική Απορρήτου</a>.
         </div>
         <div class="flex items-center gap-3 w-full md:w-auto justify-center flex-shrink-0">
@@ -492,7 +504,26 @@
     </div>
 
     <script>
-        
+        document.addEventListener("DOMContentLoaded", function () {
+            var noticeBox  = document.getElementById("site-notice");
+            var acceptBtn  = document.getElementById("accept-btn");
+            var declineBtn = document.getElementById("decline-btn");
+            if (!localStorage.getItem("userConsented")) {
+                setTimeout(function () {
+                    noticeBox.classList.remove("translate-y-32", "opacity-0", "pointer-events-none");
+                    noticeBox.classList.add("translate-y-0", "opacity-100");
+                }, 800);
+            } else {
+                noticeBox.style.display = "none";
+            }
+            function closeNotice() {
+                noticeBox.classList.remove("translate-y-0", "opacity-100");
+                noticeBox.classList.add("translate-y-32", "opacity-0", "pointer-events-none");
+                setTimeout(function () { noticeBox.style.display = "none"; }, 700);
+            }
+            if (acceptBtn)  acceptBtn.addEventListener("click",  function () { localStorage.setItem("userConsented", "yes"); closeNotice(); });
+            if (declineBtn) declineBtn.addEventListener("click", function () { localStorage.setItem("userConsented", "no");  closeNotice(); });
+        });
 
         var menuBtn = document.getElementById('menu-btn');
         var closeMenuBtn = document.getElementById('close-menu-btn');
