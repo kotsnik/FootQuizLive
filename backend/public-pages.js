@@ -1,4 +1,5 @@
 'use strict';
+const renderQuizBrief = require('../couch-play/quiz-brief.js');
 const fs = require('node:fs/promises');
 const path = require('node:path');
 const origin = 'https://footquiz.gr';
@@ -27,8 +28,11 @@ module.exports = function register(app, db, root = '/var/www/footquiz') {
         res.set('Cache-Control','no-store');
         try {
             const slug = req.params.slug;
-            const quiz = await db.quiz.findFirst({where:{slug,isPublished:true},
-                select:{title:true,category:true}});
+            const published = await db.quiz.findMany({
+                where:{isPublished:true}, orderBy:{createdAt:'desc'},
+                select:{title:true,category:true,slug:true,releaseDate:true,isPublished:true}
+            });
+            const quiz = published.find(q => q.slug === slug);
             if (!quiz) return res.status(404).send('Το quiz δεν βρέθηκε.');
             const route = routes(slug);
             if (req.path !== route) return res.redirect(301,route);
@@ -50,6 +54,7 @@ module.exports = function register(app, db, root = '/var/www/footquiz') {
     <meta property="og:image" content="${origin}/global-images/logo.png">`;
             if (!template.includes('data-quiz-template')) throw Error('Missing 3.2 template');
             const html = template
+                .replace('<!--quiz-brief-->',()=>renderQuizBrief({...quiz,totalQuestions:count},published))
                 .replace('id="page-select" class="page-section active','id="page-select" class="page-section hidden')
                 .replace('id="page-names" class="page-section hidden','id="page-names" class="page-section active')
                 .replace(/<title>[^<]*<\/title>/,()=>head)

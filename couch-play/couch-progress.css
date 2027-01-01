@@ -130,3 +130,25 @@
 @media (max-width:500px) {
     .quiz-date-note { font-size:12.5px; }
 }
+
+/* Lobby description */
+#quiz-brief:empty,.qb-promo:empty{display:none}
+#quiz-brief{width:100%;max-width:768px;margin:36px auto 0;border-top:1px solid #ffffff24;padding-top:26px;text-align:left;color:#bfcee2;font-size:15px;line-height:1.65;overflow-wrap:anywhere}
+#quiz-brief .qb-top,#quiz-brief nav,.qb-promo,.qb-promo div div{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+#quiz-brief .qb-top{justify-content:space-between;color:#9eb2cb;font-size:12px}
+#quiz-brief b{font-size:11px;font-weight:800;letter-spacing:1.45px;text-transform:uppercase;color:#48e5ba}
+#quiz-brief .qb-top b:before{content:'';display:inline-block;width:7px;height:7px;background:currentColor;border-radius:50%;margin-right:9px}
+#quiz-brief h3{color:white;font-size:clamp(20px,3vw,26px);font-weight:800;line-height:1.25;margin:12px 0}
+#quiz-brief p{margin:8px 0}
+#quiz-brief .qb-story{color:#56e6c2;font-weight:600;font-size:14px}
+#quiz-brief nav{margin-top:22px}
+#quiz-brief nav b{color:#9eb2cb}
+#quiz-brief nav a,.qb-promo a{font-size:13px;font-weight:600;background:#12243d;color:#eef6ff;border:1px solid #ffffff24;border-radius:10px;padding:8px 13px}
+#quiz-brief nav a:after{content:' ›';color:#48e5ba;margin-left:6px}
+#quiz-brief a:hover,#quiz-brief a:focus-visible{color:white;text-decoration:underline}
+#quiz-brief .qb-promo:not(:empty){display:flex;background:#071529;border:1px solid #ffffff20;border-radius:16px;margin-top:20px;padding:18px;gap:18px}
+.qb-promo img{width:62px;height:62px;border-radius:14px;object-fit:contain}
+.qb-promo>div{flex:1 1 200px;min-width:0}
+.qb-promo strong{color:white}
+.qb-promo a{background:#12443f;color:#89ffdf}
+@media(max-width:520px){#quiz-brief{font-size:14px;margin-top:24px;padding-top:20px}#quiz-brief .qb-top{font-size:11px}#quiz-brief nav{gap:9px}#quiz-brief nav a{padding:7px 9px}}

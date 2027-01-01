@@ -284,6 +284,46 @@ function goToPage(pageId) {
 }
 
 // ─── SEO LOBBY ─────────────────────────────────────────────────────────────
+// Copy only the approved destinations. Keep the original modals and handlers intact.
+function addPartnerLinks(slug, panel) {
+    const barber = slug === 'guess-the-haircut';
+    if (!panel || (!barber && slug !== 'couch-footy-quiz')) return;
+    const modal = document.getElementById(barber ? 'barberModal' : 'appModal');
+    if (!modal) return;
+    const targets = barber ? [['fadedbarber.gr','Κλείσε ραντεβού']] :
+        [['play.google.com','Google Play'], ['apps.apple.com','App Store']];
+    const buttons = document.createElement('div');
+    for (const [host,label] of targets) {
+        const original = Array.from(modal.querySelectorAll('a[href]')).find(a =>
+            a.protocol === 'https:' && a.hostname === host);
+        if (!original) continue;
+        const link = document.createElement('a');
+        link.href = original.href;
+        link.target = '_blank';
+        link.rel = 'sponsored noopener noreferrer';
+        link.textContent = label + ' ↗';
+        buttons.append(link);
+    }
+    if (!buttons.childElementCount) return;
+    const image = modal.querySelector('img');
+    if (image) {
+        const logo = new Image(62,62);
+        logo.alt = barber ? 'FADED' : 'Couch Footy';
+        logo.src = image.src;
+        logo.onerror = () => logo.remove();
+        panel.append(logo);
+    }
+    const text = document.createElement('div');
+    const heading = document.createElement('strong');
+    heading.textContent = barber ? 'Θέλεις κι εσύ το κούρεμα του αγαπημένου σου ποδοσφαιριστή;' :
+        'Θέλεις περισσότερα ποδοσφαιρικά παιχνίδια για την παρέα σου;';
+    const message = document.createElement('p');
+    message.textContent = barber ? 'Κλείσε το ραντεβού σου στο FADED και άφησε τα υπόλοιπα στους ειδικούς.' :
+        'Κατέβασε το Couch Footy στο κινητό σου!';
+    text.append(heading,message,buttons);
+    panel.append(text);
+}
+
 function populateSEOLobby(slug) {
     const quiz = (window.allQuizzes || []).find(q => q.slug === slug);
     const title = quiz?.title || slug.replace(/-/g, ' ').toUpperCase();
@@ -313,13 +353,12 @@ function populateSEOLobby(slug) {
         reference.classList.toggle('has-date', valid);
     }
     const titleEl = document.getElementById('lobby-quiz-title');
-    const descEl  = document.getElementById('seo-description');
     if (titleEl) titleEl.innerText = title;
-    if (descEl) descEl.innerText =
-        `Καλώς ήρθατε στο "${title}" — ένα ${categoryLabels[category] || 'Football Quiz'} ` +
-        `για δύο παίκτες. Αντιμετωπίστε ο ένας τον άλλον σε ερωτήσεις ποδοσφαίρου: ` +
-        `ιστορία, στατιστικά, παίκτες, ομάδες και πολλά ακόμα. ` +
-        `Ο παίκτης με τους περισσότερους πόντους στο τέλος κερδίζει. Καλή επιτυχία!`;
+    const brief = document.getElementById('quiz-brief');
+    if (brief && window.renderQuizBrief) {
+        brief.innerHTML = quiz ? window.renderQuizBrief(quiz, window.allQuizzes) : '';
+        if (quiz) addPartnerLinks(slug, brief.querySelector('.qb-promo'));
+    }
     document.title = `${title} | FootQuiz Couch Play`;
 }
 
