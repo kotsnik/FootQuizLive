@@ -213,6 +213,40 @@
             .blob { display: none !important; }
         }
     </style>
+<style>
+.feed{width:min(856px,calc(100% - 36px));margin:0 auto 54px;color:white;text-align:left;scroll-margin-top:82px}
+.feed header,.feed .rows>a,#modes .rows>div{display:flex;align-items:center;gap:15px}
+.feed header{justify-content:space-between;margin-bottom:16px}
+.feed h2{font:bold 25px/1.2 Arial,sans-serif;letter-spacing:-.7px}
+.feed header a{font-size:13px;font-weight:700;color:#50eabe}
+.feed i{color:var(--ink);background:color-mix(in srgb,var(--ink) 10%,transparent);display:grid;place-items:center;width:45px;height:45px;flex-shrink:0;border-radius:13px}
+.feed svg{width:24px}
+.feed strong,.feed small{display:block}
+.feed strong{font-size:17px;font-weight:750;line-height:1.3}
+.feed small,.feed time,.feed details{font-size:13px;line-height:1.5;color:#adbed5;margin-top:4px}
+.feed .rows>a,#modes .rows>div{padding:16px 20px}
+#quizzes time{margin-left:auto;font-size:12px}
+#quizzes b{font:26px Arial;color:#50eabe}
+#quizzes .rows,#modes .rows{background:#071529e0;border:1px solid #ffffff17;border-radius:18px;overflow:hidden}
+#quizzes a+a{border-top:1px solid #ffffff14}
+#modes .rows{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.feed .rows>a:hover{background:#123149!important;color:#69efc4}
+#modes .rows{grid-template-columns:1fr 1fr;gap:1px;background:#ffffff16}
+#modes .rows>div{background:#09172b;align-items:start;padding:22px}
+@media(max-width:680px){
+.feed h2{font-size:20px}.feed header a{font-size:12px}.feed{margin-bottom:38px}
+#modes .rows{grid-template-columns:1fr}
+.feed strong{font-size:15px}.feed small{font-size:12px}.feed .rows>a,#modes .rows>div{padding:14px 12px;gap:10px}
+.feed i{height:34px;width:34px}.feed svg{width:20px}
+#quizzes time{font-size:10px}#quizzes small{font-size:11px}
+}
+@media(max-width:360px){#quizzes b{display:none}.feed header{gap:4px}.feed h2{font-size:18px}}
+@media(max-width:360px){main>section:first-child{overflow:clip}}
+#quizzes .rows>a>div{min-width:0;overflow-wrap:anywhere}
+#quizzes time{flex:none}
+h1 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.feed a:focus-visible{outline:2px solid #50eabe;outline-offset:-3px}
+</style>
 </head>
 
 <body class="min-h-screen flex flex-col">
@@ -305,7 +339,7 @@
             <!-- Eyebrow label -->
             <div class="anim-2 flex items-center gap-2 mb-3">
                 <span class="block h-px w-8 bg-emerald-500/40"></span>
-                <span class="text-emerald-400 font-semibold text-[10px] sm:text-xs uppercase tracking-[.3em] sm:tracking-[.35em]">Μάθε Μπαλίτσα</span>
+                <h1 class="text-emerald-400 font-semibold text-[10px] sm:text-xs uppercase tracking-[.3em] sm:tracking-[.35em]"><span class="sr-only">FootQuiz · Ποδοσφαιρικά quiz για παρέες · </span>Μάθε Μπαλίτσα</h1>
                 <span class="block h-px w-8 bg-emerald-500/40"></span>
             </div>
 
@@ -379,6 +413,13 @@
         </div>
         </section>
 
+        <section class="feed" id="quizzes">
+            <header><h2>Νέα quiz</h2><a href="/couch-play/">Όλα τα quiz →</a></header>
+            <div class="rows"><a href="/couch-play/">Δες τα διαθέσιμα quiz στο Couch Play →</a></div>
+        </section>
+        <section class="feed" id="modes"><header><h2>Κατηγορίες quiz</h2><a href="/how-to-play.html">Πώς παίζεται →</a></header><div class="rows"><div data-mode="classic"><i aria-hidden="true" style="--ink:#48e8bb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></i><div><strong>Classic Quiz</strong><small>Παίκτες, ομάδες και διοργανώσεις από όλο τον κόσμο στο ίδιο ταμπλό.</small></div></div><div data-mode="thematic"><i aria-hidden="true" style="--ink:#87b7ff"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h10v6a5 5 0 0 1-10 0zM7 5H3v2q0 5 5 5m9-7h4v2q0 5-5 5m-4 2v6m-5 1h10"/></svg></i><div><strong>Themed Quiz</strong><small>Διάλεξε ένα θέμα, από την αγαπημένη σου ομάδα μέχρι το Μουντιάλ.</small></div></div><div data-mode="mini"><i aria-hidden="true" style="--ink:#d0a6ff"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="14" r="8"/><path d="M10 2h4m-2 0v4m0 8 3-4m3-2 2-2"/></svg></i><div><strong>Mini Quiz</strong><small>Μια σύντομη παρτίδα με λιγότερες ερωτήσεις και τους κανόνες του Classic.</small></div></div><div data-mode="logo"><i aria-hidden="true" style="--ink:#ffbf62"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 3 5v6q0 7 9 11 9-4 9-11V5zM8 11l3 3 5-6"/></svg></i><div><strong>Logo Quiz</strong><small>Δες το σήμα και βρες σε ποια ποδοσφαιρική ομάδα ανήκει.</small></div></div></div></section>
+        <template id="icon-guess-the-haircut"><i aria-hidden="true" style="--ink:#d0a6ff"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8 8l13 13M8 16 21 3"/></svg></i></template>
+        <template id="icon-couch-footy-quiz"><i aria-hidden="true" style="--ink:#87b7ff"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11V7q0-3 3-3h8q3 0 3 3v4M3 19v-7a2 2 0 0 1 4 0v2h10v-2a2 2 0 0 1 4 0v7zM6 19v2m12-2v2"/></svg></i></template>
         <!-- ── FEATURES SECTION ── -->
         <section class="w-full max-w-4xl mx-auto px-5 mb-16">
             <div class="flex items-center gap-4 mb-8">
@@ -569,5 +610,56 @@
     <script src="global.js"></script>
     <script src="announcements.js"></script>
 
+<script>
+    // Public quiz menu, sorted by first publication (releaseDate can be a partner credit).
+    (async function showLatestQuizzes() {
+        const rows = document.querySelector('#quizzes .rows');
+        const request = new AbortController();
+        const timer = setTimeout(() => request.abort(), 6000);
+        const categories = new Map([['classic','Classic'],['thematic','Themed'],['mini','Mini'],['logo','Logo']]);
+        const format = new Intl.DateTimeFormat('en-GB', {timeZone:'Europe/Athens'});
+        try {
+            const response = await fetch('/api/admin/quizzes', {
+                signal: request.signal, cache: 'no-store', credentials: 'omit'
+            });
+            if (!response.ok) return;
+            const data = await response.json();
+            if (!Array.isArray(data)) return;
+            const latest = data.filter(q => q?.isPublished === true &&
+                typeof q.slug === 'string' && /^[a-z0-9_-]+$/i.test(q.slug) &&
+                Number.isFinite(Date.parse(q.publishedAt)))
+                .sort((a,b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt))
+                .slice(0,3);
+            if (!latest.length) return;
+            const links = latest.map(q => {
+                const link = document.createElement('a');
+                link.href = '/quiz/' + encodeURIComponent(q.slug) + '/';
+                const custom = document.getElementById('icon-' + q.slug);
+                const icon = custom?.content?.firstElementChild ||
+                    document.querySelector('#modes [data-mode="' + (categories.has(q.category) ? q.category : 'classic') + '"] i');
+                const info = document.createElement('div');
+                const name = document.createElement('strong');
+                name.textContent = q.title || q.slug;
+                const meta = document.createElement('small');
+                meta.textContent = (categories.get(q.category) || 'Quiz') + ' · ' + q.totalQuestions +
+                    (q.totalQuestions === 1 ? ' ερώτηση' : ' ερωτήσεις');
+                info.append(name, meta);
+                const date = document.createElement('time');
+                date.dateTime = q.publishedAt;
+                date.textContent = format.format(new Date(q.publishedAt));
+                const arrow = document.createElement('b');
+                arrow.textContent = '›';
+                arrow.setAttribute('aria-hidden','true');
+                link.append(icon.cloneNode(true), info, date, arrow);
+                return link;
+            });
+            rows.replaceChildren(...links);
+        } catch {
+            // Keep the static Couch Play link when the menu is unavailable.
+        } finally {
+            clearTimeout(timer);
+        }
+    })();
+</script>
 </body>
 </html>
